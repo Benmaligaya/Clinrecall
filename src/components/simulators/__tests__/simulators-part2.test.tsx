@@ -115,6 +115,11 @@ describe('Dark-mode SVG text contrast', () => {
     const chromogenSvgLabel = screen.getByText(/TMB \+ H₂O₂ → Yellow Chromogen \(450 nm\)/i);
     expect(chromogenSvgLabel).not.toHaveAttribute('fill');
     expect(chromogenSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
+
+    await user.click(screen.getByRole('tab', { name: /zone of equivalence/i }));
+    const equivalenceSvgLabel = screen.getByText('Equivalence', { selector: 'text' });
+    expect(equivalenceSvgLabel).not.toHaveAttribute('fill');
+    expect(equivalenceSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
     unmount();
 
     render(<GramBiochemSim initialPreset="gram-stain" />);
@@ -124,6 +129,10 @@ describe('Dark-mode SVG text contrast', () => {
     expect(lpsSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
 
     await user.click(screen.getByRole('tab', { name: /biochemical bench/i }));
+    const catalaseSvgLabel = screen.getByText(/Rapid O₂ Bubbling/i, { selector: 'text' });
+    expect(catalaseSvgLabel).not.toHaveAttribute('fill');
+    expect(catalaseSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
+
     await user.click(screen.getByRole('button', { name: /salmonella enterica/i }));
     await user.click(screen.getByRole('button', { name: /tsi slant/i }));
     const tsiSvgLabel = screen.getByText('K/A + H₂S (+)', { selector: 'text' });

@@ -157,8 +157,37 @@ describe('SRS scheduler', () => {
     expect(firstEasy.dueAt).toBe(now + 4 * dayMs);
 
     expect(formatIntervalPreview(undefined, 'again')).toBe('10m');
+    expect(formatIntervalPreview(undefined, 'hard')).toBe('1d');
     expect(formatIntervalPreview(undefined, 'good')).toBe('1d');
     expect(formatIntervalPreview(undefined, 'easy')).toBe('4d');
+  });
+
+  it('test_srs_hard_spec_repetitions_and_interval', () => {
+    const now = 1_700_000_000_000;
+    const dayMs = 86_400_000;
+
+    // 'hard' on a new card sets repetitions = 1, intervalDays = 1
+    const firstHard = scheduleFlashcard(undefined, 'hard', now);
+    expect(firstHard.repetitions).toBe(1);
+    expect(firstHard.intervalDays).toBe(1);
+    expect(firstHard.dueAt).toBe(now + 1 * dayMs);
+    expect(firstHard.needsReview).toBe(false);
+
+    // 'hard' on a card with repetitions = 1, intervalDays = 1 keeps repetitions = 1
+    const secondHard = scheduleFlashcard(firstHard, 'hard', now + 1 * dayMs);
+    expect(secondHard.repetitions).toBe(1);
+    expect(secondHard.intervalDays).toBe(1);
+    expect(secondHard.dueAt).toBe(now + 2 * dayMs);
+
+    // 'hard' on a card with repetitions = 2, intervalDays = 6 keeps repetitions = 2 and scales interval by 1.2x
+    const afterTwoGood = scheduleFlashcard(
+      scheduleFlashcard(undefined, 'good', now),
+      'good',
+      now + 1 * dayMs
+    );
+    const hardOnMature = scheduleFlashcard(afterTwoGood, 'hard', now + 7 * dayMs);
+    expect(hardOnMature.repetitions).toBe(2);
+    expect(hardOnMature.intervalDays).toBe(7);
   });
 });
 

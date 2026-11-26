@@ -37,15 +37,14 @@ export function scheduleFlashcard(
 
   let easeFactor = prevEase;
   let intervalDays = 1;
-  const repetitions = prevReps + 1;
+  let repetitions = prevReps + 1;
   let needsReview = false;
 
   if (rating === 'hard') {
     easeFactor = clampEase(prevEase - 0.15);
+    repetitions = Math.max(1, prevReps);
     intervalDays =
-      prevInterval <= 0
-        ? 1
-        : Math.max(prevInterval + 1, Math.round(prevInterval * 1.2));
+      prevReps === 0 ? 1 : Math.max(1, Math.round(prevInterval * 1.2));
     needsReview = prevNeedsReview;
   } else if (rating === 'good') {
     if (prevReps === 0) {

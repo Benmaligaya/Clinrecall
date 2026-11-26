@@ -207,10 +207,10 @@ export const hematologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Hemoglobin electrophoresis / HPLC demonstrating elevated HbA2 (>3.5%).',
-          isCorrect: true,
+          text: 'Serum methylmalonic acid and homocysteine levels.',
+          isCorrect: false,
           rationale:
-            'Microcytosis with erythrocytosis (Mentzer index = 63 / 5.85 = 10.8 < 13), normal RDW, normal ferritin, and target cells strongly indicate β-thalassemia minor, confirmed by elevated HbA2.',
+            'MMA and homocysteine evaluate macrocytic (megaloblastic) B12/folate anemias, not microcytic anemias with MCV 63.0 fL.',
         },
         {
           id: 'B',
@@ -221,10 +221,10 @@ export const hematologySubject: SubjectModule = {
         },
         {
           id: 'C',
-          text: 'Serum methylmalonic acid and homocysteine levels.',
-          isCorrect: false,
+          text: 'Hemoglobin electrophoresis / HPLC demonstrating elevated HbA2 (>3.5%).',
+          isCorrect: true,
           rationale:
-            'MMA and homocysteine evaluate macrocytic (megaloblastic) B12/folate anemias, not microcytic anemias with MCV 63.0 fL.',
+            'Microcytosis with erythrocytosis (Mentzer index = 63 / 5.85 = 10.8 < 13), normal RDW, normal ferritin, and target cells strongly indicate β-thalassemia minor, confirmed by elevated HbA2.',
         },
         {
           id: 'D',
@@ -295,10 +295,10 @@ export const hematologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Intrinsic pathway factor deficiency (e.g., Factor VIII or IX)',
-          isCorrect: true,
+          text: 'Unfractionated heparin contamination',
+          isCorrect: false,
           rationale:
-            'Isolated prolongation of aPTT with normal PT, normal platelets, and complete correction on 1:1 mixing with normal pooled plasma indicates an intrinsic factor deficiency (Hemophilia A [VIII] or B [IX] given the hemarthrosis).',
+            'Heparin markedly prolongs Thrombin Time (and usually fails to correct in a 1:1 mix), whereas here Thrombin Time is normal and the mix corrects completely.',
         },
         {
           id: 'B',
@@ -316,10 +316,10 @@ export const hematologySubject: SubjectModule = {
         },
         {
           id: 'D',
-          text: 'Unfractionated heparin contamination',
-          isCorrect: false,
+          text: 'Intrinsic pathway factor deficiency (e.g., Factor VIII or IX)',
+          isCorrect: true,
           rationale:
-            'Heparin markedly prolongs Thrombin Time (and usually fails to correct in a 1:1 mix), whereas here Thrombin Time is normal and the mix corrects completely.',
+            'Isolated prolongation of aPTT with normal PT, normal platelets, and complete correction on 1:1 mixing with normal pooled plasma indicates an intrinsic factor deficiency (Hemophilia A [VIII] or B [IX] given the hemarthrosis).',
         },
       ],
     },
@@ -339,10 +339,10 @@ export const hematologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Schistocytes; Disseminated Intravascular Coagulation (DIC)',
-          isCorrect: true,
+          text: 'Hypersegmented neutrophils; Vitamin K deficiency',
+          isCorrect: false,
           rationale:
-            'Thrombocytopenia, prolonged PT and aPTT, hypofibrinogenemia, and markedly elevated D-dimer reflect consumptive coagulopathy with secondary fibrinolysis (DIC). Microvascular fibrin strands shear RBCs into schistocytes.',
+            'Vitamin K deficiency prolongs PT/aPTT but leaves platelets, fibrinogen, and D-dimer normal.',
         },
         {
           id: 'B',
@@ -353,10 +353,10 @@ export const hematologySubject: SubjectModule = {
         },
         {
           id: 'C',
-          text: 'Hypersegmented neutrophils; Vitamin K deficiency',
-          isCorrect: false,
+          text: 'Schistocytes; Disseminated Intravascular Coagulation (DIC)',
+          isCorrect: true,
           rationale:
-            'Vitamin K deficiency prolongs PT/aPTT but leaves platelets, fibrinogen, and D-dimer normal.',
+            'Thrombocytopenia, prolonged PT and aPTT, hypofibrinogenemia, and markedly elevated D-dimer reflect consumptive coagulopathy with secondary fibrinolysis (DIC). Microvascular fibrin strands shear RBCs into schistocytes.',
         },
         {
           id: 'D',

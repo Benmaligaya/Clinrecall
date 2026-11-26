@@ -294,7 +294,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 strokeWidth="1.5"
                 strokeDasharray="5 4"
               />
-              <text x="210" y="24" textAnchor="middle" fill="#64748B" fontSize="10.5" fontWeight="700">
+              <text x="210" y="24" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="10.5" fontWeight="700">
                 Dashed Ring = Normal 7.5 µm Reference RBC
               </text>
 
@@ -340,7 +340,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
               {/* Small bystander reference lymphocyte nucleus for size comparison */}
               <circle cx="355" cy="152" r="24" fill="#DDD6FE" stroke="#7C3AED" strokeWidth="1.5" />
               <circle cx="355" cy="152" r="18" fill="#6D28D9" fillOpacity="0.75" />
-              <text x="355" y="190" textAnchor="middle" fill="#64748B" fontSize="9.5" fontWeight="700">
+              <text x="355" y="190" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="9.5" fontWeight="700">
                 Lymphocyte (~8 µm)
               </text>
             </motion.svg>
@@ -485,10 +485,10 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
               className="h-60 w-full rounded-xl bg-white/80 dark:bg-[#1B162B]"
             >
               {/* Pathway Labels */}
-              <text x="112" y="22" textAnchor="middle" fill="#7C3AED" fontSize="11" fontWeight="800">
+              <text x="112" y="22" textAnchor="middle" className="fill-[#6D28D9] dark:fill-[#C4B5FD]" fontSize="11" fontWeight="800">
                 INTRINSIC (aPTT)
               </text>
-              <text x="368" y="22" textAnchor="middle" fill="#10B981" fontSize="11" fontWeight="800">
+              <text x="368" y="22" textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="11" fontWeight="800">
                 EXTRINSIC (PT)
               </text>
 
@@ -536,7 +536,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Factor XII cascade node"
                 onClick={() => setCoagId('factor-xii')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'factor-xii')}
-                className="cursor-pointer focus:outline-none"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   x="68"
@@ -568,7 +568,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Factor IX and VIII Tenase cascade node"
                 onClick={() => setCoagId('factor-viii')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'factor-viii')}
-                className="cursor-pointer focus:outline-none"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   x="56"
@@ -594,7 +594,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Tissue Factor and Factor VII cascade node"
                 onClick={() => setCoagId('factor-vii')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'factor-vii')}
-                className="cursor-pointer focus:outline-none"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   x="306"
@@ -618,7 +618,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Common pathway Factor X and V cascade node"
                 onClick={() => setCoagId('common')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'common')}
-                className="cursor-pointer focus:outline-none"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   x="184"
@@ -644,7 +644,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Factor II Prothrombin cascade node"
                 onClick={() => setCoagId('common')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'common')}
-                className="cursor-pointer focus:outline-none"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   x="176"
@@ -668,7 +668,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Factor I Fibrinogen cascade node"
                 onClick={() => setCoagId('common')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'common')}
-                className="cursor-pointer focus:outline-none"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   data-testid="coag-node-fibrinogen"

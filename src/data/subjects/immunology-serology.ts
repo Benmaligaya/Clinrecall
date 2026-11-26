@@ -235,7 +235,7 @@ export const immunologySerologySubject: SubjectModule = {
       labValues: [
         { label: 'Zero Calibrator (0.0 ng/dL)', value: 'A450 = 2.10', refRange: 'Calibration curve', flag: 'N' },
         { label: 'High Calibrator (4.0 ng/dL)', value: 'A450 = 0.35', refRange: 'Calibration curve', flag: 'N' },
-        { label: 'Patient Serum', value: 'A450 = 0.22', refRange: '0.8–1.8 ng/dL', flag: 'L' },
+        { label: 'Patient Serum', value: 'A450 = 0.22', refRange: 'Calibrator curve (low A450 = high FT4)' },
       ],
       question: 'How should the patient’s absorbance of 0.22 be interpreted?',
       options: [

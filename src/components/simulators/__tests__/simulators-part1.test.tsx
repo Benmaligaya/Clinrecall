@@ -146,6 +146,8 @@ describe('RbcCoagulationSim SVG keyboard accessibility & Fibrinogen blocked stat
 
     const extrinsicNode = screen.getByRole('button', { name: /tissue factor and factor vii cascade node/i });
     expect(extrinsicNode).toHaveAttribute('tabindex', '0');
+    expect(extrinsicNode).toHaveClass('focus-visible:outline');
+    expect(extrinsicNode).not.toHaveClass('focus:outline-none');
     extrinsicNode.focus();
     await user.keyboard('{Enter}');
 
@@ -153,6 +155,8 @@ describe('RbcCoagulationSim SVG keyboard accessibility & Fibrinogen blocked stat
     expect(screen.getByText(/aPTT:\s*Normal/i)).toBeInTheDocument();
 
     const commonNode = screen.getByRole('button', { name: /common pathway factor x and v cascade node/i });
+    expect(commonNode).toHaveClass('focus-visible:outline');
+    expect(commonNode).not.toHaveClass('focus:outline-none');
     commonNode.focus();
     await user.keyboard(' ');
 
@@ -163,5 +167,24 @@ describe('RbcCoagulationSim SVG keyboard accessibility & Fibrinogen blocked stat
     await waitFor(() => {
       expect(fibrinogenNode.getAttribute('fill')).toMatch(/#F43F5E|rgba\(244,\s*63,\s*94,\s*1\)/i);
     });
+  });
+
+  it('uses dark-mode-aware SVG text fill classes across part 1 simulators', () => {
+    const { unmount: unmountSpec } = render(<SpectrophotometrySim initialPreset="michaelis-menten" />);
+    const zeroOrderText = screen.getByText(/Zero-Order Zone/i, { selector: 'text' });
+    expect(zeroOrderText).not.toHaveAttribute('fill');
+    expect(zeroOrderText.getAttribute('class')).toMatch(/dark:fill-/);
+    unmountSpec();
+
+    const { unmount: unmountRbc } = render(<RbcCoagulationSim initialPreset="coagulation-cascade" />);
+    const intrinsicText = screen.getByText(/INTRINSIC \(aPTT\)/i, { selector: 'text' });
+    expect(intrinsicText).not.toHaveAttribute('fill');
+    expect(intrinsicText.getAttribute('class')).toMatch(/dark:fill-/);
+    unmountRbc();
+
+    render(<UrinalysisSedimentSim initialPreset="dipstick-chemistry" />);
+    const nitriteSvgLabel = screen.getByText('Nitrite', { selector: 'text' });
+    expect(nitriteSvgLabel).not.toHaveAttribute('fill');
+    expect(nitriteSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
   });
 });

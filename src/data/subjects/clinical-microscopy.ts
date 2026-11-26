@@ -81,7 +81,7 @@ export const clinicalMicroscopySubject: SubjectModule = {
       id: 'cm-fc-02',
       lessonId: 'cm-dipstick-chemistry',
       front: 'How do you correct a urine refractometer specific gravity of 1.032 when the specimen contains 2.0 g/dL glucose and 1.0 g/dL protein?',
-      back: 'Subtract 0.003–0.004 per 1 g/dL glucose (≈0.007–0.008) and 0.004 per 1 g/dL protein (0.004). Corrected SG = 1.032 − 0.008 − 0.004 = 1.020 (using 0.004/g glucose gives 1.020; using 0.003/g glucose gives 1.022). Dipstick SG is unaffected by glucose/protein.',
+      back: 'Subtract 0.003–0.004 per 1 g/dL glucose (0.006–0.008) and 0.004 per 1 g/dL protein (0.004). Corrected SG = 1.032 − 0.008 − 0.004 = 1.020 (using 0.004/g glucose gives 1.020; using 0.003/g glucose gives 1.022). Dipstick SG is unaffected by glucose/protein.',
       tags: ['specific-gravity', 'refractometer', 'calculations'],
     },
     {

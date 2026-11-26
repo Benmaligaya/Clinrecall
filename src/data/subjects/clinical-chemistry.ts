@@ -203,17 +203,17 @@ export const clinicalChemistrySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Shortened RBC survival from hemolytic anemia falsely lowers HbA1c despite true hyperglycemia.',
-          isCorrect: true,
-          rationale:
-            'Reticulocytosis and spherocytosis indicate active hemolysis. Rapid RBC turnover reduces the time hemoglobin circulates in plasma to undergo non-enzymatic glycation, causing a falsely normal/low HbA1c.',
-        },
-        {
-          id: 'B',
           text: 'Hexokinase suffers positive interference from free plasma hemoglobin at 340 nm.',
           isCorrect: false,
           rationale:
             'Automated analyzers use sample blanks or bichromatic wavelengths to correct mild hemolysis; even gross hemolysis does not explain a 148 mg/dL FPG discrepancy as cleanly as hemolysis-induced false-low HbA1c.',
+        },
+        {
+          id: 'B',
+          text: 'Shortened RBC survival from hemolytic anemia falsely lowers HbA1c despite true hyperglycemia.',
+          isCorrect: true,
+          rationale:
+            'Reticulocytosis and spherocytosis indicate active hemolysis. Rapid RBC turnover reduces the time hemoglobin circulates in plasma to undergo non-enzymatic glycation, causing a falsely normal/low HbA1c.',
         },
         {
           id: 'C',
@@ -244,10 +244,10 @@ export const clinicalChemistrySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'In vitro glycolysis by blood cells decreased glucose by roughly 5–7% per hour.',
-          isCorrect: true,
+          text: 'Glucose oxidase cannot measure glucose in serum separator tubes due to clot activator interference.',
+          isCorrect: false,
           rationale:
-            'Unseparated whole blood in an SST (no NaF antiglycolytic agent) undergoes cellular glycolysis at ~5–7% (7–10 mg/dL) per hour at room temperature, potentially masking impaired glucose tolerance or diabetes.',
+            'Serum from SST tubes is acceptable for glucose oxidase if separated from cells within 30 minutes of collection.',
         },
         {
           id: 'B',
@@ -258,10 +258,10 @@ export const clinicalChemistrySubject: SubjectModule = {
         },
         {
           id: 'C',
-          text: 'Glucose oxidase cannot measure glucose in serum separator tubes due to clot activator interference.',
-          isCorrect: false,
+          text: 'In vitro glycolysis by blood cells decreased glucose by roughly 5–7% per hour.',
+          isCorrect: true,
           rationale:
-            'Serum from SST tubes is acceptable for glucose oxidase if separated from cells within 30 minutes of collection.',
+            'Unseparated whole blood in an SST (no NaF antiglycolytic agent) undergoes cellular glycolysis at ~5–7% (7–10 mg/dL) per hour at room temperature, potentially masking impaired glucose tolerance or diabetes.',
         },
         {
           id: 'D',
@@ -330,17 +330,17 @@ export const clinicalChemistrySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Perform a 1:10 or 1:20 dilution with saline; massive enzyme activity exhausted NADH/substrate during the lag phase, violating zero-order kinetics.',
-          isCorrect: true,
-          rationale:
-            'When enzyme activity is extraordinarily high, all coenzyme/substrate (NADH) is consumed before the read window finishes, yielding a flat ΔA/min curve and a falsely low result. Diluting the sample restores zero-order kinetics.',
-        },
-        {
-          id: 'B',
           text: 'Report AST as 18 U/L because ischemic hepatitis selectively releases cytoplasmic ALT without AST.',
           isCorrect: false,
           rationale:
             'Ischemic hepatitis causes severe hepatocellular necrosis releasing both AST and ALT into the thousands; 18 U/L is an analytical artifact.',
+        },
+        {
+          id: 'B',
+          text: 'Perform a 1:10 or 1:20 dilution with saline; massive enzyme activity exhausted NADH/substrate during the lag phase, violating zero-order kinetics.',
+          isCorrect: true,
+          rationale:
+            'When enzyme activity is extraordinarily high, all coenzyme/substrate (NADH) is consumed before the read window finishes, yielding a flat ΔA/min curve and a falsely low result. Diluting the sample restores zero-order kinetics.',
         },
         {
           id: 'C',

@@ -9,11 +9,9 @@ import type {
 import { SUBJECT_THEMES } from '../../lib/theme';
 import { useStudy } from '../../store/StudyContext';
 import { CompletionCelebration } from './CompletionCelebration';
-import {
-  StudyStageHeader,
-  isEditableEventTarget,
-} from './FlashcardDeck';
+import { StudyStageHeader } from './FlashcardDeck';
 import { LabMascot } from './LabMascot';
+import { shouldIgnoreGlobalShortcut } from './studyShortcuts';
 
 export interface CaseMcqItem {
   mcq: CaseMCQ;
@@ -107,7 +105,7 @@ export function McqQuestionCard({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (isEditableEventTarget(event.target)) return;
+      if (shouldIgnoreGlobalShortcut(event)) return;
 
       if (!isAnswered) {
         const keyMap: Record<string, number> = {

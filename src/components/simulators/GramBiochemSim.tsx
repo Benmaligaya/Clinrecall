@@ -401,7 +401,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                 x="115"
                 y="198"
                 textAnchor="middle"
-                className="fill-[#64748B] dark:fill-[#94A3B8]"
+                className="fill-[#475569] dark:fill-[#94A3B8]"
                 fontSize="10"
                 fontWeight="700"
               >
@@ -413,7 +413,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                 x="345"
                 y="26"
                 textAnchor="middle"
-                className="fill-[#E11D48] dark:fill-[#FB7185]"
+                className="fill-[#BE123C] dark:fill-[#FB7185]"
                 fontSize="11.5"
                 fontWeight="800"
               >
@@ -490,7 +490,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                 x="345"
                 y="198"
                 textAnchor="middle"
-                className="fill-[#64748B] dark:fill-[#94A3B8]"
+                className="fill-[#475569] dark:fill-[#94A3B8]"
                 fontSize="10"
                 fontWeight="700"
               >
@@ -589,12 +589,12 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                           transition={{ duration: 1.2, repeat: Infinity, delay: idx * 0.15 }}
                         />
                       ))}
-                      <text x="230" y="42" textAnchor="middle" fill="#059669" fontSize="11.5" fontWeight="800">
+                      <text x="230" y="42" textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="11.5" fontWeight="800">
                         3% H₂O₂ → Rapid O₂ Bubbling (+)
                       </text>
                     </g>
                   ) : (
-                    <text x="230" y="42" textAnchor="middle" fill="#E11D48" fontSize="11.5" fontWeight="800">
+                    <text x="230" y="42" textAnchor="middle" className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="11.5" fontWeight="800">
                       3% H₂O₂ → Clear Drop, No Bubbles (−)
                     </text>
                   )}
@@ -612,7 +612,16 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                       <path d="M 200 132 L 260 112 L 260 156 Q 230 184 200 156 Z" fill="#FEF08A" />
                     )}
                   </g>
-                  <text x="230" y="32" textAnchor="middle" fill={activeOrg.coagulase.positive ? '#059669' : '#E11D48'} fontSize="11.5" fontWeight="800">
+                  <text
+                    x="230"
+                    y="32"
+                    textAnchor="middle"
+                    className={
+                      activeOrg.coagulase.positive ? 'fill-[#047857] dark:fill-[#34D399]' : 'fill-[#BE123C] dark:fill-[#FB7185]'
+                    }
+                    fontSize="11.5"
+                    fontWeight="800"
+                  >
                     {activeOrg.coagulase.positive
                       ? 'Rabbit Plasma Tube: Solid Fibrin Clot (+) Does Not Flow'
                       : 'Rabbit Plasma Tube: Remains Liquid (−) When Tilted'}
@@ -639,7 +648,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                     y="44"
                     textAnchor="middle"
                     className={
-                      activeOrg.oxidase.positive ? 'fill-[#6D28D9] dark:fill-[#C4B5FD]' : 'fill-[#64748B] dark:fill-[#94A3B8]'
+                      activeOrg.oxidase.positive ? 'fill-[#6D28D9] dark:fill-[#C4B5FD]' : 'fill-[#475569] dark:fill-[#94A3B8]'
                     }
                     fontSize="11.5"
                     fontWeight="800"
@@ -682,10 +691,10 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                       <line x1="214" y1="170" x2="244" y2="174" />
                     </g>
                   )}
-                  <text x="340" y="92" className="fill-[#64748B] dark:fill-[#94A3B8]" fontSize="10.5" fontWeight="700">
+                  <text x="340" y="92" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="10.5" fontWeight="700">
                     Slant (O₂)
                   </text>
-                  <text x="340" y="150" className="fill-[#64748B] dark:fill-[#94A3B8]" fontSize="10.5" fontWeight="700">
+                  <text x="340" y="150" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="10.5" fontWeight="700">
                     Butt (Anaerobic)
                   </text>
                   <text

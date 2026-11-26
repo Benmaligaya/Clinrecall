@@ -119,7 +119,7 @@ export function GlobalFlashcardsPage() {
         title={
           effectiveMode === 'due'
             ? 'Global Due Deck'
-            : 'All 50 MedTech Flashcards'
+            : `All ${allCards.length} MedTech Flashcards`
         }
       />
     </div>

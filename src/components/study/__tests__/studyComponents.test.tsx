@@ -2,7 +2,7 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { StudyProvider } from '../../../store/StudyContext';
 import { createDefaultState, loadStudyState, saveStudyState } from '../../../lib/storage';
 import { scheduleFlashcard } from '../../../lib/srs';
@@ -235,6 +235,63 @@ describe('FlashcardDeck', () => {
     expect(loadStudyState().flashcards['test-fc-1']?.needsReview).toBe(false);
     expect(screen.getByText(/deck complete/i)).toBeInTheDocument();
   });
+
+  it('ignores Space and 1-4 shortcuts when focused on a button or when a dialog is open', async () => {
+    const user = userEvent.setup();
+
+    function DeckWithDialogHarness() {
+      const [dialogOpen, setDialogOpen] = useState(false);
+      return (
+        <div>
+          <button type="button">Outside Button</button>
+          <button type="button" onClick={() => setDialogOpen(true)}>
+            Open Dialog
+          </button>
+          <button type="button" onClick={() => setDialogOpen(false)}>
+            Close Dialog
+          </button>
+          {dialogOpen && (
+            <div role="dialog" aria-modal="true" aria-label="Mock Modal">
+              Modal Open
+            </div>
+          )}
+          <FlashcardDeck items={[TEST_CARDS[0]!]} title="Guarded Deck" />
+        </div>
+      );
+    }
+
+    renderWithProviders(<DeckWithDialogHarness />);
+
+    const outsideBtn = screen.getByRole('button', { name: /outside button/i });
+    outsideBtn.focus();
+    await user.keyboard(' ');
+    expect(screen.queryByText(TEST_CARDS[0]!.card.back)).not.toBeInTheDocument();
+
+    // Open dialog -> Space on document.body must be ignored
+    await user.click(screen.getByRole('button', { name: /open dialog/i }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    (document.activeElement as HTMLElement | null)?.blur();
+    await user.keyboard(' ');
+    expect(screen.queryByText(TEST_CARDS[0]!.card.back)).not.toBeInTheDocument();
+
+    // Close dialog -> Space flips card
+    await user.click(screen.getByRole('button', { name: /close dialog/i }));
+    (document.activeElement as HTMLElement | null)?.blur();
+    await user.keyboard(' ');
+    expect(screen.getByText(TEST_CARDS[0]!.card.back)).toBeInTheDocument();
+
+    // Focus on Flip Back button -> pressing '3' must NOT rate the card
+    const flipBackBtn = screen.getByRole('button', { name: /flip back/i });
+    flipBackBtn.focus();
+    await user.keyboard('3');
+    expect(screen.queryByText(/deck complete/i)).not.toBeInTheDocument();
+
+    // Open dialog while flipped -> pressing '3' on document.body must NOT rate the card
+    await user.click(screen.getByRole('button', { name: /open dialog/i }));
+    (document.activeElement as HTMLElement | null)?.blur();
+    await user.keyboard('3');
+    expect(screen.queryByText(/deck complete/i)).not.toBeInTheDocument();
+  });
 });
 
 describe('CaseMcqRunner', () => {
@@ -265,6 +322,60 @@ describe('CaseMcqRunner', () => {
 
     await user.click(screen.getByRole('button', { name: /finish quiz/i }));
     expect(screen.getByText(/quiz complete/i)).toBeInTheDocument();
+  });
+
+  it('ignores 1-4 and Enter shortcuts when focused on a button or when a dialog is open', async () => {
+    const user = userEvent.setup();
+
+    function McqWithDialogHarness() {
+      const [dialogOpen, setDialogOpen] = useState(false);
+      return (
+        <div>
+          <button type="button" onClick={() => setDialogOpen((v) => !v)}>
+            Toggle Dialog
+          </button>
+          {dialogOpen && (
+            <div role="dialog" aria-modal="true" aria-label="Mock Modal">
+              Modal Open
+            </div>
+          )}
+          <CaseMcqRunner items={TEST_MCQS} title="Guarded MCQ Quiz" />
+        </div>
+      );
+    }
+
+    renderWithProviders(<McqWithDialogHarness />);
+
+    const toggleBtn = screen.getByRole('button', { name: /toggle dialog/i });
+    toggleBtn.focus();
+    await user.keyboard('1');
+    expect(screen.queryByText(TEST_MCQS[0]!.mcq.options[0]!.rationale)).not.toBeInTheDocument();
+
+    // Open dialog -> 1-4 on document.body must be ignored
+    await user.click(toggleBtn);
+    toggleBtn.blur();
+    await user.keyboard('1');
+    expect(screen.queryByText(TEST_MCQS[0]!.mcq.options[0]!.rationale)).not.toBeInTheDocument();
+
+    // Close dialog -> '1' selects option A
+    await user.click(toggleBtn);
+    toggleBtn.blur();
+    await user.keyboard('1');
+    expect(screen.getByText(TEST_MCQS[0]!.mcq.options[0]!.rationale)).toBeInTheDocument();
+
+    // Open dialog while answered -> Enter on document.body must NOT advance
+    await user.click(toggleBtn);
+    toggleBtn.blur();
+    await user.keyboard('{Enter}');
+    expect(screen.getByText(TEST_MCQS[0]!.mcq.question)).toBeInTheDocument();
+
+    // Close dialog, focus Next Case button, press Enter -> advances exactly 1 case (no double-advance)
+    await user.click(toggleBtn);
+    const nextBtn = screen.getByRole('button', { name: /next case/i });
+    nextBtn.focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByText(TEST_MCQS[1]!.mcq.question)).toBeInTheDocument();
+    expect(screen.queryByText(/quiz complete/i)).not.toBeInTheDocument();
   });
 });
 

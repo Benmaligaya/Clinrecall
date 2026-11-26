@@ -380,7 +380,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                       x="230"
                       y="138"
                       textAnchor="middle"
-                      className="fill-[#64748B] dark:fill-[#94A3B8]"
+                      className="fill-[#475569] dark:fill-[#94A3B8]"
                       fontSize="10.5"
                       fontWeight="700"
                     >
@@ -494,7 +494,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                 x="230"
                 y="208"
                 textAnchor="middle"
-                className="fill-[#64748B] dark:fill-[#94A3B8]"
+                className="fill-[#475569] dark:fill-[#94A3B8]"
                 fontSize="10.5"
                 fontWeight="700"
               >
@@ -691,13 +691,13 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                 fillOpacity="0.08"
               />
 
-              <text x={plotLeft + plotWidth * 0.14} y={40} textAnchor="middle" fill="#E11D48" fontSize="9.5" fontWeight="800">
+              <text x={plotLeft + plotWidth * 0.14} y={40} textAnchor="middle" className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="9.5" fontWeight="800">
                 Postzone
               </text>
-              <text x={plotLeft + plotWidth * 0.5} y={40} textAnchor="middle" fill="#059669" fontSize="9.5" fontWeight="800">
+              <text x={plotLeft + plotWidth * 0.5} y={40} textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="9.5" fontWeight="800">
                 Equivalence
               </text>
-              <text x={plotLeft + plotWidth * 0.86} y={40} textAnchor="middle" fill="#E11D48" fontSize="9.5" fontWeight="800">
+              <text x={plotLeft + plotWidth * 0.86} y={40} textAnchor="middle" className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="9.5" fontWeight="800">
                 Prozone
               </text>
 
@@ -726,7 +726,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                 x={(plotLeft + plotRight) / 2}
                 y={170}
                 textAnchor="middle"
-                className="fill-[#64748B] dark:fill-[#94A3B8]"
+                className="fill-[#475569] dark:fill-[#94A3B8]"
                 fontSize="10.5"
                 fontWeight="700"
               >
@@ -756,7 +756,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                   ].map((ag, idx) => (
                     <circle key={idx} cx={ag.cx} cy={ag.cy} r={11} fill="#7C3AED" stroke="#FFFFFF" strokeWidth="2" />
                   ))}
-                  <text x="210" y="122" textAnchor="middle" fill="#059669" fontSize="10.5" fontWeight="800">
+                  <text x="210" y="122" textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="10.5" fontWeight="800">
                     Multivalent Ag-Ab Cross-Linked Lattice → Visible Clump / Signal
                   </text>
                 </g>
@@ -774,7 +774,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                       <line x1={cx} y1={68} x2={cx} y2={78} stroke="#F43F5E" strokeWidth="2.5" />
                     </g>
                   ))}
-                  <text x="210" y="118" textAnchor="middle" fill="#E11D48" fontSize="10.5" fontWeight="800">
+                  <text x="210" y="118" textAnchor="middle" className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="10.5" fontWeight="800">
                     Antibody Excess: Every Epitope Blocked — No Lattice Bridge Forms
                   </text>
                 </g>
@@ -799,7 +799,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                   {[75, 210, 345].map((cx) => (
                     <circle key={cx} cx={cx} cy={84} r={7} fill="#FB7185" fillOpacity="0.8" />
                   ))}
-                  <text x="210" y="118" textAnchor="middle" fill="#E11D48" fontSize="10.5" fontWeight="800">
+                  <text x="210" y="118" textAnchor="middle" className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="10.5" fontWeight="800">
                     Antigen Excess: Free Antigen Saturates Fab Arms (High-Dose Hook)
                   </text>
                 </g>

@@ -12,6 +12,7 @@ import { SUBJECT_THEMES } from '../../lib/theme';
 import { useStudy } from '../../store/StudyContext';
 import { CompletionCelebration } from './CompletionCelebration';
 import { LabMascot } from './LabMascot';
+import { shouldIgnoreGlobalShortcut } from './studyShortcuts';
 
 export interface FlashcardDeckItem {
   card: Flashcard;
@@ -41,7 +42,7 @@ const RATING_BUTTONS: ReadonlyArray<{
     label: 'Hard',
     shortcut: '2',
     classes:
-      'bg-amber-500 text-white border-amber-700 hover:bg-amber-400 focus-visible:ring-amber-400',
+      'bg-amber-700 text-white border-amber-900 hover:bg-amber-800 focus-visible:ring-amber-500',
   },
   {
     rating: 'good',
@@ -55,23 +56,9 @@ const RATING_BUTTONS: ReadonlyArray<{
     label: 'Easy',
     shortcut: '4',
     classes:
-      'bg-[#10B981] text-white border-[#059669] hover:bg-[#34D399] focus-visible:ring-[#10B981]',
+      'bg-emerald-700 text-white border-emerald-900 hover:bg-emerald-800 focus-visible:ring-emerald-600',
   },
 ];
-
-/**
- * Returns true if keyboard focus is currently inside a text-entry control.
- */
-export function isEditableEventTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) {
-    return false;
-  }
-  const tagName = target.tagName;
-  if (tagName === 'INPUT' || tagName === 'TEXTAREA' || tagName === 'SELECT') {
-    return true;
-  }
-  return target.isContentEditable;
-}
 
 export interface StudyStageHeaderProps {
   title: string;
@@ -186,7 +173,7 @@ export function FlashcardFlipStage({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (isEditableEventTarget(event.target)) {
+      if (shouldIgnoreGlobalShortcut(event)) {
         return;
       }
       if (event.code === 'Space') {

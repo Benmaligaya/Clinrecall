@@ -59,7 +59,7 @@
   }
 
   .btn-tactile-success {
-    @apply btn-tactile bg-[#10B981] text-white border-[#059669] hover:bg-[#34D399];
+    @apply btn-tactile bg-emerald-700 text-white border-emerald-900 hover:bg-emerald-800;
   }
 
   .btn-tactile-alert {

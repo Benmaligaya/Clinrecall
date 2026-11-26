@@ -208,7 +208,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
 
               {/* Monochromator prism */}
               <polygon points="108,58 148,100 108,142" fill="#8B5CF6" fillOpacity="0.25" stroke="#8B5CF6" strokeWidth="2" />
-              <text x="122" y="156" textAnchor="middle" fill="#64748B" fontSize="10" fontWeight="600">
+              <text x="122" y="156" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="10" fontWeight="600">
                 Monochromator
               </text>
 
@@ -222,7 +222,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 animate={{ stroke: beamColor }}
                 transition={{ duration: 0.25 }}
               />
-              <text x={(72 + cuvetteX) / 2} y="82" textAnchor="middle" fill={beamColor} fontSize="12" fontWeight="700">
+              <text x={(72 + cuvetteX) / 2} y="82" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="12" fontWeight="700">
                 I₀ (100%)
               </text>
 
@@ -269,7 +269,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 24 }}
               />
-              <text x="240" y="38" textAnchor="middle" fill="#64748B" fontSize="11" fontWeight="700">
+              <text x="240" y="38" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="11" fontWeight="700">
                 Cuvette (b = {pathLength.toFixed(1)} cm)
               </text>
 
@@ -290,7 +290,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 x={(cuvetteX + cuvetteWidth + 404) / 2}
                 y="82"
                 textAnchor="middle"
-                fill={beamColor}
+                className="fill-[#475569] dark:fill-[#94A3B8]"
                 fontSize="12"
                 fontWeight="700"
               >
@@ -462,7 +462,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 fill="#10B981"
                 fillOpacity="0.1"
               />
-              <text x={zeroOrderX + 6} y={plotTop + 14} fill="#10B981" fontSize="9.5" fontWeight="700">
+              <text x={zeroOrderX + 6} y={plotTop + 14} className="fill-[#047857] dark:fill-[#34D399]" fontSize="9.5" fontWeight="700">
                 Zero-Order Zone
               </text>
 
@@ -480,7 +480,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 strokeWidth="1.75"
                 strokeDasharray="6 4"
               />
-              <text x={plotLeft + 8} y={plotTop - 6} fill="#F43F5E" fontSize="11" fontWeight="800">
+              <text x={plotLeft + 8} y={plotTop - 6} className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="11" fontWeight="800">
                 Vmax ({VMAX_DEFAULT} IU/L)
               </text>
 
@@ -504,7 +504,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 strokeDasharray="4 4"
               />
               <circle cx={kmX} cy={halfVmaxY} r={4.5} fill="#8B5CF6" />
-              <text x={kmX + 6} y={halfVmaxY + 14} fill="#7C3AED" fontSize="10.5" fontWeight="700">
+              <text x={kmX + 6} y={halfVmaxY + 14} className="fill-[#6D28D9] dark:fill-[#C4B5FD]" fontSize="10.5" fontWeight="700">
                 Km = {KM_DEFAULT} (½ Vmax)
               </text>
 
@@ -532,14 +532,14 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
               />
 
               {/* Axis titles */}
-              <text x={(plotLeft + plotRight) / 2} y={214} textAnchor="middle" fill="#64748B" fontSize="11" fontWeight="700">
+              <text x={(plotLeft + plotRight) / 2} y={214} textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="11" fontWeight="700">
                 Substrate Concentration [S] (mmol/L)
               </text>
               <text
                 x={18}
                 y={(plotTop + plotBottom) / 2}
                 textAnchor="middle"
-                fill="#64748B"
+                className="fill-[#475569] dark:fill-[#94A3B8]"
                 fontSize="11"
                 fontWeight="700"
                 transform={`rotate(-90 18 ${(plotTop + plotBottom) / 2})`}

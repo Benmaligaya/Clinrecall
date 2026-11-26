@@ -230,10 +230,10 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                     animate={{ fill: pad.color }}
                     transition={{ duration: 0.35 }}
                   />
-                  <text x={padX + 21} y="16" textAnchor="middle" fill="#64748B" fontSize="10" fontWeight="700">
+                  <text x={padX + 21} y="16" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="10" fontWeight="700">
                     {pad.label}
                   </text>
-                  <text x={padX + 21} y="84" textAnchor="middle" fill="#64748B" fontSize="10.5" fontWeight="800">
+                  <text x={padX + 21} y="84" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="10.5" fontWeight="800">
                     {pad.value}
                   </text>
                 </g>

@@ -192,9 +192,9 @@ export function StudioHeader() {
                   onClick={() => switchMode('break')}
                   aria-label="Switch to Break"
                   aria-pressed={mode === 'break'}
-                  className={`rounded-lg px-2 py-0.5 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] ${
+                  className={`rounded-lg px-2 py-0.5 text-[11px] font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
                     mode === 'break'
-                      ? 'bg-[#10B981] text-white'
+                      ? 'bg-emerald-700 text-white hover:bg-emerald-800'
                       : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-[#F8FAFC]'
                   }`}
                 >

@@ -97,12 +97,8 @@ describe('Full 5-subject MedTech curriculum registry', () => {
     ]);
   });
 
-  it('distributes correct MCQ option letters across A-D in each new subject', () => {
-    for (const subject of [
-      clinicalMicroscopySubject,
-      immunologySerologySubject,
-      microbiologySubject,
-    ]) {
+  it('distributes correct MCQ option letters across A-D in every subject', () => {
+    for (const subject of SUBJECTS) {
       const correctIds = subject.mcqs.map(
         (mcq) => mcq.options.find((o) => o.isCorrect)?.id,
       );
