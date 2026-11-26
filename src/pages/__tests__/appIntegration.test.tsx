@@ -128,11 +128,20 @@ describe('MedTech Finals Studio Integration', () => {
     expect(screen.getByRole('tab', { name: /case mcqs/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /weak spots/i })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('link', { name: /due cards/i }));
+    const dueCardsLink = screen.getByRole('link', { name: /due cards/i });
+    await user.click(dueCardsLink);
     expect(screen.getByText(/global due flashcards/i)).toBeInTheDocument();
+    const dueBadge = within(dueCardsLink).getByText('50');
+    expect(dueBadge).toHaveClass('bg-white/20', 'text-white');
+    expect(dueBadge).not.toHaveClass('text-[#7C3AED]');
 
-    await user.click(screen.getByRole('link', { name: /weak spots/i }));
+    const weakSpotsLink = screen.getByRole('link', { name: /weak spots/i });
+    await user.click(weakSpotsLink);
     expect(screen.getByText(/global weak spots/i)).toBeInTheDocument();
+    const weakBadge = within(weakSpotsLink).getByText('0');
+    expect(weakBadge).toHaveClass('bg-white/20', 'text-white');
+    expect(weakBadge).not.toHaveClass('text-[#F43F5E]');
+    expect(weakSpotsLink.querySelector('svg')).toHaveClass('text-white');
   });
 
   it('BackupModal rejects malformed JSON with inline error and applies valid backup only after confirmation', async () => {

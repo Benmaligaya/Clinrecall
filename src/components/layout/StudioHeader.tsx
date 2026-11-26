@@ -107,11 +107,24 @@ export function StudioHeader() {
                 }`
               }
             >
-              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Due Cards</span>
-              <span className="rounded-full bg-[#7C3AED]/15 px-1.5 py-0.5 text-[11px] font-extrabold text-[#7C3AED] dark:bg-[#8B5CF6]/25 dark:text-[#C4B5FD]">
-                {dueCount}
-              </span>
+              {({ isActive }) => (
+                <>
+                  <Layers
+                    className={`h-3.5 w-3.5 ${isActive ? 'text-white' : ''}`}
+                    aria-hidden="true"
+                  />
+                  <span>Due Cards</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[11px] font-extrabold ${
+                      isActive
+                        ? 'bg-white/20 text-white'
+                        : 'bg-[#7C3AED]/15 text-[#7C3AED] dark:bg-[#8B5CF6]/25 dark:text-[#C4B5FD]'
+                    }`}
+                  >
+                    {dueCount}
+                  </span>
+                </>
+              )}
             </NavLink>
 
             <NavLink
@@ -124,11 +137,24 @@ export function StudioHeader() {
                 }`
               }
             >
-              <ShieldAlert className="h-3.5 w-3.5 text-[#F43F5E]" aria-hidden="true" />
-              <span>Weak Spots</span>
-              <span className="rounded-full bg-[#F43F5E]/15 px-1.5 py-0.5 text-[11px] font-extrabold text-[#F43F5E] dark:bg-[#F43F5E]/25 dark:text-[#FB7185]">
-                {weakCount}
-              </span>
+              {({ isActive }) => (
+                <>
+                  <ShieldAlert
+                    className={`h-3.5 w-3.5 ${isActive ? 'text-white' : 'text-[#F43F5E]'}`}
+                    aria-hidden="true"
+                  />
+                  <span>Weak Spots</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[11px] font-extrabold ${
+                      isActive
+                        ? 'bg-white/20 text-white'
+                        : 'bg-[#F43F5E]/15 text-[#F43F5E] dark:bg-[#F43F5E]/25 dark:text-[#FB7185]'
+                    }`}
+                  >
+                    {weakCount}
+                  </span>
+                </>
+              )}
             </NavLink>
 
             <span
