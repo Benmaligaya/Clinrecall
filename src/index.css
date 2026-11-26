@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --studio-bg: #f7f6fb;
+  --studio-card: #ffffff;
+  --studio-border: #e5e0f5;
+  --studio-ink: #1a152e;
+  --studio-muted: #5b5475;
+  --studio-primary: #7c3aed;
+  --studio-primary-soft: #8b5cf6;
+  --studio-success: #10b981;
+  --studio-alert: #f43f5e;
+}
+
+.dark {
+  --studio-bg: #110e1b;
+  --studio-card: #1b162b;
+  --studio-border: #2e254b;
+  --studio-ink: #f8fafc;
+  --studio-muted: #a59ec4;
+}
+
+@layer base {
+  html {
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .studio-card {
+    @apply rounded-2xl border transition-colors;
+    background-color: var(--studio-card);
+    border-color: var(--studio-border);
+  }
+
+  .btn-tactile {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-b-4 px-4 py-2.5 font-semibold transition-all active:translate-y-0.5 active:border-b-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-tactile-primary {
+    @apply btn-tactile bg-[#7C3AED] text-white border-[#5B21B6] hover:bg-[#8B5CF6];
+  }
+
+  .btn-tactile-secondary {
+    @apply btn-tactile bg-white text-[#1A152E] border-[#E5E0F5] hover:bg-[#F7F6FB] dark:bg-[#1B162B] dark:text-[#F8FAFC] dark:border-[#2E254B] dark:hover:bg-[#241D38];
+  }
+
+  .btn-tactile-success {
+    @apply btn-tactile bg-[#10B981] text-white border-[#059669] hover:bg-[#34D399];
+  }
+
+  .btn-tactile-alert {
+    @apply btn-tactile bg-[#F43F5E] text-white border-[#BE123C] hover:bg-[#FB7185];
+  }
+}
