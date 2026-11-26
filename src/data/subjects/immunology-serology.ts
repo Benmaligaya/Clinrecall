@@ -158,24 +158,24 @@ export const immunologySerologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Prozone phenomenon due to massive antibody excess in secondary syphilis',
-          isCorrect: true,
-          rationale:
-            'In secondary syphilis, exceptionally high anticardiolipin antibody concentrations coat all antigen particles individually, preventing cross-linking lattice formation until diluted into the zone of equivalence.',
-        },
-        {
-          id: 'B',
           text: 'Postzone phenomenon due to cardiolipin antigen excess',
           isCorrect: false,
           rationale:
             'Postzone reflects excess antigen rather than excess patient antibody; diluting patient serum lowers antibody concentration—confirming prozone.',
         },
         {
-          id: 'C',
+          id: 'B',
           text: 'Complement interference inactivating IgG reagin antibodies',
           isCorrect: false,
           rationale:
             'RPR antigen contains choline chloride/EDTA so heat inactivation is unnecessary, and complement would not be overcome by simple saline dilution.',
+        },
+        {
+          id: 'C',
+          text: 'Prozone phenomenon due to massive antibody excess in secondary syphilis',
+          isCorrect: true,
+          rationale:
+            'In secondary syphilis, exceptionally high anticardiolipin antibody concentrations coat all antigen particles individually, preventing cross-linking lattice formation until diluted into the zone of equivalence.',
         },
         {
           id: 'D',
@@ -199,31 +199,31 @@ export const immunologySerologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'High-dose hook effect saturating both capture and detection antibodies',
-          isCorrect: true,
-          rationale:
-            'In a one-step sandwich immunoassay, extreme analyte concentrations (as in molar pregnancy or choriocarcinoma) saturate solid-phase capture and soluble signal antibodies separately, preventing sandwich formation until diluted.',
-        },
-        {
-          id: 'B',
           text: 'Prozone effect caused by endogenous anti-hCG autoantibodies',
           isCorrect: false,
           rationale:
             'Prozone refers to excess antibody blocking lattice formation; here the excess is the patient’s analyte (hCG antigen), producing a high-dose hook effect.',
         },
         {
-          id: 'C',
+          id: 'B',
           text: 'Heterophile antibody bridging creating a false-positive elevation',
           isCorrect: false,
           rationale:
             'Heterophile antibodies bridge capture and detection antibodies in the absence of analyte, causing falsely HIGH undiluted results that typically drop non-linearly on dilution.',
         },
         {
-          id: 'D',
+          id: 'C',
           text: 'Cross-reactivity with luteinizing hormone (LH)',
           isCorrect: false,
           rationale:
             'LH cross-reactivity would mildly elevate, not falsely suppress, an undiluted β-hCG result.',
+        },
+        {
+          id: 'D',
+          text: 'High-dose hook effect saturating both capture and detection antibodies',
+          isCorrect: true,
+          rationale:
+            'In a one-step sandwich immunoassay, extreme analyte concentrations (as in molar pregnancy or choriocarcinoma) saturate solid-phase capture and soluble signal antibodies separately, preventing sandwich formation until diluted.',
         },
       ],
     },
@@ -241,17 +241,17 @@ export const immunologySerologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'The patient has a markedly elevated FT4 (>4.0 ng/dL) because signal is inversely proportional to analyte concentration',
-          isCorrect: true,
-          rationale:
-            'In a competitive immunoassay, abundant unlabeled patient FT4 outcompetes HRP-T4 tracer for the limited capture antibody sites, leaving less enzyme bound and generating a lower absorbance than the 4.0 ng/dL calibrator.',
-        },
-        {
-          id: 'B',
           text: 'The patient has severe hypothyroidism (<0.1 ng/dL) because low absorbance indicates low analyte',
           isCorrect: false,
           rationale:
             'Direct proportionality (low signal = low analyte) applies to sandwich/non-competitive ELISA, not competitive assays where the calibration curve slopes downward.',
+        },
+        {
+          id: 'B',
+          text: 'The patient has a markedly elevated FT4 (>4.0 ng/dL) because signal is inversely proportional to analyte concentration',
+          isCorrect: true,
+          rationale:
+            'In a competitive immunoassay, abundant unlabeled patient FT4 outcompetes HRP-T4 tracer for the limited capture antibody sites, leaving less enzyme bound and generating a lower absorbance than the 4.0 ng/dL calibrator.',
         },
         {
           id: 'C',
@@ -328,24 +328,24 @@ export const immunologySerologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Type III hypersensitivity (circulating immune complex deposition activating classical complement)',
-          isCorrect: true,
-          rationale:
-            'Anti-dsDNA antibodies bind circulating DNA to form immune complexes that deposit in glomeruli and consume classical pathway complement components (decreasing C4, C3, and CH50)—classic Type III hypersensitivity.',
-        },
-        {
-          id: 'B',
           text: 'Type I hypersensitivity (IgE-mediated mast cell activation)',
           isCorrect: false,
           rationale:
             'Type I reactions involve IgE cross-linking on mast cells/basophils and do not consume C3, C4, or CH50.',
         },
         {
-          id: 'C',
+          id: 'B',
           text: 'Type II hypersensitivity against glomerular basement membrane type IV collagen',
           isCorrect: false,
           rationale:
             'Linear anti-GBM IgG deposition describes Goodpasture syndrome (Type II) rather than anti-dsDNA immune-complex lupus nephritis with hypocomplementemia.',
+        },
+        {
+          id: 'C',
+          text: 'Type III hypersensitivity (circulating immune complex deposition activating classical complement)',
+          isCorrect: true,
+          rationale:
+            'Anti-dsDNA antibodies bind circulating DNA to form immune complexes that deposit in glomeruli and consume classical pathway complement components (decreasing C4, C3, and CH50)—classic Type III hypersensitivity.',
         },
         {
           id: 'D',

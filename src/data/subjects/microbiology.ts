@@ -154,31 +154,31 @@ export const microbiologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Reject the specimen as saliva-contaminated and request a newly collected deep-cough sputum',
-          isCorrect: true,
-          rationale:
-            'Presence of >10–25 squamous epithelial cells/LPF with minimal PMNs indicates heavy upper respiratory/oral saliva contamination rather than a lower respiratory exudate; culturing it yields misleading normal oral flora.',
-        },
-        {
-          id: 'B',
           text: 'Proceed with full workup and susceptibility testing on all colonies growing on BAP and MacConkey',
           isCorrect: false,
           rationale:
             'Working up mixed oral flora from a rejected-quality sputum wastes resources and risks inappropriate broad-spectrum antibiotic therapy.',
         },
         {
-          id: 'C',
+          id: 'B',
           text: 'Repeat the Gram stain with extended acetone-alcohol decolorization',
           isCorrect: false,
           rationale:
             'Epithelial cell and PMN counts reflect specimen collection quality, not staining technique.',
         },
         {
-          id: 'D',
+          id: 'C',
           text: 'Report "No pathogens isolated" immediately without requesting recollection',
           isCorrect: false,
           rationale:
             'Because the specimen was inadequate/contaminated, true lower respiratory pathogens cannot be excluded; the clinician must be notified to collect a proper sample.',
+        },
+        {
+          id: 'D',
+          text: 'Reject the specimen as saliva-contaminated and request a newly collected deep-cough sputum',
+          isCorrect: true,
+          rationale:
+            'Presence of >10–25 squamous epithelial cells/LPF with minimal PMNs indicates heavy upper respiratory/oral saliva contamination rather than a lower respiratory exudate; culturing it yields misleading normal oral flora.',
         },
       ],
     },
@@ -196,17 +196,17 @@ export const microbiologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Staphylococcus saprophyticus',
-          isCorrect: true,
-          rationale:
-            'Catalase-positive, coagulase-negative Gram-positive cocci in clusters that are resistant to Novobiocin (≤15 mm) identify Staphylococcus saprophyticus, a classic cause of uncomplicated UTIs in young women.',
-        },
-        {
-          id: 'B',
           text: 'Staphylococcus epidermidis',
           isCorrect: false,
           rationale:
             'S. epidermidis is coagulase-negative but Novobiocin-susceptible (zone ≥16 mm) and more commonly associated with catheter/prosthetic infections.',
+        },
+        {
+          id: 'B',
+          text: 'Staphylococcus saprophyticus',
+          isCorrect: true,
+          rationale:
+            'Catalase-positive, coagulase-negative Gram-positive cocci in clusters that are resistant to Novobiocin (≤15 mm) identify Staphylococcus saprophyticus, a classic cause of uncomplicated UTIs in young women.',
         },
         {
           id: 'C',
@@ -238,24 +238,24 @@ export const microbiologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Streptococcus pneumoniae',
-          isCorrect: true,
-          rationale:
-            'S. pneumoniae is a catalase-negative, α-hemolytic lancet-shaped diplococcus that is Optochin-susceptible (≥14 mm) and soluble in bile (sodium deoxycholate activates autolysin LytA).',
-        },
-        {
-          id: 'B',
           text: 'Viridans streptococci (e.g., Streptococcus mitis)',
           isCorrect: false,
           rationale:
             'Viridans streptococci are also α-hemolytic and catalase-negative, but they are Optochin-resistant (<14 mm) and bile-insoluble.',
         },
         {
-          id: 'C',
+          id: 'B',
           text: 'Enterococcus faecium',
           isCorrect: false,
           rationale:
             'Enterococci are bile-esculin-positive (they grow in bile rather than lysing) and Optochin-resistant.',
+        },
+        {
+          id: 'C',
+          text: 'Streptococcus pneumoniae',
+          isCorrect: true,
+          rationale:
+            'S. pneumoniae is a catalase-negative, α-hemolytic lancet-shaped diplococcus that is Optochin-susceptible (≥14 mm) and soluble in bile (sodium deoxycholate activates autolysin LytA).',
         },
         {
           id: 'D',
@@ -323,31 +323,31 @@ export const microbiologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Pseudomonas aeruginosa',
-          isCorrect: true,
-          rationale:
-            'Pseudomonas aeruginosa is an oxidase-positive, non-fermentative (TSI K/NC) Gram-negative rod that produces pyocyanin (blue-green pigment), a grape-like aminoacetophenone odor, and grows at 42°C.',
-        },
-        {
-          id: 'B',
           text: 'Klebsiella pneumoniae',
           isCorrect: false,
           rationale:
             'Klebsiella pneumoniae is oxidase-negative, mucoid, lactose-fermenting (pink on MacConkey), and produces an A/A TSI reaction.',
         },
         {
-          id: 'C',
+          id: 'B',
           text: 'Acinetobacter baumannii',
           isCorrect: false,
           rationale:
             'Although Acinetobacter baumannii is also a non-fermenter (K/NC), it is oxidase-negative and does not produce blue-green pyocyanin.',
         },
         {
-          id: 'D',
+          id: 'C',
           text: 'Vibrio cholerae',
           isCorrect: false,
           rationale:
             'Vibrio cholerae is oxidase-positive, but it is a glucose fermenter (A/A or K/A on TSI) and grows as yellow sucrose-fermenting colonies on TCBS rather than producing pyocyanin.',
+        },
+        {
+          id: 'D',
+          text: 'Pseudomonas aeruginosa',
+          isCorrect: true,
+          rationale:
+            'Pseudomonas aeruginosa is an oxidase-positive, non-fermentative (TSI K/NC) Gram-negative rod that produces pyocyanin (blue-green pigment), a grape-like aminoacetophenone odor, and grows at 42°C.',
         },
       ],
     },

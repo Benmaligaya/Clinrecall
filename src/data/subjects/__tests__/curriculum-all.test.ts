@@ -96,4 +96,17 @@ describe('Full 5-subject MedTech curriculum registry', () => {
       'enterobacterales-biochem',
     ]);
   });
+
+  it('distributes correct MCQ option letters across A-D in each new subject', () => {
+    for (const subject of [
+      clinicalMicroscopySubject,
+      immunologySerologySubject,
+      microbiologySubject,
+    ]) {
+      const correctIds = subject.mcqs.map(
+        (mcq) => mcq.options.find((o) => o.isCorrect)?.id,
+      );
+      expect(new Set(correctIds)).toEqual(new Set(['A', 'B', 'C', 'D']));
+    }
+  });
 });

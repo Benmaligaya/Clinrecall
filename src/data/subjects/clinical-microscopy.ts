@@ -159,17 +159,17 @@ export const clinicalMicroscopySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Bence Jones protein (monoclonal immunoglobulin light chains)',
-          isCorrect: true,
-          rationale:
-            'The dipstick protein pad (tetrabromophenol blue) is primarily sensitive to albumin and fails to detect free immunoglobulin light chains. SSA precipitates all proteins non-selectively, yielding a 3+ reaction.',
-        },
-        {
-          id: 'B',
           text: 'Radiopaque contrast media',
           isCorrect: false,
           rationale:
             'Radiopaque contrast media can cause a false-positive SSA reaction and markedly elevate refractometer SG (>1.040), but it would not explain hyperproteinemia (10.8 g/dL) with bone pain and anemia.',
+        },
+        {
+          id: 'B',
+          text: 'Bence Jones protein (monoclonal immunoglobulin light chains)',
+          isCorrect: true,
+          rationale:
+            'The dipstick protein pad (tetrabromophenol blue) is primarily sensitive to albumin and fails to detect free immunoglobulin light chains. SSA precipitates all proteins non-selectively, yielding a 3+ reaction.',
         },
         {
           id: 'C',
@@ -202,24 +202,24 @@ export const clinicalMicroscopySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Myoglobinuria secondary to exertional rhabdomyolysis',
-          isCorrect: true,
-          rationale:
-            'Both hemoglobin and myoglobin possess heme pseudoperoxidase activity that produces a uniform 4+ green dipstick reaction without sediment RBCs. Massive CK elevation with normal serum haptoglobin confirms rhabdomyolysis/myoglobinuria over intravascular hemolysis.',
-        },
-        {
-          id: 'B',
           text: 'Intravascular hemolysis with hemoglobinuria',
           isCorrect: false,
           rationale:
             'Intravascular hemolysis depletes serum haptoglobin (<30 mg/dL) as free hemoglobin binds haptoglobin, whereas here haptoglobin is normal and CK is massively elevated.',
         },
         {
-          id: 'C',
+          id: 'B',
           text: 'Acute post-streptococcal glomerulonephritis',
           isCorrect: false,
           rationale:
             'Glomerulonephritis presents with dysmorphic RBCs and RBC casts in the sediment and a speckled (not uniform) blood pad prior to lysis.',
+        },
+        {
+          id: 'C',
+          text: 'Myoglobinuria secondary to exertional rhabdomyolysis',
+          isCorrect: true,
+          rationale:
+            'Both hemoglobin and myoglobin possess heme pseudoperoxidase activity that produces a uniform 4+ green dipstick reaction without sediment RBCs. Massive CK elevation with normal serum haptoglobin confirms rhabdomyolysis/myoglobinuria over intravascular hemolysis.',
         },
         {
           id: 'D',
@@ -287,31 +287,31 @@ export const clinicalMicroscopySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Calcium oxalate (monohydrate dumbbells & dihydrate envelopes) from ethylene glycol poisoning',
-          isCorrect: true,
-          rationale:
-            'Ethylene glycol is metabolized by alcohol dehydrogenase to glycolic and oxalic acids, causing high-anion-gap metabolic acidosis and precipitation of calcium oxalate monohydrate (dumbbells) and dihydrate (envelopes) in renal tubules.',
-        },
-        {
-          id: 'B',
           text: 'Triple phosphate (struvite) crystals from methanol poisoning',
           isCorrect: false,
           rationale:
             'Triple phosphate forms coffin-lid prisms in alkaline urine (pH > 7.0), whereas methanol produces formic acid without calcium oxalate crystalluria.',
         },
         {
-          id: 'C',
+          id: 'B',
           text: 'Cystine crystals from isopropanol ingestion',
           isCorrect: false,
           rationale:
             'Cystine forms hexagonal plates in inherited cystinuria; isopropanol causes ketosis without metabolic acidosis or crystalluria.',
         },
         {
-          id: 'D',
+          id: 'C',
           text: 'Ammonium biurate crystals from salicylate overdose',
           isCorrect: false,
           rationale:
             'Ammonium biurate appears as yellow-brown "thorny apples" in old alkaline urine and is unrelated to high osmolar-gap ethylene glycol ingestion.',
+        },
+        {
+          id: 'D',
+          text: 'Calcium oxalate (monohydrate dumbbells & dihydrate envelopes) from ethylene glycol poisoning',
+          isCorrect: true,
+          rationale:
+            'Ethylene glycol is metabolized by alcohol dehydrogenase to glycolic and oxalic acids, causing high-anion-gap metabolic acidosis and precipitation of calcium oxalate monohydrate (dumbbells) and dihydrate (envelopes) in renal tubules.',
         },
       ],
     },
@@ -329,17 +329,17 @@ export const clinicalMicroscopySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Triple phosphate (magnesium ammonium phosphate) crystals driven by urease-producing Proteus mirabilis',
-          isCorrect: true,
-          rationale:
-            'Urease-producing bacteria such as Proteus mirabilis hydrolyze urea into ammonia, alkalinizing urine (pH > 8.0) and precipitating magnesium ammonium phosphate ("coffin-lid" triple phosphate) stones.',
-        },
-        {
-          id: 'B',
           text: 'Uric acid crystals driven by Escherichia coli',
           isCorrect: false,
           rationale:
             'Uric acid crystals form in acidic urine (pH < 5.5) as yellow-brown rhombic/rosette forms, and E. coli is urease-negative.',
+        },
+        {
+          id: 'B',
+          text: 'Triple phosphate (magnesium ammonium phosphate) crystals driven by urease-producing Proteus mirabilis',
+          isCorrect: true,
+          rationale:
+            'Urease-producing bacteria such as Proteus mirabilis hydrolyze urea into ammonia, alkalinizing urine (pH > 8.0) and precipitating magnesium ammonium phosphate ("coffin-lid" triple phosphate) stones.',
         },
         {
           id: 'C',
