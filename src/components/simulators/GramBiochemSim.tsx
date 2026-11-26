@@ -348,7 +348,14 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
               <line x1="230" y1="16" x2="230" y2="204" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="5 4" />
 
               {/* Left Panel: Gram-Positive */}
-              <text x="115" y="26" textAnchor="middle" fill="#6D28D9" fontSize="11.5" fontWeight="800">
+              <text
+                x="115"
+                y="26"
+                textAnchor="middle"
+                className="fill-[#6D28D9] dark:fill-[#C4B5FD]"
+                fontSize="11.5"
+                fontWeight="800"
+              >
                 Gram-Positive (Thick Peptidoglycan)
               </text>
               {/* Cell Wall Cross Section */}
@@ -390,12 +397,26 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                   transition={{ duration: 0.3 }}
                 />
               ))}
-              <text x="115" y="198" textAnchor="middle" fill="#64748B" fontSize="10" fontWeight="700">
+              <text
+                x="115"
+                y="198"
+                textAnchor="middle"
+                className="fill-[#64748B] dark:fill-[#94A3B8]"
+                fontSize="10"
+                fontWeight="700"
+              >
                 Retains CV-I → {currentGram.gramPosColorLabel}
               </text>
 
               {/* Right Panel: Gram-Negative */}
-              <text x="345" y="26" textAnchor="middle" fill="#E11D48" fontSize="11.5" fontWeight="800">
+              <text
+                x="345"
+                y="26"
+                textAnchor="middle"
+                className="fill-[#E11D48] dark:fill-[#FB7185]"
+                fontSize="11.5"
+                fontWeight="800"
+              >
                 Gram-Negative (Outer LPS + Thin Wall)
               </text>
 
@@ -416,7 +437,16 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                 }}
                 transition={{ duration: 0.3 }}
               />
-              <text x="345" y="54" textAnchor="middle" fill="#0F172A" fontSize="8" fontWeight="800">
+              <text
+                x="345"
+                y="54"
+                textAnchor="middle"
+                className={
+                  currentGram.gramNegOuterIntact ? 'fill-[#0F172A] dark:fill-[#0F172A]' : 'fill-[#0F172A] dark:fill-[#E2E8F0]'
+                }
+                fontSize="8"
+                fontWeight="800"
+              >
                 {currentGram.gramNegOuterIntact ? 'Outer LPS Membrane' : 'LPS Dissolved by Decolorizer'}
               </text>
 
@@ -456,7 +486,14 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                   transition={{ duration: 0.3 }}
                 />
               ))}
-              <text x="345" y="198" textAnchor="middle" fill="#64748B" fontSize="10" fontWeight="700">
+              <text
+                x="345"
+                y="198"
+                textAnchor="middle"
+                className="fill-[#64748B] dark:fill-[#94A3B8]"
+                fontSize="10"
+                fontWeight="700"
+              >
                 Appearance → {currentGram.gramNegColorLabel}
               </text>
             </motion.svg>
@@ -597,7 +634,16 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                     }}
                     transition={{ duration: 0.3 }}
                   />
-                  <text x="230" y="44" textAnchor="middle" fill={activeOrg.oxidase.positive ? '#6D28D9' : '#64748B'} fontSize="11.5" fontWeight="800">
+                  <text
+                    x="230"
+                    y="44"
+                    textAnchor="middle"
+                    className={
+                      activeOrg.oxidase.positive ? 'fill-[#6D28D9] dark:fill-[#C4B5FD]' : 'fill-[#64748B] dark:fill-[#94A3B8]'
+                    }
+                    fontSize="11.5"
+                    fontWeight="800"
+                  >
                     {activeOrg.oxidase.positive
                       ? 'TMPD Reagent Strip → Deep Purple Indophenol (+) in <10 s'
                       : 'TMPD Reagent Strip → Colorless (−)'}
@@ -636,13 +682,20 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                       <line x1="214" y1="170" x2="244" y2="174" />
                     </g>
                   )}
-                  <text x="340" y="92" fill="#64748B" fontSize="10.5" fontWeight="700">
+                  <text x="340" y="92" className="fill-[#64748B] dark:fill-[#94A3B8]" fontSize="10.5" fontWeight="700">
                     Slant (O₂)
                   </text>
-                  <text x="340" y="150" fill="#64748B" fontSize="10.5" fontWeight="700">
+                  <text x="340" y="150" className="fill-[#64748B] dark:fill-[#94A3B8]" fontSize="10.5" fontWeight="700">
                     Butt (Anaerobic)
                   </text>
-                  <text x="110" y="112" textAnchor="middle" fill="#1E1B4B" fontSize="11" fontWeight="800">
+                  <text
+                    x="110"
+                    y="112"
+                    textAnchor="middle"
+                    className="fill-[#1E1B4B] dark:fill-[#F8FAFC]"
+                    fontSize="11"
+                    fontWeight="800"
+                  >
                     {activeOrg.tsi.label}
                   </text>
                 </g>

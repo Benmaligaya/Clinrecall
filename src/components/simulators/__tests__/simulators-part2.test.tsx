@@ -105,3 +105,29 @@ describe('SimulatorRenderer', () => {
     }
   });
 });
+
+describe('Dark-mode SVG text contrast', () => {
+  it('uses dark:fill- classes without hardcoded dark fill attributes on SVG background labels', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<ElisaHookSim initialPreset="elisa-principles" />);
+
+    await user.click(screen.getByRole('button', { name: /chromogenic substrate/i }));
+    const chromogenSvgLabel = screen.getByText(/TMB \+ H₂O₂ → Yellow Chromogen \(450 nm\)/i);
+    expect(chromogenSvgLabel).not.toHaveAttribute('fill');
+    expect(chromogenSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
+    unmount();
+
+    render(<GramBiochemSim initialPreset="gram-stain" />);
+    await user.click(screen.getByRole('button', { name: /decolorizer/i }));
+    const lpsSvgLabel = screen.getByText(/LPS Dissolved by Decolorizer/i);
+    expect(lpsSvgLabel).not.toHaveAttribute('fill');
+    expect(lpsSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
+
+    await user.click(screen.getByRole('tab', { name: /biochemical bench/i }));
+    await user.click(screen.getByRole('button', { name: /salmonella enterica/i }));
+    await user.click(screen.getByRole('button', { name: /tsi slant/i }));
+    const tsiSvgLabel = screen.getByText('K/A + H₂S (+)', { selector: 'text' });
+    expect(tsiSvgLabel).not.toHaveAttribute('fill');
+    expect(tsiSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
+  });
+});

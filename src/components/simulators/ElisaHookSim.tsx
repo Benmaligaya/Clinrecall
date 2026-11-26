@@ -376,7 +376,14 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                     )}
 
                   {format === 'direct' && (
-                    <text x="230" y="138" textAnchor="middle" fill="#64748B" fontSize="10.5" fontWeight="700">
+                    <text
+                      x="230"
+                      y="138"
+                      textAnchor="middle"
+                      className="fill-[#64748B] dark:fill-[#94A3B8]"
+                      fontSize="10.5"
+                      fontWeight="700"
+                    >
                       Well Blocked (BSA/Casein)
                     </text>
                   )}
@@ -470,13 +477,27 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                       transition={{ duration: 1.4, repeat: Infinity, delay: idx * 0.2 }}
                     />
                   ))}
-                  <text x="230" y="54" textAnchor="middle" fill="#92400E" fontSize="11" fontWeight="800">
+                  <text
+                    x="230"
+                    y="54"
+                    textAnchor="middle"
+                    className="fill-[#92400E] dark:fill-[#FDE047]"
+                    fontSize="11"
+                    fontWeight="800"
+                  >
                     TMB + H₂O₂ → Yellow Chromogen (450 nm)
                   </text>
                 </g>
               )}
 
-              <text x="230" y="208" textAnchor="middle" fill="#64748B" fontSize="10.5" fontWeight="700">
+              <text
+                x="230"
+                y="208"
+                textAnchor="middle"
+                className="fill-[#64748B] dark:fill-[#94A3B8]"
+                fontSize="10.5"
+                fontWeight="700"
+              >
                 Polystyrene Solid-Phase Microwell · Wash cycles remove unbound reagents
               </text>
             </motion.svg>
@@ -701,7 +722,14 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                 transition={{ type: 'spring', stiffness: 260, damping: 24 }}
               />
 
-              <text x={(plotLeft + plotRight) / 2} y={170} textAnchor="middle" fill="#64748B" fontSize="10.5" fontWeight="700">
+              <text
+                x={(plotLeft + plotRight) / 2}
+                y={170}
+                textAnchor="middle"
+                className="fill-[#64748B] dark:fill-[#94A3B8]"
+                fontSize="10.5"
+                fontWeight="700"
+              >
                 Increasing Antibody Concentration (← Diluted · Undiluted Serum →)
               </text>
             </motion.svg>
