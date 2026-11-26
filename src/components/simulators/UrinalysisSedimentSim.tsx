@@ -294,6 +294,7 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                 <g>
                   {/* Hyaline cast (low-refractile clear cylinder) */}
                   <motion.rect
+                    data-testid="hyaline-cast-rect"
                     x="118"
                     y="72"
                     width="96"
@@ -304,7 +305,7 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                     stroke="#94A3B8"
                     strokeDasharray="4 3"
                     strokeWidth="1.5"
-                    animate={{ y: [72, 75, 72] }}
+                    animate={{ attrY: [72, 75, 72] }}
                     transition={{ duration: 3.5, repeat: Infinity }}
                   />
                   {/* Squamous epithelial cell */}
@@ -343,23 +344,25 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                   <circle cx="142" cy="136" r="9" fill="#DDD6FE" stroke="#7C3AED" strokeWidth="1.5" />
                   <circle cx="142" cy="136" r="3.5" fill="#5B21B6" />
                   <motion.rect
+                    data-testid="uti-rod-1"
                     x="196"
                     y="128"
                     width="14"
                     height="4.5"
                     rx="2.2"
                     fill="#F43F5E"
-                    animate={{ x: [196, 206, 196], rotate: [12, -10, 12] }}
+                    animate={{ attrX: [196, 206, 196], rotate: [12, -10, 12] }}
                     transition={{ duration: 1.8, repeat: Infinity }}
                   />
                   <motion.rect
+                    data-testid="uti-rod-2"
                     x="222"
                     y="142"
                     width="14"
                     height="4.5"
                     rx="2.2"
                     fill="#F43F5E"
-                    animate={{ x: [222, 214, 222], rotate: [-20, 8, -20] }}
+                    animate={{ attrX: [222, 214, 222], rotate: [-20, 8, -20] }}
                     transition={{ duration: 2.1, repeat: Infinity }}
                   />
                 </g>

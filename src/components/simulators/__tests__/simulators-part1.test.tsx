@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SpectrophotometrySim } from '../SpectrophotometrySim';
 import { RbcCoagulationSim } from '../RbcCoagulationSim';
@@ -108,5 +108,60 @@ describe('UrinalysisSedimentSim', () => {
     await user.click(screen.getByRole('button', { name: /alkaline triple phosphate/i }));
     expect(screen.getByText(/pH:\s*8\.0/i)).toBeInTheDocument();
     expect(screen.getByTestId('sediment-caption').textContent).toMatch(/coffin-lid|triple phosphate/i);
+  });
+
+  it('uses SVG viewBox attributes without CSS translateX/Y stacking on animated cuvette, cast, and bacteria rects', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<SpectrophotometrySim initialPreset="beer-lambert" />);
+
+    const cuvetteRect = screen.getByTestId('cuvette-rect');
+    expect(cuvetteRect).toHaveAttribute('x', '203');
+    expect(cuvetteRect.style.transform).not.toContain('translateX');
+
+    const chromogenRect = screen.getByTestId('chromogen-rect');
+    expect(chromogenRect).toHaveAttribute('x', '207');
+    expect(chromogenRect.style.transform).not.toContain('translateX');
+    unmount();
+
+    render(<UrinalysisSedimentSim initialPreset="dipstick-chemistry" />);
+    const hyalineCast = screen.getByTestId('hyaline-cast-rect');
+    expect(hyalineCast).toHaveAttribute('x', '118');
+    expect(hyalineCast).toHaveAttribute('y', '72');
+    expect(hyalineCast.style.transform).not.toContain('translateY');
+
+    await user.click(screen.getByRole('button', { name: /acute bacterial uti/i }));
+    const rod1 = screen.getByTestId('uti-rod-1');
+    const rod2 = screen.getByTestId('uti-rod-2');
+    expect(rod1).toHaveAttribute('x');
+    expect(rod2).toHaveAttribute('x');
+    expect(rod1.style.transform).not.toContain('translateX');
+    expect(rod2.style.transform).not.toContain('translateX');
+  });
+});
+
+describe('RbcCoagulationSim SVG keyboard accessibility & Fibrinogen blocked state', () => {
+  it('supports keyboard activation on coagulation SVG factor nodes and shows Fibrinogen blocked state for Common pathway', async () => {
+    const user = userEvent.setup();
+    render(<RbcCoagulationSim initialPreset="coagulation-cascade" />);
+
+    const extrinsicNode = screen.getByRole('button', { name: /tissue factor and factor vii cascade node/i });
+    expect(extrinsicNode).toHaveAttribute('tabindex', '0');
+    extrinsicNode.focus();
+    await user.keyboard('{Enter}');
+
+    expect(screen.getByText(/PT:\s*Prolonged/i)).toBeInTheDocument();
+    expect(screen.getByText(/aPTT:\s*Normal/i)).toBeInTheDocument();
+
+    const commonNode = screen.getByRole('button', { name: /common pathway factor x and v cascade node/i });
+    commonNode.focus();
+    await user.keyboard(' ');
+
+    expect(screen.getByText(/PT:\s*Prolonged/i)).toBeInTheDocument();
+    expect(screen.getByText(/aPTT:\s*Prolonged/i)).toBeInTheDocument();
+    const fibrinogenNode = screen.getByTestId('coag-node-fibrinogen');
+    expect(fibrinogenNode).toHaveAttribute('data-blocked', 'true');
+    await waitFor(() => {
+      expect(fibrinogenNode.getAttribute('fill')).toMatch(/#F43F5E|rgba\(244,\s*63,\s*94,\s*1\)/i);
+    });
   });
 });

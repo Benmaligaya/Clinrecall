@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Activity, Droplets, GitBranch } from 'lucide-react';
 
@@ -194,6 +194,13 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
   const activeCoag = COAG_PROFILES.find((p) => p.id === coagId) ?? COAG_PROFILES[0]!;
 
   const isNodeBlocked = (node: string) => activeCoag.blockedNodes.includes(node);
+
+  const handleNodeKeyDown = (e: KeyboardEvent<SVGGElement>, nextId: CoagStateId) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setCoagId(nextId);
+    }
+  };
 
   return (
     <section
@@ -473,8 +480,8 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
 
             <motion.svg
               viewBox="0 0 480 250"
-              role="img"
-              aria-label={`Coagulation cascade diagram for ${activeCoag.label}: PT ${activeCoag.ptStatus}, aPTT ${activeCoag.apttStatus}`}
+              role="group"
+              aria-label={`Interactive coagulation cascade diagram for ${activeCoag.label}: PT ${activeCoag.ptStatus}, aPTT ${activeCoag.apttStatus}`}
               className="h-60 w-full rounded-xl bg-white/80 dark:bg-[#1B162B]"
             >
               {/* Pathway Labels */}
@@ -523,8 +530,13 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
 
               {/* Intrinsic Factor XII */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-pressed={coagId === 'factor-xii'}
+                aria-label="Factor XII cascade node"
                 onClick={() => setCoagId('factor-xii')}
-                style={{ cursor: 'pointer' }}
+                onKeyDown={(e) => handleNodeKeyDown(e, 'factor-xii')}
+                className="cursor-pointer focus:outline-none"
               >
                 <motion.rect
                   x="68"
@@ -550,8 +562,13 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
 
               {/* Intrinsic Factors IX + VIII */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-pressed={coagId === 'factor-viii'}
+                aria-label="Factor IX and VIII Tenase cascade node"
                 onClick={() => setCoagId('factor-viii')}
-                style={{ cursor: 'pointer' }}
+                onKeyDown={(e) => handleNodeKeyDown(e, 'factor-viii')}
+                className="cursor-pointer focus:outline-none"
               >
                 <motion.rect
                   x="56"
@@ -571,8 +588,13 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
 
               {/* Extrinsic TF + VII */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-pressed={coagId === 'factor-vii'}
+                aria-label="Tissue Factor and Factor VII cascade node"
                 onClick={() => setCoagId('factor-vii')}
-                style={{ cursor: 'pointer' }}
+                onKeyDown={(e) => handleNodeKeyDown(e, 'factor-vii')}
+                className="cursor-pointer focus:outline-none"
               >
                 <motion.rect
                   x="306"
@@ -590,8 +612,13 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
 
               {/* Common X + V */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-pressed={coagId === 'common'}
+                aria-label="Common pathway Factor X and V cascade node"
                 onClick={() => setCoagId('common')}
-                style={{ cursor: 'pointer' }}
+                onKeyDown={(e) => handleNodeKeyDown(e, 'common')}
+                className="cursor-pointer focus:outline-none"
               >
                 <motion.rect
                   x="184"
@@ -611,8 +638,13 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
 
               {/* Prothrombin II -> Thrombin */}
               <g
+                role="button"
+                tabIndex={0}
+                aria-pressed={coagId === 'common'}
+                aria-label="Factor II Prothrombin cascade node"
                 onClick={() => setCoagId('common')}
-                style={{ cursor: 'pointer' }}
+                onKeyDown={(e) => handleNodeKeyDown(e, 'common')}
+                className="cursor-pointer focus:outline-none"
               >
                 <motion.rect
                   x="176"
@@ -629,10 +661,31 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
               </g>
 
               {/* Fibrinogen I -> Fibrin clot */}
-              <rect x="164" y="228" width="152" height="18" rx="6" fill="#0F172A" />
-              <text x="240" y="240.5" textAnchor="middle" fill="#F8FAFC" fontSize="10" fontWeight="700">
-                I (Fibrinogen → Fibrin Clot)
-              </text>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-pressed={coagId === 'common'}
+                aria-label="Factor I Fibrinogen cascade node"
+                onClick={() => setCoagId('common')}
+                onKeyDown={(e) => handleNodeKeyDown(e, 'common')}
+                className="cursor-pointer focus:outline-none"
+              >
+                <motion.rect
+                  data-testid="coag-node-fibrinogen"
+                  data-blocked={isNodeBlocked('I') ? 'true' : 'false'}
+                  x="164"
+                  y="228"
+                  width="152"
+                  height="18"
+                  rx="6"
+                  initial={false}
+                  animate={{ fill: isNodeBlocked('I') ? '#F43F5E' : '#0F172A' }}
+                  transition={{ duration: 0.15 }}
+                />
+                <text x="240" y="240.5" textAnchor="middle" fill="#F8FAFC" fontSize="10" fontWeight="700">
+                  I (Fibrinogen → Fibrin Clot)
+                </text>
+              </g>
             </motion.svg>
 
             <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#E5E0F5] bg-white px-3 py-2 text-xs font-bold text-[#1A152E] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]">

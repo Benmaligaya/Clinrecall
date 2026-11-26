@@ -237,7 +237,10 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
 
               {/* Cuvette container */}
               <motion.rect
+                data-testid="cuvette-rect"
+                x={cuvetteX}
                 y="46"
+                width={cuvetteWidth}
                 height="112"
                 rx="8"
                 fill="#FFFFFF"
@@ -245,18 +248,21 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 stroke="#7C3AED"
                 strokeWidth="2.5"
                 initial={false}
-                animate={{ x: cuvetteX, width: cuvetteWidth }}
+                animate={{ attrX: cuvetteX, width: cuvetteWidth }}
                 transition={{ type: 'spring', stiffness: 260, damping: 24 }}
               />
 
               {/* Chromogen solution inside cuvette */}
               <motion.rect
+                data-testid="chromogen-rect"
+                x={cuvetteX + 4}
                 y="60"
+                width={cuvetteWidth - 8}
                 height="94"
                 rx="4"
                 initial={false}
                 animate={{
-                  x: cuvetteX + 4,
+                  attrX: cuvetteX + 4,
                   width: cuvetteWidth - 8,
                   fill: beamColor,
                   fillOpacity: liquidOpacity,
