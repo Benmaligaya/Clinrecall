@@ -1,30 +1,35 @@
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { StudioHeader } from './components/layout/StudioHeader';
+import { DashboardPage } from './pages/DashboardPage';
+import { GlobalFlashcardsPage } from './pages/GlobalFlashcardsPage';
+import { GlobalWeakSpotsPage } from './pages/GlobalWeakSpotsPage';
+import { SubjectWorkspacePage } from './pages/SubjectWorkspacePage';
+import { StudyProvider } from './store/StudyContext';
 
-function StudioShellPlaceholder() {
-  return (
-    <main className="mx-auto flex min-h-screen max-w-5xl flex-col items-center justify-center px-6 py-12 text-center">
-      <div className="studio-card max-w-lg p-8 shadow-sm">
-        <span className="inline-block rounded-full bg-[#7C3AED]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#A59EC4]">
-          Clinical Studio
-        </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight">
-          MedTech Finals Studio
-        </h1>
-        <p className="mt-2 text-sm text-[#5B5475] dark:text-[#A59EC4]">
-          Offline-ready active recall workbench for 3rd-year Medical Technology finals.
-        </p>
-      </div>
-    </main>
-  );
-}
-
+/**
+ * Root application shell with persistent StudyContext, HashRouter static navigation, and Gizmo-inspired theme.
+ */
 export function App() {
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="*" element={<StudioShellPlaceholder />} />
-      </Routes>
-    </HashRouter>
+    <StudyProvider>
+      <HashRouter>
+        <div className="min-h-screen bg-[#F7F6FB] text-[#1A152E] transition-colors dark:bg-[#110E1B] dark:text-[#F8FAFC]">
+          <StudioHeader />
+          <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+            <Routes>
+              <Route path="/" element={<DashboardPage />} />
+              <Route
+                path="/subject/:subjectId"
+                element={<SubjectWorkspacePage />}
+              />
+              <Route path="/flashcards" element={<GlobalFlashcardsPage />} />
+              <Route path="/weak-spots" element={<GlobalWeakSpotsPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
+        </div>
+      </HashRouter>
+    </StudyProvider>
   );
 }
 
