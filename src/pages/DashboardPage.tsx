@@ -1,18 +1,18 @@
 import { useMemo } from 'react';
-import {
-  BookOpenCheck,
-  CheckCircle2,
-  Layers,
-  ShieldAlert,
-} from 'lucide-react';
+import { Flame, Layers, ShieldAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { LabMascot } from '../components/study/LabMascot';
+import { SubjectIcon } from '../components/study/SubjectIcon';
 import { SUBJECTS, getAllFlashcards } from '../data/subjects';
 import { isFlashcardDue } from '../lib/srs';
+import { SUBJECT_THEMES } from '../lib/theme';
 import { getWeakSpotItems } from '../lib/weakSpots';
 import { useStudy } from '../store/StudyContext';
 
+const DAILY_XP_GOAL = 100;
+
 /**
- * Compact clinical dashboard: horizontal readiness/action strip followed immediately by the 5 Core MedTech Subjects grid.
+ * Tactile Gizmo/Duolingo-inspired dashboard: compact Daily Goal status bar + deck-style 5-subject grid.
  */
 export function DashboardPage() {
   const { state } = useStudy();
@@ -23,134 +23,132 @@ export function DashboardPage() {
       isFlashcardDue(state.flashcards[card.id])
     ).length;
 
-    const weakItems = getWeakSpotItems(SUBJECTS, state);
-    const weakCount = weakItems.length;
+    const weakCount = getWeakSpotItems(SUBJECTS, state).length;
 
-    let totalLessons = 0;
-    let completedLessons = 0;
-    let totalMcqs = 0;
-    let masteredMcqs = 0;
-    let totalCards = 0;
-    let masteredCards = 0;
+    const hasActivityToday =
+      state.xp > 0 ||
+      state.completedLessons.length > 0 ||
+      Object.keys(state.flashcards).length > 0 ||
+      Object.keys(state.mcqs).length > 0 ||
+      state.pomodoroSessionsCompleted > 0;
 
-    for (const subject of SUBJECTS) {
-      totalLessons += subject.lessons.length;
-      completedLessons += subject.lessons.filter((lesson) =>
-        state.completedLessons.includes(lesson.id)
-      ).length;
+    const streakCount =
+      state.pomodoroSessionsCompleted > 0
+        ? state.pomodoroSessionsCompleted
+        : hasActivityToday
+          ? 1
+          : 0;
 
-      totalMcqs += subject.mcqs.length;
-      masteredMcqs += subject.mcqs.filter(
-        (mcq) => state.mcqs[mcq.id]?.mastered === true
-      ).length;
-
-      totalCards += subject.flashcards.length;
-      masteredCards += subject.flashcards.filter((card) => {
-        const p = state.flashcards[card.id];
-        return p !== undefined && p.repetitions > 0 && !p.needsReview;
-      }).length;
-    }
-
-    const totalItems = totalLessons + totalMcqs + totalCards;
-    const completedItems = completedLessons + masteredMcqs + masteredCards;
-    const readinessPct =
-      totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+    const dailyGoalPct = Math.min(
+      100,
+      Math.round((state.xp / DAILY_XP_GOAL) * 100)
+    );
 
     return {
       dueCount,
       weakCount,
-      totalLessons,
-      completedLessons,
-      totalMcqs,
-      masteredMcqs,
-      readinessPct,
+      streakCount,
+      dailyGoalPct,
     };
   }, [state]);
 
   return (
     <div className="space-y-6">
-      {/* Compact Horizontal Summary Strip */}
+      {/* Compact Daily Goal Header Card */}
       <section
-        aria-label="Finals readiness and quick actions"
+        aria-label="Daily study goal and quick review actions"
         className="studio-card px-4 py-3.5 sm:px-5"
       >
-        <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-baseline gap-2 text-sm text-[#0F172A] dark:text-[#F8FAFC]">
-                <span className="font-semibold">
-                  Finals Readiness:{' '}
-                  <span className="tabular-nums text-[#0F766E] dark:text-teal-400">
-                    {metrics.readinessPct}%
-                  </span>
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          {/* Mascot + Daily XP Goal Bar + Streak Counter */}
+          <div className="flex flex-wrap items-center gap-4">
+            <LabMascot
+              mood={state.xp >= DAILY_XP_GOAL ? 'excited' : 'happy'}
+              size="sm"
+            />
+
+            <div className="min-w-[200px] flex-1 space-y-1.5 sm:flex-none">
+              <div className="flex items-center justify-between gap-3 text-xs font-extrabold">
+                <span className="text-[#1A152E] dark:text-[#F8FAFC]">
+                  Daily Goal
                 </span>
-                <span className="text-xs font-medium tabular-nums text-[#475569] dark:text-[#94A3B8]">
-                  ({metrics.completedLessons}/{metrics.totalLessons} lessons ·{' '}
-                  {metrics.masteredMcqs}/{metrics.totalMcqs} cases)
+                <span
+                  title="Total Studio XP"
+                  className="tabular-nums text-[#7C3AED] dark:text-[#C4B5FD]"
+                >
+                  {state.xp} / {DAILY_XP_GOAL} XP
                 </span>
               </div>
               <div
-                className="h-1.5 w-56 max-w-full overflow-hidden rounded-lg bg-[#E2E8F0] dark:bg-[#334155]"
+                className="h-3 w-full overflow-hidden rounded-full border border-[#E5E0F5] bg-[#F7F6FB] sm:w-52 dark:border-[#2E254B] dark:bg-[#110E1B]"
                 role="progressbar"
-                aria-valuenow={metrics.readinessPct}
+                aria-valuenow={Math.min(state.xp, DAILY_XP_GOAL)}
                 aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label="Finals Readiness"
+                aria-valuemax={DAILY_XP_GOAL}
+                aria-label="Daily XP Goal"
               >
                 <div
-                  className="h-full rounded-lg bg-[#0F766E] transition-all duration-300 dark:bg-teal-500"
-                  style={{ width: `${metrics.readinessPct}%` }}
+                  className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] to-[#10B981] transition-all duration-300"
+                  style={{ width: `${metrics.dailyGoalPct}%` }}
                 />
               </div>
             </div>
 
             <div
-              title="Total Studio XP"
-              className="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-semibold tabular-nums text-[#0F172A] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F8FAFC]"
+              data-testid="dashboard-streak"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#E5E0F5] bg-[#F7F6FB] px-3 py-1.5 text-xs font-extrabold tabular-nums text-[#1A152E] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#F8FAFC]"
             >
-              {state.xp} XP
+              <Flame
+                className={`h-4 w-4 ${
+                  metrics.streakCount > 0 ? 'text-amber-500' : 'text-[#5B5475] dark:text-[#A59EC4]'
+                }`}
+                aria-hidden="true"
+              />
+              <span>{metrics.streakCount} streak</span>
             </div>
           </div>
 
+          {/* Direct Tactile Action Buttons */}
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               to="/flashcards"
               data-testid="dashboard-due-action"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#0F766E] bg-[#0F766E] px-3.5 py-2 text-xs font-semibold tabular-nums text-white transition-colors hover:bg-[#115E59] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] dark:border-[#0D9488] dark:bg-[#0D9488] dark:hover:bg-[#0F766E]"
+              className="btn-tactile-primary px-4 py-2 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
             >
-              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Review Due Cards ({metrics.dueCount})</span>
+              <Layers className="h-4 w-4" aria-hidden="true" />
+              <span>Study Due Cards ({metrics.dueCount})</span>
             </Link>
 
             <Link
               to="/weak-spots"
               data-testid="dashboard-weak-action"
-              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 ${
+              className={`btn-tactile px-4 py-2 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 ${
                 metrics.weakCount > 0
-                  ? 'border-[#DC2626] bg-[#DC2626]/5 text-[#DC2626] hover:bg-[#DC2626]/10 focus-visible:ring-[#DC2626] dark:border-red-500/60 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/20'
-                  : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F8FAFC] focus-visible:ring-[#0F766E] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8] dark:hover:bg-[#334155]/60'
+                  ? 'border-[#BE123C] bg-[#F43F5E] text-white hover:bg-[#FB7185] focus-visible:ring-[#F43F5E]'
+                  : 'border-[#E5E0F5] bg-white text-[#5B5475] hover:bg-[#F7F6FB] focus-visible:ring-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4] dark:hover:bg-[#241D38]'
               }`}
             >
-              <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Drill Weak Spots ({metrics.weakCount})</span>
+              <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+              <span>Weak Spots ({metrics.weakCount})</span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Core MedTech Subjects Grid */}
-      <section aria-label="MedTech subjects" className="space-y-3.5">
+      {/* Deck-Style Core MedTech Subjects Grid */}
+      <section aria-label="MedTech subjects" className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h1 className="text-lg font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+          <h1 className="text-lg font-extrabold tracking-tight text-[#1A152E] dark:text-[#F8FAFC]">
             Core MedTech Subjects
           </h1>
-          <span className="text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
-            Select a module for Feynman lessons, bench simulators, flashcards &amp; case MCQs
+          <span className="text-xs font-bold tabular-nums text-[#5B5475] dark:text-[#A59EC4]">
+            {metrics.dueCount} due today · {metrics.weakCount} weak spot{metrics.weakCount === 1 ? '' : 's'}
           </span>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SUBJECTS.map((subject) => {
+            const theme = SUBJECT_THEMES[subject.meta.accent];
             const lessonsDone = subject.lessons.filter((lesson) =>
               state.completedLessons.includes(lesson.id)
             ).length;
@@ -183,55 +181,61 @@ export function DashboardPage() {
               <Link
                 key={subject.meta.id}
                 to={`/subject/${subject.meta.id}`}
-                className="studio-card group flex flex-col justify-between p-5 transition-colors hover:border-[#0F766E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] dark:hover:border-teal-500"
+                className={`studio-deck-card group flex flex-col justify-between p-5 focus-visible:outline-none focus-visible:ring-2 ${theme.ring} ${theme.deckBorder}`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-xs font-semibold tabular-nums text-[#0F766E] dark:border-[#334155] dark:bg-[#0F172A] dark:text-teal-400">
-                      {subject.meta.shortCode}
-                    </span>
-
-                    <div className="flex items-center gap-2">
-                      {weakInSubject > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-lg border border-[#DC2626]/30 bg-[#DC2626]/10 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#DC2626] dark:text-red-400">
-                          {weakInSubject} weak
-                        </span>
-                      )}
-                      <span className="text-xs font-semibold tabular-nums text-[#475569] dark:text-[#94A3B8]">
-                        {subjectPct}%
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${theme.iconBox}`}
+                      >
+                        <SubjectIcon subjectId={subject.meta.id} className="h-6 w-6" />
                       </span>
+                      <div>
+                        <span
+                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-extrabold ${theme.badge}`}
+                        >
+                          {subject.meta.shortCode}
+                        </span>
+                        <h2 className="mt-1 text-base font-extrabold tracking-tight text-[#1A152E] dark:text-[#F8FAFC]">
+                          {subject.meta.name}
+                        </h2>
+                      </div>
                     </div>
+
+                    <span className="text-xs font-extrabold tabular-nums text-[#5B5475] dark:text-[#A59EC4]">
+                      {subjectPct}%
+                    </span>
                   </div>
 
-                  <h2 className="mt-3 text-base font-semibold tracking-tight text-[#0F172A] group-hover:text-[#0F766E] dark:text-[#F8FAFC] dark:group-hover:text-teal-400">
-                    {subject.meta.name}
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                    {subject.meta.tagline}
-                  </p>
-                  <p className="mt-2 text-xs font-medium text-[#0F766E] dark:text-teal-400">
-                    Focus: {subject.meta.examFocus}
-                  </p>
+                  {/* Punchy status chips */}
+                  <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center rounded-full bg-[#7C3AED]/10 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
+                      {dueInSubject} due today
+                    </span>
+                    {weakInSubject > 0 && (
+                      <span className="inline-flex items-center rounded-full bg-[#F43F5E]/15 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#F43F5E] dark:text-[#FB7185]">
+                        {weakInSubject} weak spot{weakInSubject === 1 ? '' : 's'}
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="mt-4 space-y-2.5">
-                  <div className="h-1.5 w-full overflow-hidden rounded-lg bg-[#E2E8F0] dark:bg-[#334155]">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E5E0F5] dark:bg-[#2E254B]">
                     <div
-                      className="h-full rounded-lg bg-[#0F766E] transition-all duration-300 dark:bg-teal-500"
+                      className={`h-full rounded-full transition-all duration-300 ${theme.progressFill}`}
                       style={{ width: `${subjectPct}%` }}
                     />
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium tabular-nums text-[#475569] dark:text-[#94A3B8]">
-                    <span className="inline-flex items-center gap-1">
-                      <BookOpenCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                  <div className="flex items-center justify-between text-xs font-bold tabular-nums text-[#5B5475] dark:text-[#A59EC4]">
+                    <span>
                       {lessonsDone}/{subject.lessons.length} lessons
                     </span>
-                    <span className="inline-flex items-center gap-1">
-                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
                       {mcqsMastered}/{subject.mcqs.length} cases
                     </span>
-                    <span>{dueInSubject} due</span>
                   </div>
                 </div>
               </Link>

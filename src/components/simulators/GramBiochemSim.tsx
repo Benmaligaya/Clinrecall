@@ -259,15 +259,15 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
   return (
     <section
       aria-label="Microbiology Gram Stain and Biochemical Bench Simulator"
-      className="rounded-lg border border-[#E2E8F0] bg-white p-5 dark:border-[#334155] dark:bg-[#1E293B]"
+      className="rounded-3xl border border-[#E5E0F5] bg-white p-5 shadow-sm dark:border-[#2E254B] dark:bg-[#1B162B]"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F766E] dark:bg-[#14B8A6]/20 dark:text-[#2DD4BF]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7C3AED]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
             <Microscope className="h-3.5 w-3.5" />
             Microbiology &amp; Bacteriology Lab
           </span>
-          <h3 className="mt-1.5 text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+          <h3 className="mt-1.5 text-lg font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">
             {activeTab === 'gram-stain'
               ? '4-Step Gram Stain Cell Wall Simulator'
               : 'Catalase, Coagulase, Oxidase & TSI Bench'}
@@ -277,17 +277,17 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
         <div
           role="tablist"
           aria-label="Microbiology Simulation Modes"
-          className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1 dark:border-[#334155] dark:bg-[#0F172A]"
+          className="inline-flex rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-1 dark:border-[#2E254B] dark:bg-[#110E1B]"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'gram-stain'}
             onClick={() => setActiveTab('gram-stain')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
+            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
               activeTab === 'gram-stain'
-                ? 'bg-[#0F766E] text-white'
-                : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
+                : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-white'
             }`}
           >
             4-Step Gram Stain
@@ -297,10 +297,10 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
             role="tab"
             aria-selected={activeTab === 'biochem-bench'}
             onClick={() => setActiveTab('biochem-bench')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
+            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
               activeTab === 'biochem-bench'
-                ? 'bg-[#0F766E] text-white'
-                : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
+                : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-white'
             }`}
           >
             Biochemical Bench
@@ -311,26 +311,26 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
       {activeTab === 'gram-stain' ? (
         <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
           {/* Side-by-Side Gram+ vs Gram- Animated SVG */}
-          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+              <span className="text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
                 {currentGram.buttonLabel} ({currentGram.reagentRole})
               </span>
               <div className="flex items-center gap-2">
                 <span
                   data-testid="gram-pos-color"
-                  className="rounded-lg bg-[#6D28D9]/15 px-2.5 py-0.5 text-xs font-bold text-[#6D28D9] dark:text-[#C4B5FD]"
+                  className="rounded-full bg-[#7C3AED]/15 px-2.5 py-0.5 text-xs font-extrabold text-[#6D28D9] dark:text-[#C4B5FD]"
                 >
                   Gram+: {currentGram.gramPosColorLabel}
                 </span>
                 <span
                   data-testid="gram-neg-color"
-                  className={`rounded-lg px-2.5 py-0.5 text-xs font-bold ${
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${
                     currentGram.gramNegColorLabel === 'Pink / Red'
-                      ? 'bg-[#DC2626]/15 text-[#DC2626] dark:text-red-400'
+                      ? 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FDA4AF]'
                       : currentGram.gramNegColorLabel === 'Colorless'
                         ? 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
-                        : 'bg-[#6D28D9]/15 text-[#6D28D9] dark:text-[#C4B5FD]'
+                        : 'bg-[#7C3AED]/15 text-[#6D28D9] dark:text-[#C4B5FD]'
                   }`}
                 >
                   Gram−: {currentGram.gramNegColorLabel}
@@ -342,7 +342,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
               viewBox="0 0 460 220"
               role="img"
               aria-label={`Gram stain step ${currentGram.id}: Gram-positive ${currentGram.gramPosColorLabel}, Gram-negative ${currentGram.gramNegColorLabel}`}
-              className="h-56 w-full rounded-lg bg-white/85 dark:bg-[#1E293B]"
+              className="h-56 w-full rounded-xl bg-white/85 dark:bg-[#1B162B]"
             >
               {/* Divider */}
               <line x1="230" y1="16" x2="230" y2="204" stroke="#CBD5E1" strokeWidth="1.5" strokeDasharray="5 4" />
@@ -354,7 +354,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                 textAnchor="middle"
                 className="fill-[#6D28D9] dark:fill-[#C4B5FD]"
                 fontSize="11.5"
-                fontWeight="700"
+                fontWeight="800"
               >
                 Gram-Positive (Thick Peptidoglycan)
               </text>
@@ -366,7 +366,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                 width={146}
                 height={34}
                 rx={8}
-                stroke="#3B0764"
+                stroke="#4C1D95"
                 strokeWidth="2"
                 initial={false}
                 animate={{ fill: currentGram.gramPosHex }}
@@ -413,9 +413,9 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                 x="345"
                 y="26"
                 textAnchor="middle"
-                className="fill-[#DC2626] dark:fill-red-400"
+                className="fill-[#BE123C] dark:fill-[#FB7185]"
                 fontSize="11.5"
-                fontWeight="700"
+                fontWeight="800"
               >
                 Gram-Negative (Outer LPS + Thin Wall)
               </text>
@@ -445,7 +445,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                   currentGram.gramNegOuterIntact ? 'fill-[#0F172A] dark:fill-[#0F172A]' : 'fill-[#0F172A] dark:fill-[#E2E8F0]'
                 }
                 fontSize="8"
-                fontWeight="700"
+                fontWeight="800"
               >
                 {currentGram.gramNegOuterIntact ? 'Outer LPS Membrane' : 'LPS Dissolved by Decolorizer'}
               </text>
@@ -500,9 +500,9 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
           </div>
 
           {/* 4-Step Buttons & Pearl */}
-          <div className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div>
-              <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+              <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
                 Gram Stain Reagent Sequence
               </span>
               <div className="grid gap-2">
@@ -513,10 +513,10 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                       key={s.id}
                       type="button"
                       onClick={() => setGramStep(s.id)}
-                      className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs font-bold transition-colors ${
+                      className={`flex items-center justify-between rounded-xl border-b-4 px-3.5 py-2.5 text-left text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
                         active
-                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                          : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]'
+                          ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+                          : 'border-[#E5E0F5] bg-white text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]'
                       }`}
                     >
                       <span>{s.buttonLabel}</span>
@@ -527,26 +527,26 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs leading-relaxed text-[#475569] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]">
-              <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Mechanism:</strong> {currentGram.mechanismNote}
+            <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 text-xs leading-relaxed text-[#5B5475] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]">
+              <strong className="text-[#1A152E] dark:text-[#F8FAFC]">Mechanism:</strong> {currentGram.mechanismNote}
             </div>
           </div>
         </div>
       ) : (
         <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
           {/* Biochemical Test Bench SVG */}
-          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                <Beaker className="h-4 w-4 text-[#0F766E] dark:text-[#2DD4BF]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+                <Beaker className="h-4 w-4 text-[#7C3AED]" />
                 {activeOrg.name} ({activeOrg.gramMorphology})
               </span>
               <span
                 data-testid="biochem-result-badge"
-                className={`rounded-lg px-3 py-1 text-xs font-bold tabular-nums ${
+                className={`rounded-full px-3 py-1 text-xs font-extrabold ${
                   activeResult.positive
                     ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
-                    : 'bg-[#DC2626]/15 text-[#DC2626] dark:text-red-400'
+                    : 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FDA4AF]'
                 }`}
               >
                 {activeResult.label}
@@ -557,12 +557,12 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
               viewBox="0 0 460 215"
               role="img"
               aria-label={`Biochemical test bench for ${activeOrg.name}: ${testId} result ${activeResult.label}`}
-              className="h-52 w-full rounded-lg bg-white/85 dark:bg-[#1E293B]"
+              className="h-52 w-full rounded-xl bg-white/85 dark:bg-[#1B162B]"
             >
               {testId === 'catalase' && (
                 <g>
                   {/* Glass slide */}
-                  <rect x="90" y="66" width="280" height="90" rx="10" fill="#E0F2FE" stroke="#0F766E" strokeWidth="2.5" />
+                  <rect x="90" y="66" width="280" height="90" rx="10" fill="#E0F2FE" stroke="#7C3AED" strokeWidth="2.5" />
                   {/* 3% H2O2 drop */}
                   <ellipse cx="230" cy="112" rx="68" ry="28" fill="#BAE6FD" fillOpacity="0.7" stroke="#0284C7" strokeWidth="1.5" />
                   {/* Colony smear */}
@@ -589,12 +589,12 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                           transition={{ duration: 1.2, repeat: Infinity, delay: idx * 0.15 }}
                         />
                       ))}
-                      <text x="230" y="42" textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="11.5" fontWeight="700">
+                      <text x="230" y="42" textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="11.5" fontWeight="800">
                         3% H₂O₂ → Rapid O₂ Bubbling (+)
                       </text>
                     </g>
                   ) : (
-                    <text x="230" y="42" textAnchor="middle" className="fill-[#DC2626] dark:fill-red-400" fontSize="11.5" fontWeight="700">
+                    <text x="230" y="42" textAnchor="middle" className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="11.5" fontWeight="800">
                       3% H₂O₂ → Clear Drop, No Bubbles (−)
                     </text>
                   )}
@@ -605,7 +605,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                 <g>
                   {/* Tilted Rabbit Plasma Tube */}
                   <g transform="rotate(28 230 115)">
-                    <rect x="195" y="34" width="70" height="156" rx="35" fill="#F8FAFC" stroke="#0F766E" strokeWidth="2.5" />
+                    <rect x="195" y="34" width="70" height="156" rx="35" fill="#F8FAFC" stroke="#7C3AED" strokeWidth="2.5" />
                     {activeOrg.coagulase.positive ? (
                       <rect x="200" y="106" width="60" height="78" rx="26" fill="#FDE047" stroke="#CA8A04" strokeWidth="1.5" />
                     ) : (
@@ -617,10 +617,10 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                     y="32"
                     textAnchor="middle"
                     className={
-                      activeOrg.coagulase.positive ? 'fill-[#047857] dark:fill-[#34D399]' : 'fill-[#DC2626] dark:fill-red-400'
+                      activeOrg.coagulase.positive ? 'fill-[#047857] dark:fill-[#34D399]' : 'fill-[#BE123C] dark:fill-[#FB7185]'
                     }
                     fontSize="11.5"
-                    fontWeight="700"
+                    fontWeight="800"
                   >
                     {activeOrg.coagulase.positive
                       ? 'Rabbit Plasma Tube: Solid Fibrin Clot (+) Does Not Flow'
@@ -651,7 +651,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                       activeOrg.oxidase.positive ? 'fill-[#6D28D9] dark:fill-[#C4B5FD]' : 'fill-[#475569] dark:fill-[#94A3B8]'
                     }
                     fontSize="11.5"
-                    fontWeight="700"
+                    fontWeight="800"
                   >
                     {activeOrg.oxidase.positive
                       ? 'TMPD Reagent Strip → Deep Purple Indophenol (+) in <10 s'
@@ -663,7 +663,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
               {testId === 'tsi' && (
                 <g>
                   {/* TSI Slant Agar Tube */}
-                  <rect x="192" y="28" width="76" height="162" rx="34" fill="#F8FAFC" stroke="#0F766E" strokeWidth="2.5" />
+                  <rect x="192" y="28" width="76" height="162" rx="34" fill="#F8FAFC" stroke="#7C3AED" strokeWidth="2.5" />
                   {/* Butt */}
                   <motion.rect
                     x={197}
@@ -701,9 +701,9 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                     x="110"
                     y="112"
                     textAnchor="middle"
-                    className="fill-[#0F172A] dark:fill-[#F8FAFC]"
+                    className="fill-[#1E1B4B] dark:fill-[#F8FAFC]"
                     fontSize="11"
-                    fontWeight="700"
+                    fontWeight="800"
                   >
                     {activeOrg.tsi.label}
                   </text>
@@ -725,10 +725,10 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                 return (
                   <div
                     key={t.id}
-                    className="rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-2 text-[11px] dark:border-[#334155] dark:bg-[#1E293B]"
+                    className="rounded-xl border border-[#E5E0F5] bg-white px-2.5 py-2 text-[11px] dark:border-[#2E254B] dark:bg-[#1B162B]"
                   >
-                    <div className="font-bold uppercase text-[#475569] dark:text-[#94A3B8]">{t.label}</div>
-                    <div className="mt-0.5 font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">{val}</div>
+                    <div className="font-bold uppercase text-[#5B5475] dark:text-[#A59EC4]">{t.label}</div>
+                    <div className="mt-0.5 font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">{val}</div>
                   </div>
                 );
               })}
@@ -736,10 +736,10 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
           </div>
 
           {/* Organism + Test Controls */}
-          <div className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div className="space-y-4">
               <div>
-                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
                   Select Bench Test
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -748,10 +748,10 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                       key={t.id}
                       type="button"
                       onClick={() => setTestId(t.id)}
-                      className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition-colors ${
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border-b-4 px-3 py-2 text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
                         testId === t.id
-                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                          : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]'
+                          ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+                          : 'border-[#E5E0F5] bg-white text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]'
                       }`}
                     >
                       <FlaskRound className="h-3.5 w-3.5" />
@@ -762,7 +762,7 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
               </div>
 
               <div>
-                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
                   Select Organism Isolate
                 </span>
                 <div className="grid gap-1.5">
@@ -771,10 +771,10 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
                       key={org.id}
                       type="button"
                       onClick={() => setOrganismId(org.id)}
-                      className={`flex items-center justify-between rounded-lg border px-3.5 py-2 text-left text-xs font-bold transition-colors ${
+                      className={`flex items-center justify-between rounded-xl border-b-4 px-3.5 py-2 text-left text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
                         organismId === org.id
-                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                          : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]'
+                          ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+                          : 'border-[#E5E0F5] bg-white text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]'
                       }`}
                     >
                       <span>{org.name}</span>
@@ -785,8 +785,8 @@ export function GramBiochemSim({ initialPreset = 'gram-stain' }: GramBiochemSimP
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs leading-relaxed text-[#475569] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]">
-              <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Board Pearl:</strong> {activeOrg.pearl}
+            <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 text-xs leading-relaxed text-[#5B5475] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]">
+              <strong className="text-[#1A152E] dark:text-[#F8FAFC]">Board Pearl:</strong> {activeOrg.pearl}
             </div>
           </div>
         </div>

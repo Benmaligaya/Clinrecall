@@ -3,28 +3,28 @@
 @tailwind utilities;
 
 :root {
-  --studio-bg: #f8fafc;
+  --studio-bg: #f7f6fb;
   --studio-card: #ffffff;
-  --studio-border: #e2e8f0;
-  --studio-ink: #0f172a;
-  --studio-muted: #475569;
-  --studio-primary: #0f766e;
-  --studio-primary-hover: #115e59;
-  --studio-success: #047857;
-  --studio-alert: #dc2626;
+  --studio-border: #e5e0f5;
+  --studio-ink: #1a152e;
+  --studio-muted: #5b5475;
+  --studio-primary: #7c3aed;
+  --studio-primary-soft: #8b5cf6;
+  --studio-success: #10b981;
+  --studio-alert: #f43f5e;
 }
 
 .dark {
-  --studio-bg: #0f172a;
-  --studio-card: #1e293b;
-  --studio-border: #334155;
+  --studio-bg: #110e1b;
+  --studio-card: #1b162b;
+  --studio-border: #2e254b;
   --studio-ink: #f8fafc;
-  --studio-muted: #94a3b8;
+  --studio-muted: #a59ec4;
 }
 
 @layer base {
   html {
-    font-family: Inter, "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--studio-bg);
     color: var(--studio-ink);
   }
@@ -41,28 +41,33 @@
 
 @layer components {
   .studio-card {
-    @apply rounded-lg border transition-colors;
+    @apply rounded-2xl border-2 transition-colors;
     background-color: var(--studio-card);
     border-color: var(--studio-border);
   }
 
+  .studio-deck-card {
+    @apply rounded-2xl border-2 border-b-4 transition-all hover:-translate-y-0.5 active:translate-y-[2px] active:border-b-2;
+    background-color: var(--studio-card);
+  }
+
   .btn-tactile {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-b-4 px-4 py-2.5 font-bold transition-all active:translate-y-[2px] active:border-b-2 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-tactile-primary {
-    @apply btn-tactile border-[#0F766E] bg-[#0F766E] text-white hover:bg-[#115E59] dark:border-[#0D9488] dark:bg-[#0D9488] dark:hover:bg-[#0F766E];
+    @apply btn-tactile bg-[#7C3AED] text-white border-[#5B21B6] hover:bg-[#8B5CF6];
   }
 
   .btn-tactile-secondary {
-    @apply btn-tactile border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F1F5F9] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-[#334155]/60;
+    @apply btn-tactile bg-white text-[#1A152E] border-[#E5E0F5] hover:bg-[#F7F6FB] dark:bg-[#1B162B] dark:text-[#F8FAFC] dark:border-[#2E254B] dark:hover:bg-[#241D38];
   }
 
   .btn-tactile-success {
-    @apply btn-tactile border-emerald-800 bg-emerald-700 text-white hover:bg-emerald-800;
+    @apply btn-tactile bg-emerald-700 text-white border-emerald-900 hover:bg-emerald-800;
   }
 
   .btn-tactile-alert {
-    @apply btn-tactile border-[#DC2626] bg-[#DC2626] text-white hover:bg-[#B91C1C];
+    @apply btn-tactile bg-[#F43F5E] text-white border-[#BE123C] hover:bg-[#FB7185];
   }
 }

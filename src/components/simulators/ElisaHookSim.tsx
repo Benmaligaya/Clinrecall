@@ -104,7 +104,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
         developed: false,
         tone: 'neutral' as const,
         label: `Pending Step 4 — ${STEP_BUTTONS[step - 1]?.title ?? 'Prepare Well'}`,
-        wellFill: '#E2E8F0',
+        wellFill: '#E0E7FF',
         wellOpacity: 0.35,
       };
     }
@@ -198,15 +198,15 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
   return (
     <section
       aria-label="Immunology ELISA and Zone of Equivalence Simulator"
-      className="rounded-lg border border-[#E2E8F0] bg-white p-5 dark:border-[#334155] dark:bg-[#1E293B]"
+      className="rounded-3xl border border-[#E5E0F5] bg-white p-5 shadow-sm dark:border-[#2E254B] dark:bg-[#1B162B]"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F766E] dark:bg-[#14B8A6]/20 dark:text-[#2DD4BF]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7C3AED]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
             <FlaskConical className="h-3.5 w-3.5" />
             Immunology &amp; Serology Lab
           </span>
-          <h3 className="mt-1.5 text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+          <h3 className="mt-1.5 text-lg font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">
             {activeTab === 'elisa-animator'
               ? 'ELISA Format & Microwell Signal Animator'
               : 'Lattice Theory & Zone of Equivalence Curve'}
@@ -216,17 +216,17 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
         <div
           role="tablist"
           aria-label="Immunology Simulation Modes"
-          className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1 dark:border-[#334155] dark:bg-[#0F172A]"
+          className="inline-flex rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-1 dark:border-[#2E254B] dark:bg-[#110E1B]"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'elisa-animator'}
             onClick={() => setActiveTab('elisa-animator')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
+            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
               activeTab === 'elisa-animator'
-                ? 'bg-[#0F766E] text-white'
-                : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
+                : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-white'
             }`}
           >
             ELISA Step Animator
@@ -236,10 +236,10 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
             role="tab"
             aria-selected={activeTab === 'zone-of-equivalence'}
             onClick={() => setActiveTab('zone-of-equivalence')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
+            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
               activeTab === 'zone-of-equivalence'
-                ? 'bg-[#0F766E] text-white'
-                : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
+                : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-white'
             }`}
           >
             Zone of Equivalence
@@ -248,8 +248,8 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
       </div>
 
       {isComplementPreset && (
-        <div className="mb-4 flex items-start gap-2 rounded-lg border border-[#0F766E]/30 bg-[#0F766E]/10 px-3.5 py-2.5 text-xs text-[#0F172A] dark:border-[#14B8A6]/40 dark:bg-[#14B8A6]/15 dark:text-[#F8FAFC]">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#0F766E] dark:text-[#2DD4BF]" />
+        <div className="mb-4 flex items-start gap-2 rounded-2xl border border-[#8B5CF6]/30 bg-[#7C3AED]/10 px-3.5 py-2.5 text-xs text-[#4C1D95] dark:border-[#8B5CF6]/40 dark:bg-[#8B5CF6]/15 dark:text-[#DDD6FE]">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#7C3AED] dark:text-[#C4B5FD]" />
           <span>
             <strong>Complement &amp; Hypersensitivity Context:</strong> Antibody-antigen immune complexes fix{' '}
             <strong>C1qrs → C3b → C5b–C9 (MAC)</strong> in Type II/III hypersensitivity, while solid-phase immunoassays
@@ -261,13 +261,13 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
       {activeTab === 'elisa-animator' ? (
         <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
           {/* Microwell Binding SVG */}
-          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]">
-                <Layers className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#2DD4BF]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+                <Layers className="h-3.5 w-3.5 text-[#7C3AED]" />
                 {activeFormat.label} ELISA — Step {step} of 4
               </span>
-              <span className="rounded-lg bg-[#0F766E]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0F766E] dark:bg-[#14B8A6]/20 dark:text-[#2DD4BF]">
+              <span className="rounded-full bg-[#7C3AED]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#7C3AED] dark:text-[#C4B5FD]">
                 {format === 'competitive' ? 'Inverse Signal' : 'Direct Signal'}
               </span>
             </div>
@@ -276,7 +276,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
               viewBox="0 0 460 220"
               role="img"
               aria-label={`${activeFormat.label} ELISA microwell at step ${step}: ${currentStepDescription}`}
-              className="h-56 w-full rounded-lg bg-white/85 dark:bg-[#1E293B]"
+              className="h-56 w-full rounded-xl bg-white/85 dark:bg-[#1B162B]"
             >
               {/* Chromogen reaction solution fill */}
               <motion.rect
@@ -297,7 +297,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
               <path
                 d="M 88 38 L 88 164 Q 88 188 112 188 L 348 188 Q 372 188 372 164 L 372 38"
                 fill="none"
-                stroke="#0F766E"
+                stroke="#7C3AED"
                 strokeWidth="4"
                 strokeLinecap="round"
               />
@@ -311,7 +311,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                       <path
                         d={`M ${cx} 186 L ${cx} 164 M ${cx} 164 L ${cx - 12} 150 M ${cx} 164 L ${cx + 12} 150`}
                         fill="none"
-                        stroke="#0F766E"
+                        stroke="#6D28D9"
                         strokeWidth="3.5"
                         strokeLinecap="round"
                       />
@@ -321,7 +321,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
               ) : (
                 <g>
                   {[145, 230, 315].map((cx) => (
-                    <circle key={cx} cx={cx} cy={174} r={11} fill="#0D9488" stroke="#FFFFFF" strokeWidth="2" />
+                    <circle key={cx} cx={cx} cy={174} r={11} fill="#8B5CF6" stroke="#FFFFFF" strokeWidth="2" />
                   ))}
                 </g>
               )}
@@ -399,12 +399,12 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                         <path
                           d={`M ${cx} 130 L ${cx} 150 M ${cx} 150 L ${cx - 10} 162 M ${cx} 150 L ${cx + 10} 162`}
                           fill="none"
-                          stroke="#DC2626"
+                          stroke="#F43F5E"
                           strokeWidth="3"
                           strokeLinecap="round"
                         />
                         <circle cx={cx} cy={123} r={9} fill="#F59E0B" stroke="#FFFFFF" strokeWidth="1.5" />
-                        <text x={cx} y={126} textAnchor="middle" fill="#0F172A" fontSize="7.5" fontWeight="700">
+                        <text x={cx} y={126} textAnchor="middle" fill="#1E1B4B" fontSize="7.5" fontWeight="800">
                           E
                         </text>
                       </g>
@@ -416,12 +416,12 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                         <path
                           d={`M ${cx} 102 L ${cx} 122 M ${cx} 122 L ${cx - 10} 134 M ${cx} 122 L ${cx + 10} 134`}
                           fill="none"
-                          stroke="#DC2626"
+                          stroke="#F43F5E"
                           strokeWidth="3"
                           strokeLinecap="round"
                         />
                         <circle cx={cx} cy={95} r={9} fill="#F59E0B" stroke="#FFFFFF" strokeWidth="1.5" />
-                        <text x={cx} y={98} textAnchor="middle" fill="#0F172A" fontSize="7.5" fontWeight="700">
+                        <text x={cx} y={98} textAnchor="middle" fill="#1E1B4B" fontSize="7.5" fontWeight="800">
                           E
                         </text>
                       </g>
@@ -433,12 +433,12 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                         <path
                           d={`M ${cx} 104 L ${cx} 124 M ${cx} 124 L ${cx - 10} 136 M ${cx} 124 L ${cx + 10} 136`}
                           fill="none"
-                          stroke="#DC2626"
+                          stroke="#F43F5E"
                           strokeWidth="3"
                           strokeLinecap="round"
                         />
                         <circle cx={cx} cy={97} r={9} fill="#F59E0B" stroke="#FFFFFF" strokeWidth="1.5" />
-                        <text x={cx} y={100} textAnchor="middle" fill="#0F172A" fontSize="7.5" fontWeight="700">
+                        <text x={cx} y={100} textAnchor="middle" fill="#1E1B4B" fontSize="7.5" fontWeight="800">
                           E
                         </text>
                       </g>
@@ -449,7 +449,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                       !competitiveHighAnalyte && idx !== 1 ? (
                         <g key={cx}>
                           <circle cx={cx} cy={146} r={10} fill="#F59E0B" stroke="#FFFFFF" strokeWidth="2" />
-                          <text x={cx} y={149} textAnchor="middle" fill="#0F172A" fontSize="8" fontWeight="700">
+                          <text x={cx} y={149} textAnchor="middle" fill="#1E1B4B" fontSize="8" fontWeight="800">
                             E
                           </text>
                         </g>
@@ -483,7 +483,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                     textAnchor="middle"
                     className="fill-[#92400E] dark:fill-[#FDE047]"
                     fontSize="11"
-                    fontWeight="700"
+                    fontWeight="800"
                   >
                     TMB + H₂O₂ → Yellow Chromogen (450 nm)
                   </text>
@@ -505,12 +505,12 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
             {/* Live Signal Status */}
             <div
               data-testid="elisa-signal-status"
-              className={`mt-3 flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs font-bold ${
+              className={`mt-3 flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-extrabold ${
                 elisaSignalState.tone === 'mint'
                   ? 'border-[#10B981]/40 bg-[#10B981]/10 text-[#047857] dark:text-[#6EE7B7]'
                   : elisaSignalState.tone === 'coral'
-                    ? 'border-[#DC2626]/40 bg-[#DC2626]/10 text-[#DC2626] dark:text-red-400'
-                    : 'border-[#E2E8F0] bg-white text-[#475569] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]'
+                    ? 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]'
+                    : 'border-[#E5E0F5] bg-white text-[#5B5475] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]'
               }`}
             >
               {elisaSignalState.developed ? (
@@ -523,10 +523,10 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
           </div>
 
           {/* Controls: Format + Steps */}
-          <div className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div className="space-y-4">
               <div>
-                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
                   ELISA Assay Format
                 </span>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
@@ -535,10 +535,10 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                       key={cfg.id}
                       type="button"
                       onClick={() => setFormat(cfg.id)}
-                      className={`rounded-lg border px-3 py-2 text-xs font-bold transition-colors ${
+                      className={`rounded-xl border-b-4 px-3 py-2 text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
                         format === cfg.id
-                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                          : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]'
+                          ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+                          : 'border-[#E5E0F5] bg-white text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]'
                       }`}
                     >
                       {cfg.label}
@@ -548,16 +548,16 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
               </div>
 
               {format === 'competitive' && (
-                <div className="flex items-center justify-between rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs dark:border-[#334155] dark:bg-[#1E293B]">
-                  <span className="font-bold text-[#0F172A] dark:text-[#F8FAFC]">Sample Analyte Level:</span>
+                <div className="flex items-center justify-between rounded-xl border border-[#E5E0F5] bg-white px-3 py-2 text-xs dark:border-[#2E254B] dark:bg-[#1B162B]">
+                  <span className="font-bold text-[#1A152E] dark:text-[#F8FAFC]">Sample Analyte Level:</span>
                   <div className="flex gap-1.5">
                     <button
                       type="button"
                       onClick={() => setCompetitiveHighAnalyte(true)}
                       className={`rounded-lg px-2.5 py-1 font-bold ${
                         competitiveHighAnalyte
-                          ? 'bg-[#DC2626] text-white'
-                          : 'bg-[#F8FAFC] text-[#475569] dark:bg-[#0F172A] dark:text-[#94A3B8]'
+                          ? 'bg-[#F43F5E] text-white'
+                          : 'bg-[#F7F6FB] text-[#5B5475] dark:bg-[#110E1B] dark:text-[#A59EC4]'
                       }`}
                     >
                       High Analyte
@@ -568,7 +568,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                       className={`rounded-lg px-2.5 py-1 font-bold ${
                         !competitiveHighAnalyte
                           ? 'bg-[#10B981] text-white'
-                          : 'bg-[#F8FAFC] text-[#475569] dark:bg-[#0F172A] dark:text-[#94A3B8]'
+                          : 'bg-[#F7F6FB] text-[#5B5475] dark:bg-[#110E1B] dark:text-[#A59EC4]'
                       }`}
                     >
                       Zero / Low
@@ -578,7 +578,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
               )}
 
               <div>
-                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
                   Assay Sequence Steps
                 </span>
                 <div className="grid gap-2">
@@ -590,12 +590,12 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                         key={btn.step}
                         type="button"
                         onClick={() => setStep(btn.step)}
-                        className={`flex items-center justify-between rounded-lg border px-3.5 py-2 text-left text-xs font-bold transition-colors ${
+                        className={`flex items-center justify-between rounded-xl border-b-4 px-3.5 py-2 text-left text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
                           active
-                            ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                            ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
                             : completed
                               ? 'border-[#10B981]/50 bg-[#10B981]/10 text-[#047857] dark:text-[#6EE7B7]'
-                              : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]'
+                              : 'border-[#E5E0F5] bg-white text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]'
                         }`}
                       >
                         <span>{btn.title}</span>
@@ -612,7 +612,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                     type="button"
                     disabled={step === 1}
                     onClick={() => setStep((prev) => (prev > 1 ? ((prev - 1) as ElisaStep) : 1))}
-                    className="flex-1 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-bold text-[#0F172A] disabled:opacity-40 dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]"
+                    className="flex-1 rounded-xl border border-[#E5E0F5] bg-white px-3 py-1.5 text-xs font-bold text-[#1A152E] disabled:opacity-40 dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]"
                   >
                     Previous
                   </button>
@@ -620,7 +620,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                     type="button"
                     disabled={step === 4}
                     onClick={() => setStep((prev) => (prev < 4 ? ((prev + 1) as ElisaStep) : 4))}
-                    className="flex-1 rounded-lg bg-[#0F766E] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"
+                    className="flex-1 rounded-xl bg-[#7C3AED] px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"
                   >
                     Next Step
                   </button>
@@ -628,12 +628,12 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs leading-relaxed text-[#475569] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]">
+            <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 text-xs leading-relaxed text-[#5B5475] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]">
               <p>
-                <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Step Detail:</strong> {currentStepDescription}
+                <strong className="text-[#1A152E] dark:text-[#F8FAFC]">Step Detail:</strong> {currentStepDescription}
               </p>
               <p className="mt-1.5">
-                <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Signal Rule:</strong> {activeFormat.signalRelation}
+                <strong className="text-[#1A152E] dark:text-[#F8FAFC]">Signal Rule:</strong> {activeFormat.signalRelation}
               </p>
             </div>
           </div>
@@ -641,17 +641,17 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
       ) : (
         <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
           {/* Zone of Equivalence Precipitin Curve + Lattice SVG */}
-          <div className="space-y-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="space-y-4 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+              <span className="text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
                 Marrack’s Lattice &amp; Precipitin Curve
               </span>
               <span
                 data-testid="zone-status-badge"
-                className={`rounded-lg px-3 py-1 text-xs font-bold ${
+                className={`rounded-full px-3 py-1 text-xs font-extrabold ${
                   zoneState.tone === 'mint'
                     ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
-                    : 'bg-[#DC2626]/15 text-[#DC2626] dark:text-red-400'
+                    : 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FDA4AF]'
                 }`}
               >
                 {zoneState.badge}
@@ -663,7 +663,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
               viewBox="0 0 420 185"
               role="img"
               aria-label={`Precipitin curve at antibody concentration ${antibodyLevel}%: ${zoneState.badge}`}
-              className="h-44 w-full rounded-lg bg-white/85 dark:bg-[#1E293B]"
+              className="h-44 w-full rounded-xl bg-white/85 dark:bg-[#1B162B]"
             >
               {/* Zone shading bands */}
               <rect
@@ -671,7 +671,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                 y={plotTop}
                 width={plotWidth * 0.28}
                 height={plotHeight}
-                fill="#DC2626"
+                fill="#F43F5E"
                 fillOpacity="0.08"
               />
               <rect
@@ -687,17 +687,17 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                 y={plotTop}
                 width={plotWidth * 0.28}
                 height={plotHeight}
-                fill="#DC2626"
+                fill="#F43F5E"
                 fillOpacity="0.08"
               />
 
-              <text x={plotLeft + plotWidth * 0.14} y={40} textAnchor="middle" className="fill-[#DC2626] dark:fill-red-400" fontSize="9.5" fontWeight="700">
+              <text x={plotLeft + plotWidth * 0.14} y={40} textAnchor="middle" className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="9.5" fontWeight="800">
                 Postzone
               </text>
-              <text x={plotLeft + plotWidth * 0.5} y={40} textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="9.5" fontWeight="700">
+              <text x={plotLeft + plotWidth * 0.5} y={40} textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="9.5" fontWeight="800">
                 Equivalence
               </text>
-              <text x={plotLeft + plotWidth * 0.86} y={40} textAnchor="middle" className="fill-[#DC2626] dark:fill-red-400" fontSize="9.5" fontWeight="700">
+              <text x={plotLeft + plotWidth * 0.86} y={40} textAnchor="middle" className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="9.5" fontWeight="800">
                 Prozone
               </text>
 
@@ -706,7 +706,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
               <line x1={plotLeft} y1={plotTop} x2={plotLeft} y2={plotBottom} stroke="#94A3B8" strokeWidth="2" />
 
               {/* Precipitin bell curve */}
-              <path d={precipitinCurvePath} fill="none" stroke="#0F766E" strokeWidth="3.5" strokeLinecap="round" />
+              <path d={precipitinCurvePath} fill="none" stroke="#7C3AED" strokeWidth="3.5" strokeLinecap="round" />
 
               {/* Operating point */}
               <motion.circle
@@ -714,7 +714,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                 cx={markerX}
                 cy={markerY}
                 r={7}
-                fill={zoneState.tone === 'mint' ? '#10B981' : '#DC2626'}
+                fill={zoneState.tone === 'mint' ? '#10B981' : '#F43F5E'}
                 stroke="#FFFFFF"
                 strokeWidth="2.5"
                 initial={false}
@@ -739,7 +739,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
               viewBox="0 0 420 135"
               role="img"
               aria-label={`Molecular lattice visualization for ${zoneState.shortTitle}`}
-              className="h-32 w-full rounded-lg bg-white/85 dark:bg-[#1E293B]"
+              className="h-32 w-full rounded-xl bg-white/85 dark:bg-[#1B162B]"
             >
               {zoneState.id === 'equivalence' && (
                 <g>
@@ -754,9 +754,9 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                     { cx: 210, cy: 92 },
                     { cx: 300, cy: 66 },
                   ].map((ag, idx) => (
-                    <circle key={idx} cx={ag.cx} cy={ag.cy} r={11} fill="#0F766E" stroke="#FFFFFF" strokeWidth="2" />
+                    <circle key={idx} cx={ag.cx} cy={ag.cy} r={11} fill="#7C3AED" stroke="#FFFFFF" strokeWidth="2" />
                   ))}
-                  <text x="210" y="122" textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="10.5" fontWeight="700">
+                  <text x="210" y="122" textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="10.5" fontWeight="800">
                     Multivalent Ag-Ab Cross-Linked Lattice → Visible Clump / Signal
                   </text>
                 </g>
@@ -767,14 +767,14 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                   {/* Excess Ab surrounding each isolated Ag */}
                   {[110, 210, 310].map((cx) => (
                     <g key={cx}>
-                      <circle cx={cx} cy={58} r={10} fill="#0F766E" />
-                      <line x1={cx - 20} y1={58} x2={cx - 10} y2={58} stroke="#DC2626" strokeWidth="2.5" />
-                      <line x1={cx + 10} y1={58} x2={cx + 20} y2={58} stroke="#DC2626" strokeWidth="2.5" />
-                      <line x1={cx} y1={38} x2={cx} y2={48} stroke="#DC2626" strokeWidth="2.5" />
-                      <line x1={cx} y1={68} x2={cx} y2={78} stroke="#DC2626" strokeWidth="2.5" />
+                      <circle cx={cx} cy={58} r={10} fill="#7C3AED" />
+                      <line x1={cx - 20} y1={58} x2={cx - 10} y2={58} stroke="#F43F5E" strokeWidth="2.5" />
+                      <line x1={cx + 10} y1={58} x2={cx + 20} y2={58} stroke="#F43F5E" strokeWidth="2.5" />
+                      <line x1={cx} y1={38} x2={cx} y2={48} stroke="#F43F5E" strokeWidth="2.5" />
+                      <line x1={cx} y1={68} x2={cx} y2={78} stroke="#F43F5E" strokeWidth="2.5" />
                     </g>
                   ))}
-                  <text x="210" y="118" textAnchor="middle" className="fill-[#DC2626] dark:fill-red-400" fontSize="10.5" fontWeight="700">
+                  <text x="210" y="118" textAnchor="middle" className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="10.5" fontWeight="800">
                     Antibody Excess: Every Epitope Blocked — No Lattice Bridge Forms
                   </text>
                 </g>
@@ -788,18 +788,18 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                       <path
                         d={`M ${cx} 76 L ${cx} 58 M ${cx} 58 L ${cx - 14} 46 M ${cx} 58 L ${cx + 14} 46`}
                         fill="none"
-                        stroke="#0F766E"
+                        stroke="#7C3AED"
                         strokeWidth="3.5"
                         strokeLinecap="round"
                       />
-                      <circle cx={cx - 18} cy={42} r={8} fill="#DC2626" />
-                      <circle cx={cx + 18} cy={42} r={8} fill="#DC2626" />
+                      <circle cx={cx - 18} cy={42} r={8} fill="#F43F5E" />
+                      <circle cx={cx + 18} cy={42} r={8} fill="#F43F5E" />
                     </g>
                   ))}
                   {[75, 210, 345].map((cx) => (
-                    <circle key={cx} cx={cx} cy={84} r={7} fill="#EF4444" fillOpacity="0.8" />
+                    <circle key={cx} cx={cx} cy={84} r={7} fill="#FB7185" fillOpacity="0.8" />
                   ))}
-                  <text x="210" y="118" textAnchor="middle" className="fill-[#DC2626] dark:fill-red-400" fontSize="10.5" fontWeight="700">
+                  <text x="210" y="118" textAnchor="middle" className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="10.5" fontWeight="800">
                     Antigen Excess: Free Antigen Saturates Fab Arms (High-Dose Hook)
                   </text>
                 </g>
@@ -808,12 +808,12 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
           </div>
 
           {/* Titer Slider & Presets */}
-          <div className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div className="space-y-4">
               <div>
-                <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
                   <label htmlFor="ab-titer-slider">Antibody Concentration / Titer</label>
-                  <span className="tabular-nums text-[#0F766E] dark:text-[#2DD4BF]">{antibodyLevel}% Ab</span>
+                  <span className="text-[#7C3AED] dark:text-[#C4B5FD]">{antibodyLevel}% Ab</span>
                 </div>
                 <input
                   id="ab-titer-slider"
@@ -824,7 +824,7 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                   step={1}
                   value={antibodyLevel}
                   onChange={(e) => setAntibodyLevel(Number(e.target.value))}
-                  className="w-full accent-[#0F766E]"
+                  className="w-full accent-[#7C3AED]"
                 />
               </div>
 
@@ -838,10 +838,10 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
                     key={preset.val}
                     type="button"
                     onClick={() => setAntibodyLevel(preset.val)}
-                    className={`rounded-lg border px-3.5 py-2 text-left text-xs font-bold transition-colors ${
+                    className={`rounded-xl border-b-4 px-3.5 py-2 text-left text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
                       Math.abs(antibodyLevel - preset.val) <= 10
-                        ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                        : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]'
+                        ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+                        : 'border-[#E5E0F5] bg-white text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]'
                     }`}
                   >
                     {preset.label}
@@ -850,11 +850,11 @@ export function ElisaHookSim({ initialPreset = 'elisa-principles' }: ElisaHookSi
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs leading-relaxed text-[#475569] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]">
+            <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 text-xs leading-relaxed text-[#5B5475] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]">
               <p>
-                <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Mechanism:</strong> {zoneState.summary}
+                <strong className="text-[#1A152E] dark:text-[#F8FAFC]">Mechanism:</strong> {zoneState.summary}
               </p>
-              <p className="mt-1.5 font-semibold text-[#0F766E] dark:text-[#2DD4BF]">{zoneState.remedy}</p>
+              <p className="mt-1.5 font-semibold text-[#7C3AED] dark:text-[#C4B5FD]">{zoneState.remedy}</p>
             </div>
           </div>
         </div>

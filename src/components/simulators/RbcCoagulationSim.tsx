@@ -17,7 +17,7 @@ interface RbcProfile {
   mch: number;
   mchc: number;
   thresholdBadge: string;
-  badgeTone: 'mint' | 'coral' | 'teal';
+  badgeTone: 'mint' | 'coral' | 'purple';
   radiusX: number;
   radiusY: number;
   pallorRadius: number;
@@ -64,7 +64,7 @@ const RBC_PROFILES: readonly RbcProfile[] = [
     mch: 38.0,
     mchc: 32.2,
     thresholdBadge: 'MCV > 100 fL · Oval Macrocyte',
-    badgeTone: 'teal',
+    badgeTone: 'purple',
     radiusX: 60,
     radiusY: 50,
     pallorRadius: 16,
@@ -79,7 +79,7 @@ const RBC_PROFILES: readonly RbcProfile[] = [
     mch: 19.0,
     mchc: 29.7,
     thresholdBadge: 'MCV < 80 fL · Target Cells (Codocytes)',
-    badgeTone: 'teal',
+    badgeTone: 'purple',
     radiusX: 36,
     radiusY: 36,
     pallorRadius: 21,
@@ -205,15 +205,15 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
   return (
     <section
       aria-label="Hematology RBC Morphometry and Coagulation Cascade Simulator"
-      className="rounded-lg border border-[#E2E8F0] bg-white p-5 dark:border-[#334155] dark:bg-[#1E293B]"
+      className="rounded-3xl border border-[#E5E0F5] bg-white p-5 shadow-sm dark:border-[#2E254B] dark:bg-[#1B162B]"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F766E] dark:bg-[#14B8A6]/20 dark:text-[#2DD4BF]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7C3AED]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
             <Droplets className="h-3.5 w-3.5" />
             Hematology Interactive Lab
           </span>
-          <h3 className="mt-1.5 text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+          <h3 className="mt-1.5 text-lg font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">
             {activeTab === 'morphometry'
               ? 'RBC Morphometry & Wintrobe Indices'
               : 'Secondary Hemostasis & Coagulation Cascade'}
@@ -223,17 +223,17 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
         <div
           role="tablist"
           aria-label="Hematology Simulation Modes"
-          className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1 dark:border-[#334155] dark:bg-[#0F172A]"
+          className="inline-flex rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-1 dark:border-[#2E254B] dark:bg-[#110E1B]"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'morphometry'}
             onClick={() => setActiveTab('morphometry')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
+            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
               activeTab === 'morphometry'
-                ? 'bg-[#0F766E] text-white'
-                : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
+                : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-white'
             }`}
           >
             RBC Morphometry
@@ -243,10 +243,10 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
             role="tab"
             aria-selected={activeTab === 'coagulation'}
             onClick={() => setActiveTab('coagulation')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
+            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
               activeTab === 'coagulation'
-                ? 'bg-[#0F766E] text-white'
-                : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
+                : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-white'
             }`}
           >
             Coagulation Cascade
@@ -257,18 +257,18 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
       {activeTab === 'morphometry' ? (
         <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
           {/* Animated RBC Microscope Field */}
-          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
+              <span className="text-xs font-semibold text-[#5B5475] dark:text-[#A59EC4]">
                 Peripheral Smear View (1000× Oil Immersion)
               </span>
               <span
-                className={`rounded-lg px-2.5 py-0.5 text-xs font-bold ${
+                className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${
                   activeRbc.badgeTone === 'mint'
                     ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
                     : activeRbc.badgeTone === 'coral'
-                      ? 'bg-[#DC2626]/15 text-[#DC2626] dark:text-red-400'
-                      : 'bg-[#0F766E]/15 text-[#0F766E] dark:text-[#2DD4BF]'
+                      ? 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FDA4AF]'
+                      : 'bg-[#7C3AED]/15 text-[#7C3AED] dark:text-[#C4B5FD]'
                 }`}
               >
                 {activeRbc.thresholdBadge}
@@ -279,10 +279,10 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
               viewBox="0 0 420 210"
               role="img"
               aria-label={`Erythrocyte morphology for ${activeRbc.label}, MCV ${activeRbc.mcv} fL`}
-              className="h-52 w-full rounded-lg bg-white/80 dark:bg-[#1E293B]"
+              className="h-52 w-full rounded-xl bg-white/80 dark:bg-[#1B162B]"
             >
               {/* Subtle reference microscope grid */}
-              <circle cx="210" cy="105" r="92" fill="none" stroke="#E2E8F0" strokeWidth="1.5" strokeDasharray="4 4" />
+              <circle cx="210" cy="105" r="92" fill="none" stroke="#E5E0F5" strokeWidth="1.5" strokeDasharray="4 4" />
 
               {/* Reference normal 7.5 um RBC ring */}
               <circle
@@ -338,8 +338,8 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
               />
 
               {/* Small bystander reference lymphocyte nucleus for size comparison */}
-              <circle cx="355" cy="152" r="24" fill="#CBD5E1" stroke="#475569" strokeWidth="1.5" />
-              <circle cx="355" cy="152" r="18" fill="#64748B" fillOpacity="0.75" />
+              <circle cx="355" cy="152" r="24" fill="#DDD6FE" stroke="#7C3AED" strokeWidth="1.5" />
+              <circle cx="355" cy="152" r="18" fill="#6D28D9" fillOpacity="0.75" />
               <text x="355" y="190" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="9.5" fontWeight="700">
                 Lymphocyte (~8 µm)
               </text>
@@ -347,51 +347,51 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
 
             {/* Wintrobe Indices Gauges */}
             <div className="mt-3 grid grid-cols-3 gap-3">
-              <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 dark:border-[#334155] dark:bg-[#1E293B]">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+              <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 dark:border-[#2E254B] dark:bg-[#1B162B]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
                   MCV (80–100)
                 </div>
                 <div
                   data-testid="mcv-value"
-                  className="mt-1 text-lg font-bold tabular-nums text-[#0F766E] dark:text-[#2DD4BF]"
+                  className="mt-1 text-lg font-black text-[#7C3AED] dark:text-[#C4B5FD]"
                 >
                   {activeRbc.mcv} fL
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-lg bg-[#E2E8F0] dark:bg-[#334155]">
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E5E0F5] dark:bg-[#2E254B]">
                   <div
-                    className="h-full rounded-lg bg-[#0F766E] transition-all duration-300"
+                    className="h-full rounded-full bg-[#7C3AED] transition-all duration-300"
                     style={{ width: `${Math.min(100, (activeRbc.mcv / 130) * 100)}%` }}
                   />
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 dark:border-[#334155] dark:bg-[#1E293B]">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+              <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 dark:border-[#2E254B] dark:bg-[#1B162B]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
                   MCH (27–31)
                 </div>
                 <div
                   data-testid="mch-value"
-                  className="mt-1 text-lg font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]"
+                  className="mt-1 text-lg font-black text-[#1A152E] dark:text-[#F8FAFC]"
                 >
                   {activeRbc.mch.toFixed(1)} pg
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-lg bg-[#E2E8F0] dark:bg-[#334155]">
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E5E0F5] dark:bg-[#2E254B]">
                   <div
-                    className="h-full rounded-lg bg-[#0D9488] transition-all duration-300"
+                    className="h-full rounded-full bg-[#8B5CF6] transition-all duration-300"
                     style={{ width: `${Math.min(100, (activeRbc.mch / 45) * 100)}%` }}
                   />
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 dark:border-[#334155] dark:bg-[#1E293B]">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+              <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 dark:border-[#2E254B] dark:bg-[#1B162B]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
                   MCHC (32–36)
                 </div>
                 <div
                   data-testid="mchc-value"
-                  className={`mt-1 text-lg font-bold tabular-nums ${
+                  className={`mt-1 text-lg font-black ${
                     activeRbc.mchc > 36
-                      ? 'text-[#DC2626] dark:text-red-400'
+                      ? 'text-[#F43F5E]'
                       : activeRbc.mchc < 32
                         ? 'text-[#F59E0B]'
                         : 'text-[#10B981]'
@@ -399,10 +399,10 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 >
                   {activeRbc.mchc.toFixed(1)} g/dL
                 </div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-lg bg-[#E2E8F0] dark:bg-[#334155]">
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E5E0F5] dark:bg-[#2E254B]">
                   <div
-                    className={`h-full rounded-lg transition-all duration-300 ${
-                      activeRbc.mchc > 36 ? 'bg-[#DC2626]' : 'bg-[#10B981]'
+                    className={`h-full rounded-full transition-all duration-300 ${
+                      activeRbc.mchc > 36 ? 'bg-[#F43F5E]' : 'bg-[#10B981]'
                     }`}
                     style={{ width: `${Math.min(100, (activeRbc.mchc / 42) * 100)}%` }}
                   />
@@ -412,9 +412,9 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
           </div>
 
           {/* Morphology Selector */}
-          <div className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div>
-              <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+              <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
                 Select Erythrocyte Morphology
               </span>
               <div className="grid gap-2">
@@ -425,14 +425,14 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                       key={profile.id}
                       type="button"
                       onClick={() => setRbcId(profile.id)}
-                      className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs font-bold transition-colors ${
+                      className={`flex items-center justify-between rounded-xl border-b-4 px-3.5 py-2.5 text-left text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
                         selected
-                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                          : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]'
+                          ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+                          : 'border-[#E5E0F5] bg-white text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]'
                       }`}
                     >
                       <span>{profile.label}</span>
-                      <span className={`text-[11px] tabular-nums ${selected ? 'text-white/90' : 'text-[#475569] dark:text-[#94A3B8]'}`}>
+                      <span className={`text-[11px] ${selected ? 'text-white/90' : 'text-[#5B5475] dark:text-[#A59EC4]'}`}>
                         {profile.mcv} fL
                       </span>
                     </button>
@@ -441,8 +441,8 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs leading-relaxed text-[#475569] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]">
-              <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Clinical Correlation:</strong>{' '}
+            <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 text-xs leading-relaxed text-[#5B5475] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]">
+              <strong className="text-[#1A152E] dark:text-[#F8FAFC]">Clinical Correlation:</strong>{' '}
               {activeRbc.clinicalNote}
             </div>
           </div>
@@ -450,26 +450,26 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
       ) : (
         <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
           {/* Interactive Coagulation Cascade SVG */}
-          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
-                <GitBranch className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#2DD4BF]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B5475] dark:text-[#A59EC4]">
+                <GitBranch className="h-3.5 w-3.5 text-[#7C3AED]" />
                 Click a pathway node or choose a deficiency
               </span>
               <div className="flex items-center gap-2">
                 <span
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                  className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
                     activeCoag.ptStatus === 'Prolonged'
-                      ? 'bg-[#DC2626]/15 text-[#DC2626] dark:text-red-400'
+                      ? 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FDA4AF]'
                       : 'bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
                   }`}
                 >
                   PT: {activeCoag.ptStatus}
                 </span>
                 <span
-                  className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
+                  className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${
                     activeCoag.apttStatus === 'Prolonged'
-                      ? 'bg-[#DC2626]/15 text-[#DC2626] dark:text-red-400'
+                      ? 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FDA4AF]'
                       : 'bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
                   }`}
                 >
@@ -482,13 +482,13 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
               viewBox="0 0 480 250"
               role="group"
               aria-label={`Interactive coagulation cascade diagram for ${activeCoag.label}: PT ${activeCoag.ptStatus}, aPTT ${activeCoag.apttStatus}`}
-              className="h-60 w-full rounded-lg bg-white/80 dark:bg-[#1E293B]"
+              className="h-60 w-full rounded-xl bg-white/80 dark:bg-[#1B162B]"
             >
               {/* Pathway Labels */}
-              <text x="112" y="22" textAnchor="middle" className="fill-[#0F766E] dark:fill-[#2DD4BF]" fontSize="11" fontWeight="700">
+              <text x="112" y="22" textAnchor="middle" className="fill-[#6D28D9] dark:fill-[#C4B5FD]" fontSize="11" fontWeight="800">
                 INTRINSIC (aPTT)
               </text>
-              <text x="368" y="22" textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="11" fontWeight="700">
+              <text x="368" y="22" textAnchor="middle" className="fill-[#047857] dark:fill-[#34D399]" fontSize="11" fontWeight="800">
                 EXTRINSIC (PT)
               </text>
 
@@ -499,7 +499,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 strokeWidth="3"
                 initial={false}
                 animate={{
-                  stroke: activeCoag.apttStatus === 'Prolonged' ? '#F43F5E' : '#0D9488',
+                  stroke: activeCoag.apttStatus === 'Prolonged' ? '#F43F5E' : '#8B5CF6',
                 }}
               />
 
@@ -524,7 +524,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                   stroke:
                     isNodeBlocked('X') || isNodeBlocked('V') || isNodeBlocked('II') || isNodeBlocked('I')
                       ? '#F43F5E'
-                      : '#0F766E',
+                      : '#7C3AED',
                 }}
               />
 
@@ -536,7 +536,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Factor XII cascade node"
                 onClick={() => setCoagId('factor-xii')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'factor-xii')}
-                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F766E] dark:focus-visible:outline-[#2DD4BF]"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   x="68"
@@ -545,7 +545,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                   height="26"
                   rx="8"
                   initial={false}
-                  animate={{ fill: isNodeBlocked('XII') ? '#F43F5E' : '#0F766E' }}
+                  animate={{ fill: isNodeBlocked('XII') ? '#F43F5E' : '#7C3AED' }}
                 />
                 <text x="112" y="49" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700">
                   Factor XII
@@ -554,7 +554,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
 
               {/* Intrinsic Factor XI */}
               <g>
-                <rect x="68" y="78" width="88" height="26" rx="8" fill="#0D9488" />
+                <rect x="68" y="78" width="88" height="26" rx="8" fill="#8B5CF6" />
                 <text x="112" y="95" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700">
                   Factor XI
                 </text>
@@ -568,7 +568,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Factor IX and VIII Tenase cascade node"
                 onClick={() => setCoagId('factor-viii')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'factor-viii')}
-                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F766E] dark:focus-visible:outline-[#2DD4BF]"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   x="56"
@@ -578,7 +578,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                   rx="8"
                   initial={false}
                   animate={{
-                    fill: isNodeBlocked('IX') || isNodeBlocked('VIII') ? '#F43F5E' : '#0F766E',
+                    fill: isNodeBlocked('IX') || isNodeBlocked('VIII') ? '#F43F5E' : '#7C3AED',
                   }}
                 />
                 <text x="112" y="142" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700">
@@ -594,7 +594,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Tissue Factor and Factor VII cascade node"
                 onClick={() => setCoagId('factor-vii')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'factor-vii')}
-                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F766E] dark:focus-visible:outline-[#2DD4BF]"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   x="306"
@@ -618,7 +618,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Common pathway Factor X and V cascade node"
                 onClick={() => setCoagId('common')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'common')}
-                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F766E] dark:focus-visible:outline-[#2DD4BF]"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   x="184"
@@ -628,7 +628,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                   rx="8"
                   initial={false}
                   animate={{
-                    fill: isNodeBlocked('X') || isNodeBlocked('V') ? '#F43F5E' : '#0F766E',
+                    fill: isNodeBlocked('X') || isNodeBlocked('V') ? '#F43F5E' : '#6D28D9',
                   }}
                 />
                 <text x="240" y="164" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700">
@@ -644,7 +644,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Factor II Prothrombin cascade node"
                 onClick={() => setCoagId('common')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'common')}
-                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F766E] dark:focus-visible:outline-[#2DD4BF]"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   x="176"
@@ -653,7 +653,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                   height="26"
                   rx="8"
                   initial={false}
-                  animate={{ fill: isNodeBlocked('II') ? '#F43F5E' : '#0D9488' }}
+                  animate={{ fill: isNodeBlocked('II') ? '#F43F5E' : '#7C3AED' }}
                 />
                 <text x="240" y="209" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="700">
                   II (Prothrombin → IIa)
@@ -668,7 +668,7 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                 aria-label="Factor I Fibrinogen cascade node"
                 onClick={() => setCoagId('common')}
                 onKeyDown={(e) => handleNodeKeyDown(e, 'common')}
-                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0F766E] dark:focus-visible:outline-[#2DD4BF]"
+                className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7C3AED] dark:focus-visible:outline-[#C4B5FD]"
               >
                 <motion.rect
                   data-testid="coag-node-fibrinogen"
@@ -688,16 +688,16 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
               </g>
             </motion.svg>
 
-            <div className="mt-3 flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-bold text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]">
-              <Activity className="h-4 w-4 shrink-0 text-[#0F766E] dark:text-[#2DD4BF]" />
+            <div className="mt-3 flex items-center gap-2 rounded-xl border border-[#E5E0F5] bg-white px-3 py-2 text-xs font-bold text-[#1A152E] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]">
+              <Activity className="h-4 w-4 shrink-0 text-[#7C3AED]" />
               <span>{activeCoag.pathwaySummary}</span>
             </div>
           </div>
 
           {/* Deficiency Buttons */}
-          <div className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
             <div>
-              <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+              <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
                 Select Factor Deficiency / Anticoagulant
               </span>
               <div className="grid gap-2">
@@ -708,16 +708,16 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
                       key={profile.id}
                       type="button"
                       onClick={() => setCoagId(profile.id)}
-                      className={`flex items-center justify-between rounded-lg border px-3.5 py-2 text-left text-xs font-bold transition-colors ${
+                      className={`flex items-center justify-between rounded-xl border-b-4 px-3.5 py-2 text-left text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
                         selected
-                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                          : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]'
+                          ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+                          : 'border-[#E5E0F5] bg-white text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]'
                       }`}
                     >
                       <span>{profile.label}</span>
                       <span
                         className={`text-[10.5px] ${
-                          selected ? 'text-white/90' : 'text-[#475569] dark:text-[#94A3B8]'
+                          selected ? 'text-white/90' : 'text-[#5B5475] dark:text-[#A59EC4]'
                         }`}
                       >
                         {profile.ptStatus === 'Prolonged' && profile.apttStatus === 'Prolonged'
@@ -734,8 +734,8 @@ export function RbcCoagulationSim({ initialPreset = 'rbc-morphometry' }: RbcCoag
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs leading-relaxed text-[#475569] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]">
-              <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Board Pearl:</strong>{' '}
+            <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 text-xs leading-relaxed text-[#5B5475] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]">
+              <strong className="text-[#1A152E] dark:text-[#F8FAFC]">Board Pearl:</strong>{' '}
               {activeCoag.clinicalPearl}
             </div>
           </div>

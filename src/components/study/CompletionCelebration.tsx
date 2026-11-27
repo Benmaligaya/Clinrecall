@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, CheckCircle2, RotateCcw } from 'lucide-react';
+import { ArrowLeft, RotateCcw, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { LabMascot } from './LabMascot';
 
 export interface CompletionStat {
   label: string;
@@ -16,7 +17,7 @@ export interface CompletionCelebrationProps {
 }
 
 /**
- * Clean clinical end-of-session summary card with metrics and navigation actions.
+ * Celebratory end-of-session card with LabMascot, summary metrics, and navigation actions.
  */
 export function CompletionCelebration({
   title,
@@ -27,34 +28,38 @@ export function CompletionCelebration({
 }: CompletionCelebrationProps) {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
-      className="mx-auto w-full max-w-2xl rounded-lg border border-[#E2E8F0] bg-white p-6 text-center dark:border-[#334155] dark:bg-[#1E293B] sm:p-8"
+      initial={{ opacity: 0, scale: 0.96, y: 12 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      className="mx-auto w-full max-w-2xl rounded-3xl border-2 border-[#E5E0F5] bg-white p-6 text-center shadow-lg dark:border-[#2E254B] dark:bg-[#1B162B] sm:p-8"
     >
-      <div className="mx-auto inline-flex items-center gap-1.5 rounded-lg border border-emerald-700/25 bg-emerald-700/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+      <div className="mx-auto inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#059669] dark:bg-[#10B981]/20 dark:text-[#34D399]">
+        <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
         Session Complete
       </div>
 
-      <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+      <div className="mt-4 flex justify-center">
+        <LabMascot mood="excited" size="lg" />
+      </div>
+
+      <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#1A152E] dark:text-[#F8FAFC] sm:text-3xl">
         {title}
       </h2>
-      <p className="mx-auto mt-2 max-w-lg text-sm text-[#475569] dark:text-[#94A3B8]">
+      <p className="mx-auto mt-2 max-w-lg text-sm text-[#5B5475] dark:text-[#A59EC4]">
         {subtitle}
       </p>
 
       {stats.length > 0 && (
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 dark:border-[#334155] dark:bg-[#0F172A]"
+              className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-3.5 dark:border-[#2E254B] dark:bg-[#110E1B]"
             >
-              <div className="text-lg font-semibold tabular-nums text-[#0F766E] dark:text-teal-400">
+              <div className="text-xl font-extrabold text-[#7C3AED] dark:text-[#A78BFA]">
                 {stat.value}
               </div>
-              <div className="mt-0.5 text-xs font-medium text-[#475569] dark:text-[#94A3B8]">
+              <div className="mt-0.5 text-xs font-medium text-[#5B5475] dark:text-[#A59EC4]">
                 {stat.label}
               </div>
             </div>
@@ -62,12 +67,12 @@ export function CompletionCelebration({
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         {onRestart && (
           <button
             type="button"
             onClick={onRestart}
-            className="btn-tactile-primary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+            className="btn-tactile-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             Practice Again
@@ -76,7 +81,7 @@ export function CompletionCelebration({
         {backToDashboard && (
           <Link
             to="/"
-            className="btn-tactile-secondary text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
+            className="btn-tactile-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Dashboard

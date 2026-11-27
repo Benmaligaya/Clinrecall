@@ -144,15 +144,15 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
   return (
     <section
       aria-label="Clinical Microscopy Dipstick and Urine Sediment Simulator"
-      className="rounded-lg border border-[#E2E8F0] bg-white p-5 dark:border-[#334155] dark:bg-[#1E293B]"
+      className="rounded-3xl border border-[#E5E0F5] bg-white p-5 shadow-sm dark:border-[#2E254B] dark:bg-[#1B162B]"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F766E] dark:bg-[#14B8A6]/20 dark:text-[#2DD4BF]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7C3AED]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
             <Microscope className="h-3.5 w-3.5" />
             Clinical Microscopy Interactive Lab
           </span>
-          <h3 className="mt-1.5 text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+          <h3 className="mt-1.5 text-lg font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">
             Chemical Dipstick Strip &amp; Urine Sediment Field
           </h3>
         </div>
@@ -161,10 +161,10 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
           type="button"
           onClick={() => setPolarized((prev) => !prev)}
           aria-pressed={polarized}
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors ${
+          className={`inline-flex items-center gap-1.5 rounded-xl border-b-4 px-3.5 py-2 text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
             polarized
-              ? 'border-[#0F766E] bg-[#0F766E] text-white'
-              : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F8FAFC]'
+              ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+              : 'border-[#E5E0F5] bg-[#F7F6FB] text-[#1A152E] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#F8FAFC]'
           }`}
         >
           <Sparkles className="h-3.5 w-3.5" />
@@ -181,10 +181,10 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
               key={profile.id}
               type="button"
               onClick={() => setSpecimenId(profile.id)}
-              className={`rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors ${
+              className={`rounded-xl border-b-4 px-3.5 py-2 text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
                 selected
-                  ? 'border-[#0F766E] bg-[#0F766E] text-white'
-                  : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#F8FAFC]'
+                  ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+                  : 'border-[#E5E0F5] bg-[#F7F6FB] text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#F8FAFC]'
               }`}
             >
               {profile.label}
@@ -195,13 +195,13 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
 
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Dipstick Reagent Strip SVG + Indicators */}
-        <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+        <div className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
           <div className="mb-3 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-              <TestTube2 className="h-4 w-4 text-[#0F766E] dark:text-[#2DD4BF]" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+              <TestTube2 className="h-4 w-4 text-[#7C3AED]" />
               Reagent Strip Readout
             </span>
-            <span className="rounded-lg bg-[#0F766E]/10 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#0F766E] dark:bg-[#14B8A6]/20 dark:text-[#2DD4BF]">
+            <span className="rounded-full bg-[#7C3AED]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#7C3AED] dark:text-[#C4B5FD]">
               {activeSpecimen.badge}
             </span>
           </div>
@@ -233,7 +233,7 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                   <text x={padX + 21} y="16" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="10" fontWeight="700">
                     {pad.label}
                   </text>
-                  <text x={padX + 21} y="84" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="10.5" fontWeight="700">
+                  <text x={padX + 21} y="84" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="10.5" fontWeight="800">
                     {pad.value}
                   </text>
                 </g>
@@ -245,10 +245,10 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
             {activeSpecimen.pads.map((pad) => (
               <div
                 key={pad.key}
-                className={`rounded-lg border px-3 py-2 text-xs font-bold tabular-nums ${
+                className={`rounded-xl border px-3 py-2 text-xs font-extrabold ${
                   pad.abnormal
-                    ? 'border-[#DC2626]/40 bg-[#DC2626]/10 text-[#DC2626] dark:text-red-400'
-                    : 'border-[#10B981]/30 bg-white text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]'
+                    ? 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]'
+                    : 'border-[#10B981]/30 bg-white text-[#1A152E] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]'
                 }`}
               >
                 {pad.label}: {pad.value}
@@ -258,10 +258,10 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
         </div>
 
         {/* Microscopic Sediment Field-of-View SVG */}
-        <div className="flex flex-col justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+              <span className="text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
                 Microscopic Sediment Field (400× HPF / 100× LPF)
               </span>
               <span className="text-[11px] font-bold text-[#10B981]">
@@ -273,10 +273,10 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
               viewBox="0 0 360 200"
               role="img"
               aria-label={`Microscopic urine sediment for ${activeSpecimen.label}`}
-              className="h-48 w-full rounded-lg border border-[#E2E8F0] dark:border-[#334155]"
+              className="h-48 w-full rounded-2xl border border-[#E5E0F5] dark:border-[#2E254B]"
               initial={false}
               animate={{
-                backgroundColor: polarized ? '#0F172A' : '#F8FAFC',
+                backgroundColor: polarized ? '#0F0A1E' : '#F8FAFC',
               }}
               transition={{ duration: 0.25 }}
             >
@@ -285,8 +285,8 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                 cx="180"
                 cy="100"
                 r="88"
-                fill={polarized ? '#1E293B' : '#FFFFFF'}
-                stroke={polarized ? '#0F766E' : '#CBD5E1'}
+                fill={polarized ? '#130D24' : '#FFFFFF'}
+                stroke={polarized ? '#7C3AED' : '#CBD5E1'}
                 strokeWidth="3"
               />
 
@@ -311,12 +311,12 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                   {/* Squamous epithelial cell */}
                   <polygon
                     points="220,120 248,112 256,138 232,150 212,138"
-                    fill="#CBD5E1"
+                    fill="#DDD6FE"
                     fillOpacity="0.6"
-                    stroke="#64748B"
+                    stroke="#8B5CF6"
                     strokeWidth="1.2"
                   />
-                  <circle cx="234" cy="131" r="4" fill="#475569" />
+                  <circle cx="234" cy="131" r="4" fill="#6D28D9" />
                 </g>
               )}
 
@@ -329,20 +329,20 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                     width="118"
                     height="36"
                     rx="16"
-                    fill="#CCFBF1"
-                    stroke="#0F766E"
+                    fill="#EDE9FE"
+                    stroke="#7C3AED"
                     strokeWidth="2"
                   />
                   {[122, 146, 170, 194, 206].map((cx, i) => (
                     <g key={cx}>
-                      <circle cx={cx} cy={i % 2 === 0 ? 80 : 88} r="8" fill="#E2E8F0" stroke="#0F766E" strokeWidth="1.2" />
-                      <circle cx={cx - 2} cy={i % 2 === 0 ? 79 : 87} r="2.2" fill="#0F172A" />
-                      <circle cx={cx + 2} cy={i % 2 === 0 ? 81 : 89} r="2.2" fill="#0F172A" />
+                      <circle cx={cx} cy={i % 2 === 0 ? 80 : 88} r="8" fill="#DDD6FE" stroke="#6D28D9" strokeWidth="1.2" />
+                      <circle cx={cx - 2} cy={i % 2 === 0 ? 79 : 87} r="2.2" fill="#5B21B6" />
+                      <circle cx={cx + 2} cy={i % 2 === 0 ? 81 : 89} r="2.2" fill="#5B21B6" />
                     </g>
                   ))}
                   {/* Free WBCs & motile rod bacteria */}
-                  <circle cx="142" cy="136" r="9" fill="#E2E8F0" stroke="#0F766E" strokeWidth="1.5" />
-                  <circle cx="142" cy="136" r="3.5" fill="#0F172A" />
+                  <circle cx="142" cy="136" r="9" fill="#DDD6FE" stroke="#7C3AED" strokeWidth="1.5" />
+                  <circle cx="142" cy="136" r="3.5" fill="#5B21B6" />
                   <motion.rect
                     data-testid="uti-rod-1"
                     x="196"
@@ -350,7 +350,7 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                     width="14"
                     height="4.5"
                     rx="2.2"
-                    fill="#DC2626"
+                    fill="#F43F5E"
                     animate={{ attrX: [196, 206, 196], rotate: [12, -10, 12] }}
                     transition={{ duration: 1.8, repeat: Infinity }}
                   />
@@ -361,7 +361,7 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                     width="14"
                     height="4.5"
                     rx="2.2"
-                    fill="#DC2626"
+                    fill="#F43F5E"
                     animate={{ attrX: [222, 214, 222], rotate: [-20, 8, -20] }}
                     transition={{ duration: 2.1, repeat: Infinity }}
                   />
@@ -433,7 +433,7 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                     height="36"
                     rx="16"
                     fill="#FFE4E6"
-                    stroke="#DC2626"
+                    stroke="#F43F5E"
                     strokeWidth="2.2"
                   />
                   {[120, 136, 152, 168, 184, 200, 212].map((cx, i) => (
@@ -524,7 +524,7 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
                   <g transform="translate(152, 118) rotate(12)">
                     <polygon
                       points="0,16 12,0 64,0 76,16 64,32 12,32"
-                      fill={polarized ? '#2DD4BF' : '#F1F5F9'}
+                      fill={polarized ? '#A78BFA' : '#F1F5F9'}
                       stroke="#475569"
                       strokeWidth="1.8"
                     />
@@ -542,12 +542,12 @@ export function UrinalysisSedimentSim({ initialPreset = 'dipstick-chemistry' }: 
           <div className="space-y-2">
             <div
               data-testid="sediment-caption"
-              className="rounded-lg border border-[#0F766E]/25 bg-white p-3 text-xs font-semibold leading-relaxed text-[#0F172A] dark:border-[#14B8A6]/30 dark:bg-[#1E293B] dark:text-[#F8FAFC]"
+              className="rounded-xl border border-[#7C3AED]/25 bg-white p-3 text-xs font-semibold leading-relaxed text-[#1A152E] dark:border-[#8B5CF6]/30 dark:bg-[#1B162B] dark:text-[#F8FAFC]"
             >
               {activeSpecimen.sedimentCaption}
             </div>
-            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs leading-relaxed text-[#475569] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]">
-              <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Board Pearl:</strong>{' '}
+            <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 text-xs leading-relaxed text-[#5B5475] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]">
+              <strong className="text-[#1A152E] dark:text-[#F8FAFC]">Board Pearl:</strong>{' '}
               {activeSpecimen.clinicalPearl}
             </div>
           </div>
