@@ -8,6 +8,7 @@ const ACCENT_KEYS: SubjectAccentKey[] = [
   'teal',
   'indigo',
   'emerald',
+  'sky',
 ];
 
 const REQUIRED_FIELDS: (keyof SubjectThemeClasses)[] = [

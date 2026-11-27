@@ -9,16 +9,18 @@ import {
 import { clinicalMicroscopySubject } from '../clinical-microscopy';
 import { immunologySerologySubject } from '../immunology-serology';
 import { microbiologySubject } from '../microbiology';
+import { uploadedPdfSubject } from '../uploaded-pdf';
 
-describe('Full 5-subject MedTech curriculum registry', () => {
-  it('contains all 5 major subjects in canonical order', () => {
-    expect(SUBJECTS).toHaveLength(5);
+describe('Full 6-subject MedTech curriculum registry', () => {
+  it('contains all 6 subjects in canonical order', () => {
+    expect(SUBJECTS).toHaveLength(6);
     expect(SUBJECTS.map((s) => s.meta.id)).toEqual([
       'clinical-chemistry',
       'hematology',
       'clinical-microscopy',
       'immunology-serology',
       'microbiology',
+      'uploaded-pdf',
     ]);
   });
 
@@ -31,14 +33,14 @@ describe('Full 5-subject MedTech curriculum registry', () => {
     }
   });
 
-  it('enforces globally unique IDs across all 15 lessons, 50 flashcards, and 60 MCQs', () => {
+  it('enforces globally unique IDs across all 18 lessons, 60 flashcards, and 72 MCQs', () => {
     const lessonIds = SUBJECTS.flatMap((s) => s.lessons.map((l) => l.id));
     const flashcardIds = SUBJECTS.flatMap((s) => s.flashcards.map((c) => c.id));
     const mcqIds = SUBJECTS.flatMap((s) => s.mcqs.map((q) => q.id));
 
-    expect(lessonIds).toHaveLength(15);
-    expect(flashcardIds).toHaveLength(50);
-    expect(mcqIds).toHaveLength(60);
+    expect(lessonIds).toHaveLength(18);
+    expect(flashcardIds).toHaveLength(60);
+    expect(mcqIds).toHaveLength(72);
 
     const allIds = [...lessonIds, ...flashcardIds, ...mcqIds];
     expect(new Set(allIds).size).toBe(allIds.length);
@@ -48,8 +50,8 @@ describe('Full 5-subject MedTech curriculum registry', () => {
     const allFlashcards = getAllFlashcards();
     const allMcqs = getAllMcqs();
 
-    expect(allFlashcards).toHaveLength(50);
-    expect(allMcqs).toHaveLength(60);
+    expect(allFlashcards).toHaveLength(60);
+    expect(allMcqs).toHaveLength(72);
     expect(allMcqs.length).toBeGreaterThan(allFlashcards.length);
     expect(allFlashcards[0]?.subject.id).toBe('clinical-chemistry');
     expect(allMcqs[0]?.subject.id).toBe('clinical-chemistry');
@@ -57,10 +59,11 @@ describe('Full 5-subject MedTech curriculum registry', () => {
     expect(getSubjectById('clinical-microscopy')?.meta.shortCode).toBe('CM');
     expect(getSubjectById('immunology-serology')?.meta.shortCode).toBe('IS');
     expect(getSubjectById('microbiology')?.meta.shortCode).toBe('MICRO');
+    expect(getSubjectById('uploaded-pdf')?.meta.shortCode).toBe('Uploaded PDF');
     expect(getSubjectById('unknown')).toBeUndefined();
   });
 
-  it('configures simulator IDs, accents, and presets for Clinical Microscopy, Immunology & Serology, and Microbiology', () => {
+  it('configures simulator IDs, accents, and presets for Clinical Microscopy, Immunology & Serology, Microbiology, and Uploaded PDF', () => {
     expect(clinicalMicroscopySubject.meta.accent).toBe('teal');
     expect(clinicalMicroscopySubject.lessons.map((l) => l.visualSimId)).toEqual([
       'urinalysis-sediment',
@@ -95,6 +98,19 @@ describe('Full 5-subject MedTech curriculum registry', () => {
       'gram-stain',
       'gram-pos-cocci',
       'enterobacterales-biochem',
+    ]);
+
+    expect(uploadedPdfSubject.meta.shortCode).toBe('Uploaded PDF');
+    expect(uploadedPdfSubject.meta.accent).toBe('sky');
+    expect(uploadedPdfSubject.lessons.map((l) => l.visualSimId)).toEqual([
+      'body-fluids',
+      'body-fluids',
+      'body-fluids',
+    ]);
+    expect(uploadedPdfSubject.lessons.map((l) => l.visualPreset)).toEqual([
+      'sputum-sweat',
+      'amniotic-flm',
+      'csf-meningitis',
     ]);
   });
 

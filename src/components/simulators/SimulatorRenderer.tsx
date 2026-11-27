@@ -4,6 +4,7 @@ import { RbcCoagulationSim } from './RbcCoagulationSim';
 import { UrinalysisSedimentSim } from './UrinalysisSedimentSim';
 import { ElisaHookSim } from './ElisaHookSim';
 import { GramBiochemSim } from './GramBiochemSim';
+import { BodyFluidsSim } from './BodyFluidsSim';
 
 export interface SimulatorRendererProps {
   simId: VisualSimId;
@@ -25,5 +26,7 @@ export function SimulatorRenderer({ simId, preset }: SimulatorRendererProps) {
       return <ElisaHookSim initialPreset={preset} />;
     case 'gram-biochem':
       return <GramBiochemSim initialPreset={preset} />;
+    case 'body-fluids':
+      return <BodyFluidsSim initialPreset={preset} />;
   }
 }

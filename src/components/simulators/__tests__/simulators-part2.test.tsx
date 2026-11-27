@@ -3,6 +3,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ElisaHookSim } from '../ElisaHookSim';
 import { GramBiochemSim } from '../GramBiochemSim';
+import { BodyFluidsSim } from '../BodyFluidsSim';
 import { SimulatorRenderer } from '../SimulatorRenderer';
 import type { VisualSimId } from '../../../data/types';
 
@@ -86,14 +87,100 @@ describe('GramBiochemSim', () => {
   });
 });
 
+describe('BodyFluidsSim', () => {
+  it('updates 3-tube CSF profiles across Traumatic Tap, ICH, Bacterial, TB, and Fungal Meningitis', async () => {
+    const user = userEvent.setup();
+    render(<BodyFluidsSim initialPreset="csf-meningitis" />);
+
+    const tube1 = screen.getByTestId('csf-tube-1-liquid');
+    expect(tube1).toHaveAttribute('x');
+    expect(tube1).toHaveAttribute('y');
+    expect(tube1.style.transform).not.toContain('translate');
+
+    await user.click(screen.getByRole('button', { name: /traumatic tap/i }));
+    expect(screen.getByTestId('csf-tube-pattern').textContent).toMatch(/1 > 2 > 3 Clearing/i);
+    expect(screen.getByTestId('csf-tube-1-supernatant')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /intracranial hemorrhage/i }));
+    expect(screen.getByTestId('csf-tube-pattern').textContent).toMatch(/1 = 2 = 3 Uniform.*Xanthochromic/i);
+
+    await user.click(screen.getByRole('button', { name: /bacterial meningitis/i }));
+    expect(screen.getByTestId('csf-wbc').textContent).toMatch(/PMNs/i);
+    expect(screen.getByTestId('csf-glucose').textContent).toMatch(/<40 mg\/dL/i);
+    expect(screen.getByTestId('csf-lactate').textContent).toMatch(/>35 mg\/dL/i);
+    expect(screen.getByTestId('csf-ldh').textContent).toMatch(/LD4 & LD5/i);
+
+    await user.click(screen.getByRole('button', { name: /tubercular meningitis/i }));
+    expect(screen.getByTestId('csf-diagnostic-note').textContent).toMatch(/pellicle/i);
+
+    await user.click(screen.getByRole('button', { name: /fungal \/ cryptococcus/i }));
+    expect(screen.getByTestId('csf-diagnostic-note').textContent).toMatch(/India Ink/i);
+  });
+
+  it('supports Amniotic FLM & Liley tab and updates FLM metrics and Liley Zone indicator', async () => {
+    const user = userEvent.setup();
+    render(<BodyFluidsSim initialPreset="amniotic-flm" />);
+
+    expect(screen.getByTestId('flm-ls-ratio').textContent).toMatch(/L\/S Ratio >2\.0/i);
+    expect(screen.getByTestId('flm-amniostat').textContent).toMatch(/Amniostat PG/i);
+    expect(screen.getByTestId('flm-lamellar').textContent).toMatch(/>32,000\/uL/i);
+    expect(screen.getByTestId('flm-od650').textContent).toMatch(/OD 650 >0\.150/i);
+
+    const lileyMarker = screen.getByTestId('liley-od450-marker');
+    expect(lileyMarker).toHaveAttribute('cx');
+    expect(lileyMarker).toHaveAttribute('cy');
+    expect(lileyMarker.style.transform).not.toContain('translate');
+
+    await user.click(screen.getByRole('button', { name: /hdn zone iii/i }));
+    expect(screen.getByTestId('amniotic-liley-badge').textContent).toMatch(/Zone III/i);
+
+    await user.click(screen.getByRole('button', { name: /meconium/i }));
+    expect(screen.getByTestId('flm-amniostat').textContent).toMatch(/Unaffected by Meconium/i);
+
+    await user.click(screen.getByRole('button', { name: /maternal urine/i }));
+    expect(screen.getByTestId('amniotic-liley-badge').textContent).toMatch(/Maternal Urine/i);
+  });
+
+  it('supports Sputum & Sweat Cl⁻ tab with sputum macroscopy presets and Gibson-Cooke slider thresholds', async () => {
+    const user = userEvent.setup();
+    render(<BodyFluidsSim initialPreset="sputum-sweat" />);
+
+    expect(screen.getByTestId('sputum-etiology').textContent).toMatch(/Klebsiella pneumoniae/i);
+
+    await user.click(screen.getByRole('button', { name: /bright green/i }));
+    expect(screen.getByTestId('sputum-etiology').textContent).toMatch(/Pseudomonas aeruginosa/i);
+
+    await user.click(screen.getByRole('button', { name: /3-layer/i }));
+    expect(screen.getByTestId('sputum-3-layer-group')).toBeInTheDocument();
+
+    const sweatSlider = screen.getByRole('slider', { name: /sweat chloride concentration/i });
+    fireEvent.change(sweatSlider, { target: { value: '25' } });
+    expect(screen.getByTestId('sweat-cl-status').textContent).toMatch(/<40 mEq\/L Normal/i);
+
+    fireEvent.change(sweatSlider, { target: { value: '55' } });
+    expect(screen.getByTestId('sweat-cl-status').textContent).toMatch(/40–69 mEq\/L Borderline CF/i);
+
+    fireEvent.change(sweatSlider, { target: { value: '82' } });
+    expect(screen.getByTestId('sweat-cl-status').textContent).toMatch(
+      /≥70 mEq\/L Diagnostic of Cystic Fibrosis \(Gibson-Cooke Pilocarpine\)/i,
+    );
+
+    const sweatMarker = screen.getByTestId('sweat-gauge-marker');
+    expect(sweatMarker).toHaveAttribute('cx');
+    expect(sweatMarker).toHaveAttribute('cy');
+    expect(sweatMarker.style.transform).not.toContain('translate');
+  });
+});
+
 describe('SimulatorRenderer', () => {
-  it('renders without error for all 5 VisualSimId values', () => {
+  it('renders without error for all 6 VisualSimId values', () => {
     const simCases: Array<{ simId: VisualSimId; preset?: string; expectedText: RegExp }> = [
       { simId: 'spectrophotometry', preset: 'beer-lambert', expectedText: /Beer-Lambert/i },
       { simId: 'rbc-coagulation', preset: 'rbc-morphometry', expectedText: /RBC Morphometry/i },
       { simId: 'urinalysis-sediment', preset: 'dipstick-chemistry', expectedText: /Reagent Strip Readout/i },
       { simId: 'elisa-hook', preset: 'elisa-principles', expectedText: /ELISA/i },
       { simId: 'gram-biochem', preset: 'gram-stain', expectedText: /Gram Stain/i },
+      { simId: 'body-fluids', preset: 'csf-meningitis', expectedText: /CSF 3-Tube/i },
     ];
 
     for (const testCase of simCases) {
@@ -122,7 +209,7 @@ describe('Dark-mode SVG text contrast', () => {
     expect(equivalenceSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
     unmount();
 
-    render(<GramBiochemSim initialPreset="gram-stain" />);
+    const { unmount: unmountGram } = render(<GramBiochemSim initialPreset="gram-stain" />);
     await user.click(screen.getByRole('button', { name: /decolorizer/i }));
     const lpsSvgLabel = screen.getByText(/LPS Dissolved by Decolorizer/i);
     expect(lpsSvgLabel).not.toHaveAttribute('fill');
@@ -138,5 +225,21 @@ describe('Dark-mode SVG text contrast', () => {
     const tsiSvgLabel = screen.getByText('K/A + H₂S (+)', { selector: 'text' });
     expect(tsiSvgLabel).not.toHaveAttribute('fill');
     expect(tsiSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
+    unmountGram();
+
+    render(<BodyFluidsSim initialPreset="csf-meningitis" />);
+    const tube1SvgLabel = screen.getByText('Tube 1', { selector: 'text' });
+    expect(tube1SvgLabel).not.toHaveAttribute('fill');
+    expect(tube1SvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
+
+    await user.click(screen.getByRole('tab', { name: /amniotic flm/i }));
+    const lileyZoneSvgLabel = screen.getByText('Zone III', { selector: 'text' });
+    expect(lileyZoneSvgLabel).not.toHaveAttribute('fill');
+    expect(lileyZoneSvgLabel.getAttribute('class')).toMatch(/dark:fill-/);
+
+    await user.click(screen.getByRole('tab', { name: /sputum & sweat/i }));
+    const sweatScaleLabel = screen.getByText('<40 Normal', { selector: 'text' });
+    expect(sweatScaleLabel).not.toHaveAttribute('fill');
+    expect(sweatScaleLabel.getAttribute('class')).toMatch(/dark:fill-/);
   });
 });

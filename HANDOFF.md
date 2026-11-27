@@ -60,7 +60,7 @@ npm.cmd run build
 
 ## Adding or Editing Lecture Notes & Curriculum Data
 
-All curriculum content lives in typed TypeScript modules under `src/data/subjects/` (`clinical-chemistry.ts`, `hematology.ts`, `clinical-microscopy.ts`, `immunology-serology.ts`, and `microbiology.ts`), registered in `src/data/subjects/index.ts`.
+All curriculum content lives in typed TypeScript modules under `src/data/subjects/` (`clinical-chemistry.ts`, `hematology.ts`, `clinical-microscopy.ts`, `immunology-serology.ts`, `microbiology.ts`, and `uploaded-pdf.ts`), registered in `src/data/subjects/index.ts`.
 
 1. **Edit or add entries** in the relevant `src/data/subjects/*.ts` file following the interfaces in `src/data/types.ts`:
    - `lessons`: `id`, `title`, `estimatedMinutes`, `feynmanSummary`, `labPrinciple`, `clinicalCorrelation`, `visualSimId` (`'spectrophotometry' | 'rbc-coagulation' | 'urinalysis-sediment' | 'elisa-hook' | 'gram-biochem'`), optional `visualPreset`, and non-empty `highYieldPearls`.
@@ -73,7 +73,7 @@ All curriculum content lives in typed TypeScript modules under `src/data/subject
    - Every MCQ must have all 4 option IDs (`'A'`, `'B'`, `'C'`, `'D'`) and exactly one `isCorrect: true`.
 3. **Respect `curriculum-all.test.ts` (`src/data/subjects/__tests__/curriculum-all.test.ts`) invariants:**
    - Every subject must cover all four correct option letters `'A'`, `'B'`, `'C'`, and `'D'` across its MCQs.
-   - `curriculum-all.test.ts` currently asserts exact starter counts (3 lessons, 10 flashcards, and 12 Case MCQs per subject; 15 lessons, 50 flashcards, and 60 Case MCQs total). If you intentionally expand or trim item counts, update those count assertions in `curriculum-all.test.ts` and `curriculum-part1.test.ts` as needed.
+   - `curriculum-all.test.ts` currently asserts exact starter counts (3 lessons, 10 flashcards, and 12 Case MCQs per subject across 6 modules including `uploaded-pdf`; 18 lessons, 60 flashcards, and 72 Case MCQs total). If you intentionally expand or trim item counts, update those count assertions in `curriculum-all.test.ts` and `curriculum-part1.test.ts` as needed.
 4. **Verify after editing:** Run `npx.cmd tsc --noEmit`, `npm.cmd run lint`, and `npm.cmd test`.
 
 ---

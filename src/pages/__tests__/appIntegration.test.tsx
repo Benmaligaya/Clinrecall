@@ -77,14 +77,16 @@ describe('MedTech Finals Studio Integration', () => {
     expect(screen.getByText('Clinical Microscopy')).toBeInTheDocument();
     expect(screen.getByText('Immunology & Serology')).toBeInTheDocument();
     expect(screen.getByText('Microbiology / Bacteriology')).toBeInTheDocument();
+    expect(screen.getByText('Uploaded PDF: Body Fluids (AUBF)')).toBeInTheDocument();
+    expect(screen.getByText('Uploaded PDF')).toBeInTheDocument();
 
     expect(screen.queryByText(/ready for clinical lab mastery/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/3rd-year medtech finals workbench/i)).not.toBeInTheDocument();
     expect(screen.getByText(/daily goal/i)).toBeInTheDocument();
     expect(screen.getByTestId('dashboard-streak')).toHaveTextContent('1 streak');
-    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (60)');
+    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (72)');
     expect(screen.getByTestId('dashboard-quiz-action')).toHaveClass('btn-tactile-primary');
-    expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Due Cards (49)');
+    expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Due Cards (59)');
     expect(screen.getByTestId('dashboard-weak-action')).toHaveTextContent('Weak Spots (2)');
     expect(screen.getByRole('link', { name: /clinical chemistry 1/i })).toHaveClass('studio-deck-card', 'border-b-amber-500');
     expect(screen.getByTitle('Total Studio XP')).toHaveTextContent('120 / 100 XP');

@@ -88,4 +88,19 @@ export const SUBJECT_THEMES: Record<SubjectAccentKey, SubjectThemeClasses> = {
       'bg-emerald-700 text-white border-2 border-b-4 border-emerald-900 hover:bg-emerald-800 active:translate-y-[2px] active:border-b-2',
     progressFill: 'bg-emerald-500 dark:bg-emerald-400',
   },
+  sky: {
+    badge:
+      'bg-sky-100 text-sky-800 border border-sky-300 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/40',
+    border: 'border-sky-300 dark:border-sky-500/40',
+    deckBorder:
+      'border-sky-300 border-b-sky-500 hover:border-sky-400 dark:border-sky-500/50 dark:border-b-sky-600',
+    iconBox:
+      'bg-sky-100 text-sky-700 border border-sky-300 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/40',
+    softBg: 'bg-sky-50 dark:bg-sky-500/10',
+    text: 'text-sky-700 dark:text-sky-300',
+    ring: 'focus:ring-sky-400 focus-visible:ring-sky-400',
+    button:
+      'bg-sky-700 text-white border-2 border-b-4 border-sky-900 hover:bg-sky-800 active:translate-y-[2px] active:border-b-2',
+    progressFill: 'bg-sky-500 dark:bg-sky-400',
+  },
 };

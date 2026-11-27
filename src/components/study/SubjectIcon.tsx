@@ -90,5 +90,28 @@ export function SubjectIcon({ subjectId, className = 'h-6 w-6' }: SubjectIconPro
           <path d="M10 16.5c2-1 4-1 5.5 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       );
+
+    case 'uploaded-pdf':
+      // Document sheet + body fluid drop emblem
+      return (
+        <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
+          <path
+            d="M8 5h10l6 6v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
+            fill="currentColor"
+            fillOpacity="0.14"
+            stroke="currentColor"
+            strokeWidth="2.1"
+            strokeLinejoin="round"
+          />
+          <path d="M18 5v6h6" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" />
+          <path
+            d="M15 14.5s3.5 4 3.5 6.2a3.5 3.5 0 1 1-7 0c0-2.2 3.5-6.2 3.5-6.2Z"
+            fill="currentColor"
+            fillOpacity="0.35"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
+        </svg>
+      );
   }
 }

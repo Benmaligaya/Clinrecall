@@ -3,21 +3,24 @@ export type SubjectId =
   | 'hematology'
   | 'clinical-microscopy'
   | 'immunology-serology'
-  | 'microbiology';
+  | 'microbiology'
+  | 'uploaded-pdf';
 
 export type VisualSimId =
   | 'spectrophotometry'
   | 'rbc-coagulation'
   | 'urinalysis-sediment'
   | 'elisa-hook'
-  | 'gram-biochem';
+  | 'gram-biochem'
+  | 'body-fluids';
 
 export type SubjectAccentKey =
   | 'amber'
   | 'crimson'
   | 'teal'
   | 'indigo'
-  | 'emerald';
+  | 'emerald'
+  | 'sky';
 
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
 
