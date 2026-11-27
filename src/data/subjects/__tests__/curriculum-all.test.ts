@@ -27,18 +27,18 @@ describe('Full 5-subject MedTech curriculum registry', () => {
       expect(validateSubjectModule(subject)).toEqual([]);
       expect(subject.lessons).toHaveLength(3);
       expect(subject.flashcards).toHaveLength(10);
-      expect(subject.mcqs).toHaveLength(5);
+      expect(subject.mcqs).toHaveLength(12);
     }
   });
 
-  it('enforces globally unique IDs across all 15 lessons, 50 flashcards, and 25 MCQs', () => {
+  it('enforces globally unique IDs across all 15 lessons, 50 flashcards, and 60 MCQs', () => {
     const lessonIds = SUBJECTS.flatMap((s) => s.lessons.map((l) => l.id));
     const flashcardIds = SUBJECTS.flatMap((s) => s.flashcards.map((c) => c.id));
     const mcqIds = SUBJECTS.flatMap((s) => s.mcqs.map((q) => q.id));
 
     expect(lessonIds).toHaveLength(15);
     expect(flashcardIds).toHaveLength(50);
-    expect(mcqIds).toHaveLength(25);
+    expect(mcqIds).toHaveLength(60);
 
     const allIds = [...lessonIds, ...flashcardIds, ...mcqIds];
     expect(new Set(allIds).size).toBe(allIds.length);
@@ -49,7 +49,8 @@ describe('Full 5-subject MedTech curriculum registry', () => {
     const allMcqs = getAllMcqs();
 
     expect(allFlashcards).toHaveLength(50);
-    expect(allMcqs).toHaveLength(25);
+    expect(allMcqs).toHaveLength(60);
+    expect(allMcqs.length).toBeGreaterThan(allFlashcards.length);
     expect(allFlashcards[0]?.subject.id).toBe('clinical-chemistry');
     expect(allMcqs[0]?.subject.id).toBe('clinical-chemistry');
 

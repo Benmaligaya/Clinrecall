@@ -73,7 +73,7 @@ All curriculum content lives in typed TypeScript modules under `src/data/subject
    - Every MCQ must have all 4 option IDs (`'A'`, `'B'`, `'C'`, `'D'`) and exactly one `isCorrect: true`.
 3. **Respect `curriculum-all.test.ts` (`src/data/subjects/__tests__/curriculum-all.test.ts`) invariants:**
    - Every subject must cover all four correct option letters `'A'`, `'B'`, `'C'`, and `'D'` across its MCQs.
-   - `curriculum-all.test.ts` currently asserts exact starter counts (3 lessons, 10 flashcards, and 5 MCQs per subject; 15 lessons, 50 flashcards, and 25 MCQs total). If you intentionally expand or trim item counts, update those count assertions in `curriculum-all.test.ts` and `curriculum-part1.test.ts` as needed.
+   - `curriculum-all.test.ts` currently asserts exact starter counts (3 lessons, 10 flashcards, and 12 Case MCQs per subject; 15 lessons, 50 flashcards, and 60 Case MCQs total). If you intentionally expand or trim item counts, update those count assertions in `curriculum-all.test.ts` and `curriculum-part1.test.ts` as needed.
 4. **Verify after editing:** Run `npx.cmd tsc --noEmit`, `npm.cmd run lint`, and `npm.cmd test`.
 
 ---
@@ -90,6 +90,6 @@ Static hosting is configured via `vite.config.ts` (`base: './'`) + `HashRouter` 
 
 ## Notes & Decisions
 - **Builder-Check Resolutions (recorded in spec):**
-  1. Global Due Flashcards (`#/flashcards`) and Global Weak Spots (`#/weak-spots`) run as cross-subject drill routes reusing `FlashcardDeck` and `WeakSpotsDrill` with subject accent badges.
+  1. Global Case Quiz (`#/quiz`), Global Due Flashcards (`#/flashcards`), and Global Weak Spots (`#/weak-spots`) run as cross-subject drill routes reusing `CaseMcqRunner`, `FlashcardDeck`, and `WeakSpotsDrill` with subject accent badges. Subject Workspaces default to the `Case MCQs` tab first.
   2. JSON Backup Import validates schema, displays a preview summary, and replaces `localStorage` state after explicit user confirmation.
   3. Flashcards rated `'again'` re-queue within the active deck session; Weak Spots Drill runs in single-pass rounds so `1/2` MCQs don't repeat immediately back-to-back, with a one-click "Start Next Recovery Round" button until `0` items remain.

@@ -356,5 +356,302 @@ export const immunologySerologySubject: SubjectModule = {
         },
       ],
     },
+    {
+      id: 'is-q-06',
+      lessonId: 'is-zone-of-equivalence',
+      vignette:
+        'A 38-year-old immunocompromised patient with severe cryptococcal meningitis has cerebrospinal fluid tested by a latex agglutination assay for Cryptococcus neoformans capsular polysaccharide antigen. The undiluted CSF shows no visible agglutination, yet a 1:100 dilution produces strong 4+ agglutination. Adding extra soluble cryptococcal antigen to the undiluted reaction fails to restore clumping.',
+      labValues: [
+        { label: 'CSF Cryptococcal Antigen (undiluted)', value: 'Negative (0+)', refRange: 'Negative', flag: 'N' },
+        { label: 'CSF Cryptococcal Antigen (1:100)', value: 'Positive (4+)', refRange: 'Negative', flag: 'H' },
+        { label: 'CSF India Ink / Culture', value: 'Encapsulated budding yeast', refRange: 'Negative', flag: 'H' },
+      ],
+      question: 'Which kinetic phenomenon explains the negative undiluted latex agglutination result?',
+      options: [
+        {
+          id: 'A',
+          text: 'Postzone phenomenon caused by overwhelming free soluble antigen saturating the reagent antibody sites',
+          isCorrect: true,
+          rationale:
+            'In an antigen-detection latex agglutination test, massive fungal polysaccharide concentration in CSF saturates all Fab sites on the antibody-coated latex beads without bridging them (postzone/antigen excess). Diluting the CSF reduces antigen concentration back into the zone of equivalence.',
+        },
+        {
+          id: 'B',
+          text: 'Prozone phenomenon caused by excess patient IgM autoantibodies',
+          isCorrect: false,
+          rationale:
+            'Prozone refers to excess patient ANTIBODY preventing cross-linking (such as in RPR). Here the assay detects fungal ANTIGEN in CSF, so excess CSF polysaccharide represents the postzone.',
+        },
+        {
+          id: 'C',
+          text: 'Rheumatoid factor cross-linking the Fc portion of reagent IgG',
+          isCorrect: false,
+          rationale:
+            'Rheumatoid factor causes a FALSE-POSITIVE latex agglutination in undiluted specimens, not a false-negative result.',
+        },
+        {
+          id: 'D',
+          text: 'Loss of avidity due to low-affinity IgE antibodies',
+          isCorrect: false,
+          rationale:
+            'Reagent latex beads use high-avidity IgG/IgM anti-cryptococcal antibodies, not IgE, and avidity does not explain recovery of 4+ reactivity upon 1:100 dilution.',
+        },
+      ],
+    },
+    {
+      id: 'is-q-07',
+      lessonId: 'is-zone-of-equivalence',
+      vignette:
+        'A newborn infant presents with hepatosplenomegaly, microcephaly, and periventricular calcifications. Paired maternal and neonatal sera are evaluated for anti-Toxoplasma gondii antibodies, and a 2-mercaptoethanol (2-ME) / dithiothreitol (DTT) reduction treatment is performed on the infant serum before re-testing.',
+      labValues: [
+        { label: 'Maternal Anti-Toxoplasma IgG', value: 'Positive (1:256)', refRange: 'Negative', flag: 'H' },
+        { label: 'Neonatal Anti-Toxoplasma IgG', value: 'Positive (1:256)', refRange: 'Negative', flag: 'H' },
+        { label: 'Neonatal Anti-Toxoplasma IgM (untreated)', value: 'Positive (1:64)', refRange: 'Negative', flag: 'H' },
+        { label: 'Neonatal Serum Post-DTT Treatment', value: 'IgM reactivity abolished; IgG unchanged', refRange: 'N/A', flag: 'N' },
+      ],
+      question: 'Why does the neonatal anti-Toxoplasma IgM confirm congenital infection whereas maternal-matched IgG alone does not?',
+      options: [
+        {
+          id: 'A',
+          text: 'IgG cannot cross the placenta, so neonatal IgG must be synthesized in utero',
+          isCorrect: false,
+          rationale:
+            'Maternal IgG actively crosses the placenta via the neonatal Fc receptor (FcRn), so neonatal IgG at birth routinely reflects passive maternal transfer.',
+        },
+        {
+          id: 'B',
+          text: 'Pentameric IgM does not cross the placenta, so infant IgM proves fetal immune synthesis; DTT cleaves its J-chain disulfide bonds',
+          isCorrect: true,
+          rationale:
+            'IgM is a large ~900 kDa pentamer that cannot cross the placenta, so pathogen-specific IgM in neonatal blood confirms congenital infection. Sulfhydryl reducing agents (2-ME or DTT) break disulfide bonds in pentameric IgM, abolishing IgM agglutination while leaving monomeric IgG intact.',
+        },
+        {
+          id: 'C',
+          text: 'IgM has lower avidity than IgG and therefore crosses the placenta only during acute infection',
+          isCorrect: false,
+          rationale:
+            'IgM has high functional avidity (10 binding sites) and never crosses the intact placental barrier regardless of maternal infection acuity.',
+        },
+        {
+          id: 'D',
+          text: 'DTT selectively denatures maternal IgG heavy chains while preserving fetal IgM',
+          isCorrect: false,
+          rationale:
+            'DTT/2-ME selectively dissociates pentameric IgM into inactive subunits while preserving monomeric IgG reactivity.',
+        },
+      ],
+    },
+    {
+      id: 'is-q-08',
+      lessonId: 'is-elisa-principles',
+      vignette:
+        'A 25-year-old woman undergoing pre-employment screening has an unexpected reactive RPR card test at a 1:2 titer. She has no history of genital ulcers, rash, or antibiotic therapy for syphilis, and she recently started hydroxychloroquine for joint pain and photosensitivity. Reflex treponemal testing is performed.',
+      labValues: [
+        { label: 'RPR Card Test', value: 'Reactive (1:2)', refRange: 'Nonreactive', flag: 'H' },
+        { label: 'TP-PA (Treponema pallidum particle agglutination)', value: 'Nonreactive', refRange: 'Nonreactive', flag: 'N' },
+        { label: 'FTA-ABS', value: 'Nonreactive', refRange: 'Nonreactive', flag: 'N' },
+        { label: 'ANA (HEp-2 IFA)', value: '1:320 Homogeneous', refRange: '<1:40', flag: 'H' },
+      ],
+      question: 'How should this discordant syphilis serology profile be interpreted?',
+      options: [
+        {
+          id: 'A',
+          text: 'Successfully treated past syphilis infection',
+          isCorrect: false,
+          rationale:
+            'Successfully treated syphilis typically shows a NONREACTIVE (or ≥4-fold decreased) RPR and a persistently REACTIVE treponemal test (TP-PA/FTA-ABS).',
+        },
+        {
+          id: 'B',
+          text: 'Secondary syphilis masked by the prozone phenomenon',
+          isCorrect: false,
+          rationale:
+            'Secondary syphilis produces strongly reactive treponemal antibodies (TP-PA/FTA-ABS) and high RPR titers once diluted.',
+        },
+        {
+          id: 'C',
+          text: 'Tertiary neurosyphilis requiring CSF VDRL confirmation',
+          isCorrect: false,
+          rationale:
+            'Tertiary syphilis retains reactive treponemal tests (TP-PA/FTA-ABS) for life; negative treponemal assays argue against syphilis.',
+        },
+        {
+          id: 'D',
+          text: 'Biological false-positive (BFP) nontreponemal reaction associated with SLE/antiphospholipid antibodies',
+          isCorrect: true,
+          rationale:
+            'RPR detects anticardiolipin reagin antibodies, which can cross-react in systemic lupus erythematosus (antiphospholipid antibodies), pregnancy, or acute viral illness. Negative specific treponemal tests (TP-PA and FTA-ABS) confirm a biological false-positive RPR.',
+        },
+      ],
+    },
+    {
+      id: 'is-q-09',
+      lessonId: 'is-elisa-principles',
+      vignette:
+        'A 49-year-old woman presents with Raynaud phenomenon, esophageal dysmotility, sclerodactyly, and facial telangiectasias. An indirect immunofluorescence assay (IFA) on HEp-2 substrate shows discrete fluorescent dots clustered across the equatorial plate of metaphase mitotic cells and dispersed throughout interphase nuclei.',
+      labValues: [
+        { label: 'ANA (HEp-2 IFA)', value: '1:640 Centromere pattern', refRange: '<1:40', flag: 'H' },
+        { label: 'Anti-dsDNA', value: 'Negative', refRange: 'Negative', flag: 'N' },
+        { label: 'Anti-Scl-70 (Topoisomerase I)', value: 'Negative', refRange: 'Negative', flag: 'N' },
+      ],
+      question: 'Which specific autoantibody and clinical syndrome correspond to this HEp-2 IFA pattern?',
+      options: [
+        {
+          id: 'A',
+          text: 'Anti-histone antibodies associated with drug-induced lupus',
+          isCorrect: false,
+          rationale:
+            'Anti-histone antibodies produce a smooth, diffuse homogeneous nuclear staining pattern on HEp-2 cells rather than discrete mitotic kinetochore dots.',
+        },
+        {
+          id: 'B',
+          text: 'Anti-SSA/Ro and anti-SSB/La antibodies associated with Sjögren syndrome',
+          isCorrect: false,
+          rationale:
+            'Anti-SSA/SSB antibodies produce a fine speckled nuclear pattern in interphase cells without staining the mitotic chromatin plate.',
+        },
+        {
+          id: 'C',
+          text: 'Anti-centromere antibodies associated with limited cutaneous systemic sclerosis (CREST syndrome)',
+          isCorrect: true,
+          rationale:
+            'Discrete ~40–60 nuclear dots aligning along the metaphase chromosome plate are pathognomonic for anti-centromere (kinetochore) antibodies, strongly associated with limited systemic sclerosis / CREST (Calcinosis, Raynaud, Esophageal dysmotility, Sclerodactyly, Telangiectasia).',
+        },
+        {
+          id: 'D',
+          text: 'Anti-Sm antibodies associated with mixed connective tissue disease',
+          isCorrect: false,
+          rationale:
+            'Anti-Sm produces a coarse speckled nuclear pattern specific for SLE, whereas high-titer anti-U1 RNP characterizes MCTD.',
+        },
+      ],
+    },
+    {
+      id: 'is-q-10',
+      lessonId: 'is-complement-hypersensitivity',
+      vignette:
+        'A 17-year-old boy is hospitalized for his third episode of invasive Neisseria meningitidis serogroup Y bacteremia in two years. Quantitative immunoglobulins (IgG, IgA, IgM) and neutrophil oxidative burst are normal. A functional complement workup is ordered.',
+      labValues: [
+        { label: 'CH50 (Classical Pathway)', value: '0 U/mL', refRange: '31–60 U/mL', flag: 'L' },
+        { label: 'AH50 (Alternative Pathway)', value: '0 U/mL', refRange: '75–170 U/mL', flag: 'L' },
+        { label: 'Serum C3', value: '132 mg/dL', refRange: '88–201 mg/dL', flag: 'N' },
+        { label: 'Serum C4', value: '28 mg/dL', refRange: '16–47 mg/dL', flag: 'N' },
+      ],
+      question: 'Which complement defect best explains both undetectable CH50/AH50 with normal C3 and C4?',
+      options: [
+        {
+          id: 'A',
+          text: 'Terminal Membrane Attack Complex (C5–C9) deficiency',
+          isCorrect: true,
+          rationale:
+            'Both CH50 and AH50 measure end-stage osmotic lysis of target erythrocytes, requiring intact C5–C9 (MAC). Normal C3 and C4 exclude early-component deficiency or consumption, pinpointing a terminal C5–C9 defect that selectively predisposes to recurrent Neisseria infections.',
+        },
+        {
+          id: 'B',
+          text: 'Hereditary C2 deficiency',
+          isCorrect: false,
+          rationale:
+            'C2 deficiency abolishes CH50 (classical pathway) while leaving AH50 (alternative pathway, which bypasses C1/C4/C2) completely normal.',
+        },
+        {
+          id: 'C',
+          text: 'C1-esterase inhibitor (C1-INH) deficiency',
+          isCorrect: false,
+          rationale:
+            'C1-INH deficiency (hereditary angioedema) causes unopposed C1 activation with markedly LOW C4 levels, not normal C4 and recurrent Neisseria sepsis.',
+        },
+        {
+          id: 'D',
+          text: 'Active immune-complex consumption in SLE',
+          isCorrect: false,
+          rationale:
+            'Immune-complex consumption depresses both C3 and C4 serum levels proportionally alongside CH50.',
+        },
+      ],
+    },
+    {
+      id: 'is-q-11',
+      lessonId: 'is-complement-hypersensitivity',
+      vignette:
+        'A 30-year-old man presents 14 days after unprotected sexual exposure with fever, maculopapular rash, myalgias, and oral ulcers. Blood is tested using the CDC recommended HIV diagnostic algorithm.',
+      labValues: [
+        { label: '4th-Gen HIV-1/2 Ag/Ab Combo CIA', value: 'Reactive (S/CO 42.6)', refRange: 'Nonreactive', flag: 'H' },
+        { label: 'HIV-1/HIV-2 Ab Differentiation Assay', value: 'HIV-1 Negative / HIV-2 Negative', refRange: 'Negative', flag: 'N' },
+        { label: 'Reflex HIV-1 RNA NAAT (Viral Load)', value: '1,850,000 copies/mL', refRange: 'Not detected', flag: 'H' },
+      ],
+      question: 'What is the correct interpretation of this HIV diagnostic profile?',
+      options: [
+        {
+          id: 'A',
+          text: 'False-positive screening CIA requiring no follow-up',
+          isCorrect: false,
+          rationale:
+            'If the screening CIA were a false positive, the reflex HIV-1 RNA NAAT would be "Not detected." A viral load of 1.85 million copies/mL confirms true acute infection.',
+        },
+        {
+          id: 'B',
+          text: 'Acute primary HIV-1 infection detected via p24 antigenemia prior to antibody seroconversion',
+          isCorrect: true,
+          rationale:
+            '4th/5th-generation combo assays detect both HIV-1 p24 capsid antigen and anti-HIV-1/2 antibodies. During acute infection (~2 weeks post-exposure), p24 antigen and viral RNA peak before detectable IgG antibodies form, yielding a reactive combo screen, negative Ab differentiation, and positive NAAT.',
+        },
+        {
+          id: 'C',
+          text: 'Chronic established HIV-2 infection',
+          isCorrect: false,
+          rationale:
+            'Chronic HIV-2 would yield a positive HIV-2 band on the differentiation assay and would not be detected by an HIV-1-specific RNA NAAT.',
+        },
+        {
+          id: 'D',
+          text: 'Elite viral control with cleared viremia',
+          isCorrect: false,
+          rationale:
+            'Elite controllers maintain undetectable HIV-1 RNA (<50 copies/mL) while remaining strongly antibody-positive on differentiation assays.',
+        },
+      ],
+    },
+    {
+      id: 'is-q-12',
+      lessonId: 'is-complement-hypersensitivity',
+      vignette:
+        'A 33-year-old healthcare worker receives a routine Mantoux tuberculin purified protein derivative (PPD) intradermal skin test. Immediate reading at 15 minutes shows no wheal or flare, but at 48 hours the injection site exhibits a firm, erythematous 18 mm area of induration. Histopathology of a similar reaction shows perivascular lymphocytic and macrophage infiltration.',
+      labValues: [
+        { label: '15-Minute Wheal/Flare', value: 'Absent (0 mm)', refRange: 'Absent', flag: 'N' },
+        { label: '48-Hour Induration', value: '18 mm (firm)', refRange: '<10 mm (healthcare worker)', flag: 'H' },
+        { label: 'Serum Total IgE', value: '32 IU/mL', refRange: '<100 IU/mL', flag: 'N' },
+      ],
+      question: 'Which Gell & Coombs hypersensitivity mechanism drives the 48-hour induration?',
+      options: [
+        {
+          id: 'A',
+          text: 'Type I immediate hypersensitivity via IgE-sensitized mast cells',
+          isCorrect: false,
+          rationale:
+            'Type I reactions peak within 15–30 minutes with histamine-mediated wheal and flare, which was absent here.',
+        },
+        {
+          id: 'B',
+          text: 'Type II cytotoxic hypersensitivity via IgG-mediated complement lysis',
+          isCorrect: false,
+          rationale:
+            'Type II hypersensitivity targets cell-surface or matrix antigens via IgG/IgM antibodies (e.g., AIHA, Goodpasture syndrome), not soluble PPD peptides.',
+        },
+        {
+          id: 'C',
+          text: 'Type III Arthus reaction via local IgG immune-complex vasculitis',
+          isCorrect: false,
+          rationale:
+            'An Arthus reaction is a Type III immune-complex reaction peaking at 4–10 hours with neutrophil-predominant fibrinoid necrosis, whereas PPD peaks at 48–72 hours.',
+        },
+        {
+          id: 'D',
+          text: 'Type IV delayed-type hypersensitivity mediated by sensitized CD4+ Th1 cells and macrophages',
+          isCorrect: true,
+          rationale:
+            'The tuberculin PPD test is the classic example of Type IV cell-mediated (delayed) hypersensitivity: antigen-presenting cells activate sensitized CD4+ Th1 lymphocytes, which secrete IFN-γ and TNF to recruit and activate macrophages over 48–72 hours without antibody or complement participation.',
+        },
+      ],
+    },
   ],
 };

@@ -13,6 +13,8 @@ const ACCENT_KEYS: SubjectAccentKey[] = [
 const REQUIRED_FIELDS: (keyof SubjectThemeClasses)[] = [
   'badge',
   'border',
+  'deckBorder',
+  'iconBox',
   'softBg',
   'text',
   'ring',

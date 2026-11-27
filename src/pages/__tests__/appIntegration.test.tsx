@@ -82,10 +82,11 @@ describe('MedTech Finals Studio Integration', () => {
     expect(screen.queryByText(/3rd-year medtech finals workbench/i)).not.toBeInTheDocument();
     expect(screen.getByText(/daily goal/i)).toBeInTheDocument();
     expect(screen.getByTestId('dashboard-streak')).toHaveTextContent('1 streak');
-    expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Study Due Cards (49)');
-    expect(screen.getByTestId('dashboard-due-action')).toHaveClass('btn-tactile-primary');
-    expect(screen.getByRole('link', { name: /clinical chemistry 1/i })).toHaveClass('studio-deck-card', 'border-b-amber-500');
+    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (60)');
+    expect(screen.getByTestId('dashboard-quiz-action')).toHaveClass('btn-tactile-primary');
+    expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Due Cards (49)');
     expect(screen.getByTestId('dashboard-weak-action')).toHaveTextContent('Weak Spots (2)');
+    expect(screen.getByRole('link', { name: /clinical chemistry 1/i })).toHaveClass('studio-deck-card', 'border-b-amber-500');
     expect(screen.getByTitle('Total Studio XP')).toHaveTextContent('120 / 100 XP');
   });
 
@@ -117,10 +118,14 @@ describe('MedTech Finals Studio Integration', () => {
     expect(backLink).toHaveAttribute('href', '#/');
   });
 
-  it('navigates from compact strip into global flashcards & weak spots routes and into subject tabs', async () => {
+  it('navigates from Daily Goal bar into global quiz, flashcards & weak spots routes and defaults subject view to Case MCQs', async () => {
     const user = userEvent.setup();
     render(<App />);
 
+    await user.click(screen.getByTestId('dashboard-quiz-action'));
+    expect(screen.getByText(/global case quiz/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
     await user.click(screen.getByTestId('dashboard-due-action'));
     expect(screen.getByText(/global due flashcards/i)).toBeInTheDocument();
 
@@ -131,9 +136,10 @@ describe('MedTech Finals Studio Integration', () => {
     await user.click(screen.getAllByRole('link', { name: /back to dashboard/i })[0]!);
     await user.click(screen.getByRole('link', { name: /clinical chemistry 1/i }));
 
+    const mcqsTab = screen.getByRole('tab', { name: /case mcqs/i });
+    expect(mcqsTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tab', { name: /lessons/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /flashcards/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /case mcqs/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /weak spots/i })).toBeInTheDocument();
   });
 

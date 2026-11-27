@@ -124,7 +124,7 @@ describe('Clinical Chemistry 1 curriculum module', () => {
     expect(clinicalChemistrySubject.meta.accent).toBe('amber');
     expect(clinicalChemistrySubject.lessons).toHaveLength(3);
     expect(clinicalChemistrySubject.flashcards).toHaveLength(10);
-    expect(clinicalChemistrySubject.mcqs).toHaveLength(5);
+    expect(clinicalChemistrySubject.mcqs).toHaveLength(12);
   });
 
   it('configures spectrophotometry simulator ID and expected presets', () => {
@@ -144,7 +144,7 @@ describe('Hematology 1 curriculum module', () => {
     expect(hematologySubject.meta.accent).toBe('crimson');
     expect(hematologySubject.lessons).toHaveLength(3);
     expect(hematologySubject.flashcards).toHaveLength(10);
-    expect(hematologySubject.mcqs).toHaveLength(5);
+    expect(hematologySubject.mcqs).toHaveLength(12);
   });
 
   it('configures rbc-coagulation simulator ID and expected presets', () => {

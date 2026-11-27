@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import { Flame, Layers, ShieldAlert } from 'lucide-react';
+import { ClipboardList, Flame, Layers, ShieldAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LabMascot } from '../components/study/LabMascot';
 import { SubjectIcon } from '../components/study/SubjectIcon';
-import { SUBJECTS, getAllFlashcards } from '../data/subjects';
+import { SUBJECTS, getAllFlashcards, getAllMcqs } from '../data/subjects';
 import { isFlashcardDue } from '../lib/srs';
 import { SUBJECT_THEMES } from '../lib/theme';
 import { getWeakSpotItems } from '../lib/weakSpots';
@@ -12,7 +12,7 @@ import { useStudy } from '../store/StudyContext';
 const DAILY_XP_GOAL = 100;
 
 /**
- * Tactile Gizmo/Duolingo-inspired dashboard: compact Daily Goal status bar + deck-style 5-subject grid.
+ * Tactile Gizmo/Duolingo-inspired dashboard prioritizing multiple-choice Case Quizzes over flashcards.
  */
 export function DashboardPage() {
   const { state } = useStudy();
@@ -21,6 +21,12 @@ export function DashboardPage() {
     const allCards = getAllFlashcards();
     const dueCount = allCards.filter(({ card }) =>
       isFlashcardDue(state.flashcards[card.id])
+    ).length;
+
+    const allMcqs = getAllMcqs();
+    const totalMcqs = allMcqs.length;
+    const unmasteredMcqs = allMcqs.filter(
+      ({ mcq }) => state.mcqs[mcq.id]?.mastered !== true
     ).length;
 
     const weakCount = getWeakSpotItems(SUBJECTS, state).length;
@@ -46,11 +52,16 @@ export function DashboardPage() {
 
     return {
       dueCount,
+      totalMcqs,
+      unmasteredMcqs,
       weakCount,
       streakCount,
       dailyGoalPct,
     };
   }, [state]);
+
+  const quizButtonCount =
+    metrics.unmasteredMcqs > 0 ? metrics.unmasteredMcqs : metrics.totalMcqs;
 
   return (
     <div className="space-y-6">
@@ -67,7 +78,7 @@ export function DashboardPage() {
               size="sm"
             />
 
-            <div className="min-w-[200px] flex-1 space-y-1.5 sm:flex-none">
+            <div className="min-w-[190px] flex-1 space-y-1.5 sm:flex-none">
               <div className="flex items-center justify-between gap-3 text-xs font-extrabold">
                 <span className="text-[#1A152E] dark:text-[#F8FAFC]">
                   Daily Goal
@@ -80,7 +91,7 @@ export function DashboardPage() {
                 </span>
               </div>
               <div
-                className="h-3 w-full overflow-hidden rounded-full border border-[#E5E0F5] bg-[#F7F6FB] sm:w-52 dark:border-[#2E254B] dark:bg-[#110E1B]"
+                className="h-3 w-full overflow-hidden rounded-full border border-[#E5E0F5] bg-[#F7F6FB] sm:w-48 dark:border-[#2E254B] dark:bg-[#110E1B]"
                 role="progressbar"
                 aria-valuenow={Math.min(state.xp, DAILY_XP_GOAL)}
                 aria-valuemin={0}
@@ -108,21 +119,21 @@ export function DashboardPage() {
             </div>
           </div>
 
-          {/* Direct Tactile Action Buttons */}
+          {/* Quiz-First Tactile Action Buttons */}
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
-              to="/flashcards"
-              data-testid="dashboard-due-action"
+              to="/quiz"
+              data-testid="dashboard-quiz-action"
               className="btn-tactile-primary px-4 py-2 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
             >
-              <Layers className="h-4 w-4" aria-hidden="true" />
-              <span>Study Due Cards ({metrics.dueCount})</span>
+              <ClipboardList className="h-4 w-4" aria-hidden="true" />
+              <span>Practice Case Quiz ({quizButtonCount})</span>
             </Link>
 
             <Link
               to="/weak-spots"
               data-testid="dashboard-weak-action"
-              className={`btn-tactile px-4 py-2 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 ${
+              className={`btn-tactile px-3.5 py-2 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 ${
                 metrics.weakCount > 0
                   ? 'border-[#BE123C] bg-[#F43F5E] text-white hover:bg-[#FB7185] focus-visible:ring-[#F43F5E]'
                   : 'border-[#E5E0F5] bg-white text-[#5B5475] hover:bg-[#F7F6FB] focus-visible:ring-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4] dark:hover:bg-[#241D38]'
@@ -130,6 +141,15 @@ export function DashboardPage() {
             >
               <ShieldAlert className="h-4 w-4" aria-hidden="true" />
               <span>Weak Spots ({metrics.weakCount})</span>
+            </Link>
+
+            <Link
+              to="/flashcards"
+              data-testid="dashboard-due-action"
+              className="btn-tactile-secondary px-3.5 py-2 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+            >
+              <Layers className="h-4 w-4 text-[#7C3AED] dark:text-[#C4B5FD]" aria-hidden="true" />
+              <span>Due Cards ({metrics.dueCount})</span>
             </Link>
           </div>
         </div>
@@ -142,7 +162,7 @@ export function DashboardPage() {
             Core MedTech Subjects
           </h1>
           <span className="text-xs font-bold tabular-nums text-[#5B5475] dark:text-[#A59EC4]">
-            {metrics.dueCount} due today · {metrics.weakCount} weak spot{metrics.weakCount === 1 ? '' : 's'}
+            {metrics.totalMcqs} case MCQs · {metrics.dueCount} due today · {metrics.weakCount} weak spot{metrics.weakCount === 1 ? '' : 's'}
           </span>
         </div>
 
@@ -155,6 +175,7 @@ export function DashboardPage() {
             const mcqsMastered = subject.mcqs.filter(
               (mcq) => state.mcqs[mcq.id]?.mastered === true
             ).length;
+            const remainingCases = subject.mcqs.length - mcqsMastered;
             const dueInSubject = subject.flashcards.filter((card) =>
               isFlashcardDue(state.flashcards[card.id])
             ).length;
@@ -208,10 +229,15 @@ export function DashboardPage() {
                     </span>
                   </div>
 
-                  {/* Punchy status chips */}
+                  {/* Quiz-first punchy chips */}
                   <div className="mt-4 flex flex-wrap items-center gap-1.5">
                     <span className="inline-flex items-center rounded-full bg-[#7C3AED]/10 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
-                      {dueInSubject} due today
+                      {remainingCases > 0
+                        ? `${remainingCases} quiz cases left`
+                        : `${subject.mcqs.length} cases mastered`}
+                    </span>
+                    <span className="inline-flex items-center rounded-full bg-[#F7F6FB] px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#5B5475] dark:bg-[#110E1B] dark:text-[#A59EC4]">
+                      {dueInSubject} cards due
                     </span>
                     {weakInSubject > 0 && (
                       <span className="inline-flex items-center rounded-full bg-[#F43F5E]/15 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#F43F5E] dark:text-[#FB7185]">
@@ -230,11 +256,11 @@ export function DashboardPage() {
                   </div>
 
                   <div className="flex items-center justify-between text-xs font-bold tabular-nums text-[#5B5475] dark:text-[#A59EC4]">
-                    <span>
-                      {lessonsDone}/{subject.lessons.length} lessons
+                    <span className="text-[#1A152E] dark:text-[#F8FAFC]">
+                      {mcqsMastered}/{subject.mcqs.length} cases
                     </span>
                     <span>
-                      {mcqsMastered}/{subject.mcqs.length} cases
+                      {lessonsDone}/{subject.lessons.length} lessons
                     </span>
                   </div>
                 </div>

@@ -27,14 +27,14 @@ type SubjectDeckMode = 'due' | 'all';
 export function SubjectWorkspacePage() {
   const { subjectId } = useParams<{ subjectId: string }>();
   const { state } = useStudy();
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('lessons');
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>('mcqs');
   const [deckMode, setDeckMode] = useState<SubjectDeckMode>('due');
   const [queueSeedVersion, setQueueSeedVersion] = useState<number>(0);
 
   const subject = subjectId ? getSubjectById(subjectId) : undefined;
 
   useEffect(() => {
-    setActiveTab('lessons');
+    setActiveTab('mcqs');
     setDeckMode('due');
     setQueueSeedVersion((v) => v + 1);
   }, [subjectId]);
@@ -111,6 +111,12 @@ export function SubjectWorkspacePage() {
     icon: typeof BookOpen;
   }> = [
     {
+      id: 'mcqs',
+      label: 'Case MCQs',
+      badge: `${subject.mcqs.length}`,
+      icon: ClipboardList,
+    },
+    {
       id: 'lessons',
       label: 'Lessons',
       badge: `${lessonsDone}/${subject.lessons.length}`,
@@ -121,12 +127,6 @@ export function SubjectWorkspacePage() {
       label: 'Flashcards',
       badge: `${liveDueIds.length} due`,
       icon: Layers,
-    },
-    {
-      id: 'mcqs',
-      label: 'Case MCQs',
-      badge: `${subject.mcqs.length}`,
-      icon: ClipboardList,
     },
     {
       id: 'weak-spots',

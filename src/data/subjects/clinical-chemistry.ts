@@ -358,5 +358,305 @@ export const clinicalChemistrySubject: SubjectModule = {
         },
       ],
     },
+    {
+      id: 'cc1-q-06',
+      lessonId: 'cc1-spectrophotometry',
+      vignette:
+        'During daily preventive maintenance on a clinical chemistry spectrophotometer, a technologist notes a 35% drop in slope on a 340 nm enzymatic NADH assay. A holmium oxide glass filter scan reveals all certified absorption peaks shifted by +8.0 nm, while detector dark current and lamp intensity pass.',
+      labValues: [
+        { label: 'Holmium Oxide Peak 1 (361.0 nm)', value: '369.0 nm', refRange: '360.0–362.0 nm', flag: 'H' },
+        { label: 'Holmium Oxide Peak 2 (536.3 nm)', value: '544.3 nm', refRange: '535.3–537.3 nm', flag: 'H' },
+        { label: 'NADH 340 nm Calibrator Slope', value: '0.195 ΔA/min', refRange: '0.280–0.320 ΔA/min', flag: 'L' },
+      ],
+      question: 'Which instrument defect best accounts for these quality control findings?',
+      options: [
+        {
+          id: 'A',
+          text: 'Wavelength calibration drift in the monochromator causing measurement off the analyte λmax.',
+          isCorrect: true,
+          rationale:
+            'Holmium oxide filters verify wavelength accuracy; a uniform +8.0 nm shift across peaks indicates monochromator (diffraction grating/prism) misalignment, moving measurement off NADH’s 340 nm λmax and reducing sensitivity.',
+        },
+        {
+          id: 'B',
+          text: 'Failure of the tungsten-halogen lamp, which is required to emit ultraviolet light below 340 nm.',
+          isCorrect: false,
+          rationale:
+            'Tungsten-halogen lamps cover the visible/near-IR spectrum (340–700+ nm), whereas deuterium or xenon lamps supply UV (<340 nm); additionally, lamp failure lowers baseline energy rather than shifting holmium peaks.',
+        },
+        {
+          id: 'C',
+          text: 'Polychromatic stray light entering the cuvette well, shifting holmium oxide peaks to longer wavelengths.',
+          isCorrect: false,
+          rationale:
+            'Stray light causes negative deviation from Beer-Lambert linearity at high absorbances; it does not produce a uniform +8.0 nm wavelength peak shift.',
+        },
+        {
+          id: 'D',
+          text: 'Scratched cuvette windows increasing the optical path length from 1.0 cm to 1.2 cm.',
+          isCorrect: false,
+          rationale:
+            'Increasing path length (b) in A = a × b × c raises measured absorbance proportionally and does not shift the wavelength of absorption peaks.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-q-07',
+      lessonId: 'cc1-spectrophotometry',
+      vignette:
+        'A medical technologist performs a linearity check on a colorimetric salicylate assay at 540 nm using serial dilutions of a high-concentration stock calibrator. Absorbance increases proportionally up to 40 mg/dL, but plateaus below the expected line at 80 and 120 mg/dL. Inspection reveals a cracked optical baffle allowing ambient room light to reach the detector.',
+      labValues: [
+        { label: '20 mg/dL Standard', value: '0.400 A', refRange: 'Expected 0.400 A', flag: 'N' },
+        { label: '40 mg/dL Standard', value: '0.800 A', refRange: 'Expected 0.800 A', flag: 'N' },
+        { label: '80 mg/dL Standard', value: '1.280 A', refRange: 'Expected 1.600 A', flag: 'L' },
+        { label: '120 mg/dL Standard', value: '1.490 A', refRange: 'Expected 2.400 A', flag: 'L' },
+      ],
+      question: 'Why did absorbance fall below the Beer-Lambert linear curve at high concentrations?',
+      options: [
+        {
+          id: 'A',
+          text: 'The effective cuvette path length shrank at high solute concentrations, decreasing light absorption.',
+          isCorrect: false,
+          rationale:
+            'Cuvette path length is fixed by cuvette geometry (typically 1.0 cm) and does not shrink as analyte concentration increases.',
+        },
+        {
+          id: 'B',
+          text: 'Blanking the spectrophotometer with a reagent blank at 100% T inverted the absorbance scale.',
+          isCorrect: false,
+          rationale:
+            'Setting the reagent blank to 100% T (0.000 A) is the correct calibration step and maintains linearity across the working range.',
+        },
+        {
+          id: 'C',
+          text: 'Stray light reached the detector without passing through the chromogen, causing negative Beer-Lambert deviation.',
+          isCorrect: true,
+          rationale:
+            'Stray light (unwanted ambient or unabsorbed wavelengths reaching the detector) adds a constant baseline signal that becomes proportionally significant when true transmitted light is very low, flattening absorbance below linearity.',
+        },
+        {
+          id: 'D',
+          text: 'Increased molar absorptivity at high concentrations caused a positive deviation from linearity.',
+          isCorrect: false,
+          rationale:
+            'Measured absorbances (1.280 A and 1.490 A) are lower—not higher—than expected (1.600 A and 2.400 A), representing a negative deviation.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-q-08',
+      lessonId: 'cc1-spectrophotometry',
+      vignette:
+        'An automated wet-chemistry analyzer fails calibration simultaneously on a UV uricase assay at 293 nm and a serum barbiturate method at 240 nm. Visible-spectrum assays including Biuret total protein (540 nm) and Jaffe creatinine (510 nm) pass all QC rules. Instrument energy logs are reviewed.',
+      labValues: [
+        { label: 'Photometer Energy (540 nm)', value: '98%', refRange: '≥80%', flag: 'N' },
+        { label: 'Photometer Energy (405 nm)', value: '94%', refRange: '≥80%', flag: 'N' },
+        { label: 'Photometer Energy (293 nm)', value: '3%', refRange: '≥80%', flag: 'L' },
+        { label: 'Photometer Energy (240 nm)', value: '1%', refRange: '≥80%', flag: 'L' },
+      ],
+      question: 'Which component failure explains this wavelength-restricted energy loss?',
+      options: [
+        {
+          id: 'A',
+          text: 'Aging tungsten-halogen lamp failing to emit deep UV radiation at 240–293 nm.',
+          isCorrect: false,
+          rationale:
+            'Tungsten-halogen lamps are designed for visible and near-infrared wavelengths (340–700+ nm) and do not serve as the deep-UV source.',
+        },
+        {
+          id: 'B',
+          text: 'Contamination of the didymium glass filter used to isolate 240 nm light during patient testing.',
+          isCorrect: false,
+          rationale:
+            'Didymium filters are periodic wavelength-verification QC standards, not the active monochromator or light source used during routine UV patient runs.',
+        },
+        {
+          id: 'C',
+          text: 'Potassium dichromate residual carryover selectively absorbing light at 510–540 nm.',
+          isCorrect: false,
+          rationale:
+            'Potassium dichromate checks UV-Vis absorbance linearity; moreover, the energy failure occurred at 240–293 nm while 510–540 nm passed normally.',
+        },
+        {
+          id: 'D',
+          text: 'Failure of the deuterium (or xenon) arc lamp supplying UV light below 340 nm.',
+          isCorrect: true,
+          rationale:
+            'Deuterium (or xenon) discharge lamps provide continuous UV output below 340 nm. Lamp failure selectively knocks out deep-UV assays (240 nm, 293 nm) while leaving tungsten-halogen visible assays (510–540 nm) unaffected.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-q-09',
+      lessonId: 'cc1-carbohydrates',
+      vignette:
+        'A 54-year-old ICU patient receiving high-dose intravenous ascorbic acid (vitamin C) has a gray-top (NaF/K-oxalate) specimen drawn for plasma glucose. A point-of-care glucose oxidase/peroxidase (Trinder) device reads 58 mg/dL, whereas the core laboratory hexokinase assay on the same sample reads 116 mg/dL.',
+      labValues: [
+        { label: 'Glucose (Glucose Oxidase / Trinder)', value: '58 mg/dL', refRange: '70–99 mg/dL', flag: 'L' },
+        { label: 'Glucose (Hexokinase, 340 nm)', value: '116 mg/dL', refRange: '70–99 mg/dL', flag: 'H' },
+      ],
+      question: 'Which mechanism accounts for the discordant glucose results?',
+      options: [
+        {
+          id: 'A',
+          text: 'Ascorbic acid competes with the Trinder chromogen for H₂O₂ in the peroxidase step, falsely lowering glucose oxidase.',
+          isCorrect: true,
+          rationale:
+            'Reducing substances such as ascorbic acid and uric acid scavenge H₂O₂ generated by glucose oxidase before peroxidase can oxidize the chromogen, causing falsely low Trinder results while the hexokinase-G6PD (340 nm) reference method remains unaffected.',
+        },
+        {
+          id: 'B',
+          text: 'Sodium fluoride in the gray-top tube selectively inhibits glucose oxidase reagent activity.',
+          isCorrect: false,
+          rationale:
+            'Sodium fluoride inhibits erythrocyte enolase to curb glycolysis; it does not inhibit glucose oxidase in the analytical cuvette.',
+        },
+        {
+          id: 'C',
+          text: 'Hexokinase measures both α- and β-D-glucose simultaneously, falsely doubling the true glucose value.',
+          isCorrect: false,
+          rationale:
+            'Hexokinase phosphorylates total D-glucose 1:1 with ATP to generate stoichiometric NADPH at 340 nm, providing the true plasma concentration rather than doubling it.',
+        },
+        {
+          id: 'D',
+          text: 'Ascorbic acid absorbs intensely at 340 nm, causing a positive kinetic bias in the hexokinase method.',
+          isCorrect: false,
+          rationale:
+            'Hexokinase is the most specific reference method and uses bichromatic/kinetic blanking; ascorbic acid interferes negatively with peroxidase-coupled glucose oxidase, not positively with hexokinase.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-q-10',
+      lessonId: 'cc1-carbohydrates',
+      vignette:
+        'A 38-year-old woman with polycystic ovary syndrome undergoes a standard 75-g 2-hour oral glucose tolerance test (OGTT) after an 8-hour fast. Blood was collected in chilled gray-top tubes and centrifuged within 15 minutes.',
+      labValues: [
+        { label: 'Fasting Plasma Glucose', value: '114 mg/dL', refRange: '70–99 mg/dL', flag: 'H' },
+        { label: '2-hr 75 g OGTT Glucose', value: '182 mg/dL', refRange: '<140 mg/dL', flag: 'H' },
+        { label: 'HbA1c (NGSP)', value: '6.1%', refRange: '<5.7%', flag: 'H' },
+      ],
+      question: 'According to ADA diagnostic criteria, how are these findings classified?',
+      options: [
+        {
+          id: 'A',
+          text: 'Normal glucose homeostasis, because none of the assays reach overt diabetes thresholds.',
+          isCorrect: false,
+          rationale:
+            'Normal glycemia requires FPG < 100 mg/dL, 2-hr OGTT < 140 mg/dL, and HbA1c < 5.7%; all three values are above normal limits.',
+        },
+        {
+          id: 'B',
+          text: 'Overt diabetes mellitus, because all three tests are simultaneously above the reference interval.',
+          isCorrect: false,
+          rationale:
+            'ADA diabetes thresholds require FPG ≥ 126 mg/dL, 2-hr OGTT ≥ 200 mg/dL, or HbA1c ≥ 6.5%; none of these results reach the diabetic cutoffs.',
+        },
+        {
+          id: 'C',
+          text: 'Isolated impaired fasting glucose (IFG) only, because the 2-hour OGTT is under 200 mg/dL.',
+          isCorrect: false,
+          rationale:
+            'A 2-hour OGTT between 140 and 199 mg/dL defines impaired glucose tolerance (IGT), so IGT is also present alongside IFG.',
+        },
+        {
+          id: 'D',
+          text: 'Prediabetes, fulfilling ADA thresholds for both impaired fasting glucose (IFG) and impaired glucose tolerance (IGT).',
+          isCorrect: true,
+          rationale:
+            'ADA prediabetes criteria include FPG 100–125 mg/dL (IFG), 2-hr 75 g OGTT 140–199 mg/dL (IGT), and HbA1c 5.7–6.4%. This patient meets all three prediabetes ranges.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-q-11',
+      lessonId: 'cc1-enzymology',
+      vignette:
+        'A 51-year-old man with a long history of heavy alcohol use presents with fatigue, tender hepatomegaly, and mild scleral icterus. Chemistry and hematology panels are obtained on non-hemolyzed specimens.',
+      labValues: [
+        { label: 'AST', value: '196 U/L', refRange: '10–40 U/L', flag: 'H' },
+        { label: 'ALT', value: '72 U/L', refRange: '10–40 U/L', flag: 'H' },
+        { label: 'GGT', value: '340 U/L', refRange: '8–61 U/L', flag: 'H' },
+        { label: 'ALP', value: '145 U/L', refRange: '40–130 U/L', flag: 'H' },
+        { label: 'Total Bilirubin', value: '2.8 mg/dL', refRange: '0.2–1.2 mg/dL', flag: 'H' },
+        { label: 'MCV', value: '104.2 fL', refRange: '80.0–100.0 fL', flag: 'H' },
+      ],
+      question: 'Which diagnosis is most consistent with the AST/ALT ratio and associated markers?',
+      options: [
+        {
+          id: 'A',
+          text: 'Acute viral hepatitis, because ALT is selectively cleared faster than AST in viral necrosis.',
+          isCorrect: false,
+          rationale:
+            'Acute viral hepatitis characteristically elevates transaminases into the hundreds or thousands with ALT > AST (De Ritis ratio < 1.0).',
+        },
+        {
+          id: 'B',
+          text: 'Alcoholic hepatitis, indicated by an AST/ALT (De Ritis) ratio > 2.0, GGT induction, and macrocytosis.',
+          isCorrect: true,
+          rationale:
+            'An AST/ALT ratio of 2.72 (>2.0) reflects ethanol-induced mitochondrial injury and pyridoxal-5′-phosphate depletion (which suppresses ALT more than AST), paired with microsomal GGT induction and macrocytosis.',
+        },
+        {
+          id: 'C',
+          text: 'Extrahepatic biliary obstruction, because GGT is disproportionately higher than ALP.',
+          isCorrect: false,
+          rationale:
+            'Cholestatic biliary obstruction causes marked ALP elevation (typically >3× URL) alongside GGT, rather than an isolated mild ALP bump with AST/ALT > 2.0.',
+        },
+        {
+          id: 'D',
+          text: 'In vitro specimen hemolysis, because erythrocytes release predominantly ALT and GGT.',
+          isCorrect: false,
+          rationale:
+            'Hemolysis releases intra-erythrocytic AST, LD, and K+—not ALT or GGT—and cannot account for hyperbilirubinemia or macrocytosis.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-q-12',
+      lessonId: 'cc1-enzymology',
+      vignette:
+        'A 63-year-old woman admitted with an acute ST-elevation myocardial infarction showed initial normalization of CK-MB by hospital day 3. On hospital day 4, she develops recurrent substernal chest pain and serial cardiac biomarkers are measured.',
+      labValues: [
+        { label: 'Day 1 cTnI', value: '18.4 ng/mL', refRange: '<0.04 ng/mL', flag: 'H' },
+        { label: 'Day 1 CK-MB', value: '64.0 ng/mL', refRange: '<5.0 ng/mL', flag: 'H' },
+        { label: 'Day 3 CK-MB', value: '3.8 ng/mL', refRange: '<5.0 ng/mL', flag: 'N' },
+        { label: 'Day 4 cTnI', value: '14.2 ng/mL', refRange: '<0.04 ng/mL', flag: 'H' },
+        { label: 'Day 4 CK-MB', value: '42.0 ng/mL', refRange: '<5.0 ng/mL', flag: 'H' },
+      ],
+      question: 'Which biomarker finding on Day 4 most clearly confirms acute myocardial reinfarction?',
+      options: [
+        {
+          id: 'A',
+          text: 'The elevated Day 4 cTnI alone, because troponin normally clears completely within 24 hours.',
+          isCorrect: false,
+          rationale:
+            'Cardiac troponin remains elevated for 7–10+ days after the initial infarction, so a persistently elevated Day 4 cTnI (14.2 ng/mL, still trending below Day 1) does not by itself confirm reinfarction.',
+        },
+        {
+          id: 'B',
+          text: 'Serum AST concentration, because AST is cardiac-specific and peaks only during reinfarction.',
+          isCorrect: false,
+          rationale:
+            'AST is neither cardiac-specific nor used in modern acute MI diagnosis.',
+        },
+        {
+          id: 'C',
+          text: 'The secondary spike in CK-MB on Day 4 after returning to baseline within 48–72 hours.',
+          isCorrect: true,
+          rationale:
+            'Because CK-MB rises at 3–6 hours, peaks at 12–24 hours, and normalizes within 48–72 hours, a sharp secondary rise after Day 3 normalization reliably detects early reinfarction.',
+        },
+        {
+          id: 'D',
+          text: 'An LD1/LD2 isoenzyme flip, because LD normalizes within 24 hours after the first infarct.',
+          isCorrect: false,
+          rationale:
+            'Lactate dehydrogenase stays elevated for 7–10+ days after MI (similar to troponin) and lacks the rapid clearance needed to detect Day 4 reinfarction.',
+        },
+      ],
+    },
   ],
 };

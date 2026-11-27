@@ -351,5 +351,302 @@ export const microbiologySubject: SubjectModule = {
         },
       ],
     },
+    {
+      id: 'micro-q-06',
+      lessonId: 'micro-gram-stain',
+      vignette:
+        'A 3-year-old unvaccinated child presents with fever, drooling, inspiratory stridor, and CSF pleocytosis. CSF Gram stain shows numerous PMNs and tiny pleomorphic Gram-negative coccobacilli. After 24 hours of incubation in 5% CO2, translucent dewdrop colonies grow on Chocolate agar but fail to grow on 5% sheep blood agar (SBA) unless streaked near a Staphylococcus aureus nurse colony.',
+      labValues: [
+        { label: 'Growth on Chocolate Agar', value: 'Positive (translucent dewdrop)', refRange: 'N/A', flag: 'N' },
+        { label: 'Growth on 5% SBA Alone', value: 'Negative', refRange: 'N/A', flag: 'N' },
+        { label: 'X (Hemin) & V (NAD) Disk Requirement', value: 'Requires BOTH X and V factors', refRange: 'N/A', flag: 'N' },
+      ],
+      question: 'Which organism and media principle explain this growth pattern?',
+      options: [
+        {
+          id: 'A',
+          text: 'Haemophilus influenzae; Chocolate agar provides lysed-RBC X (hemin) and V (NAD) factors unavailable on intact SBA',
+          isCorrect: true,
+          rationale:
+            'Haemophilus influenzae requires both X factor (hemin) and V factor (NAD). Intact sheep RBCs in SBA retain NAD intracellularly and contain NADases, so H. influenzae only grows on Chocolate agar (heat-lysed RBCs) or as tiny satellite colonies around β-hemolytic S. aureus that secretes excess V factor.',
+        },
+        {
+          id: 'B',
+          text: 'Haemophilus parainfluenzae; requires only X factor',
+          isCorrect: false,
+          rationale:
+            'H. parainfluenzae requires V factor only (NOT X factor) and is typically normal oral flora rather than the classic invasive epiglottitis/meningitis pathogen.',
+        },
+        {
+          id: 'C',
+          text: 'Neisseria meningitidis; requires V factor supplemented by MacConkey bile salts',
+          isCorrect: false,
+          rationale:
+            'N. meningitidis appears as kidney-bean Gram-negative diplococci (not coccobacilli), grows on SBA as well as Chocolate/MTM, and is inhibited by MacConkey agar.',
+        },
+        {
+          id: 'D',
+          text: 'Streptococcus pneumoniae; requires V factor released by autoclaving blood',
+          isCorrect: false,
+          rationale:
+            'S. pneumoniae is a Gram-positive lancet-shaped diplococcus that grows readily on 5% SBA with α-hemolysis and does not require X/V factors.',
+        },
+      ],
+    },
+    {
+      id: 'micro-q-07',
+      lessonId: 'micro-gram-stain',
+      vignette:
+        'A trainee medical technologist prepares a Gram stain from a positive aerobic blood culture bottle. Instead of a brief 5–10 second rinse with acetone-alcohol, the trainee leaves the decolorizer on the slide for 60 seconds before applying safranin. Under oil immersion, clusters of uniform round cocci stain bright pink, yet subculture grows golden β-hemolytic catalase-positive colonies.',
+      labValues: [
+        { label: 'Trainee Gram Stain', value: 'Pink cocci in clusters', refRange: 'Purple cocci in clusters', flag: 'H' },
+        { label: 'BAP Subculture', value: 'Golden β-hemolytic colonies', refRange: 'N/A', flag: 'N' },
+        { label: 'Catalase / Tube Coagulase', value: 'Positive / Positive', refRange: 'S. aureus profile', flag: 'N' },
+      ],
+      question: 'What step failed during the Gram stain procedure?',
+      options: [
+        {
+          id: 'A',
+          text: 'Omission of safranin caused crystal violet to turn pink',
+          isCorrect: false,
+          rationale:
+            'Omitting safranin leaves decolorized cells completely colorless/transparent rather than staining them pink.',
+        },
+        {
+          id: 'B',
+          text: 'Over-decolorization with acetone-alcohol washed the CV-I complex out of the Gram-positive peptidoglycan',
+          isCorrect: true,
+          rationale:
+            'Acetone-alcohol is the most critical timed step. Leaving it on too long (or staining old/antibiotic-damaged cells) extracts the crystal violet–iodine (CV-I) complex even from thick Gram-positive peptidoglycan, allowing safranin to stain S. aureus falsely pink.',
+        },
+        {
+          id: 'C',
+          text: 'Under-decolorization prevented safranin from displacing crystal violet',
+          isCorrect: false,
+          rationale:
+            'Under-decolorization leaves Gram-negative organisms falsely PURPLE, whereas here a true Gram-positive organism appeared pink.',
+        },
+        {
+          id: 'D',
+          text: 'Excessive Gram’s iodine mordant dissolved the peptidoglycan layer',
+          isCorrect: false,
+          rationale:
+            'Gram’s iodine stabilizes crystal violet as a large insoluble CV-I complex inside peptidoglycan; it does not dissolve cell walls or produce pink staining.',
+        },
+      ],
+    },
+    {
+      id: 'micro-q-08',
+      lessonId: 'micro-gram-stain',
+      vignette:
+        'A 23-year-old man presents with purulent urethral discharge and dysuria. Direct Gram stain shows intracellular Gram-negative kidney-bean-shaped diplococci within polymorphonuclear neutrophils. The specimen is plated onto Modified Thayer-Martin (MTM) agar and incubated in 5% CO2.',
+      labValues: [
+        { label: 'Growth on Modified Thayer-Martin', value: 'Positive (small gray-tan colonies)', refRange: 'Selective for pathogenic Neisseria', flag: 'N' },
+        { label: 'Oxidase / Catalase', value: 'Positive / Positive', refRange: 'Neisseria spp.', flag: 'N' },
+        { label: 'CTA Carbohydrate Utilization', value: 'Glucose (+), Maltose (−), Sucrose (−)', refRange: 'N/A', flag: 'N' },
+      ],
+      question: 'Which antimicrobial combination in MTM agar selects for this organism, and what is the pathogen?',
+      options: [
+        {
+          id: 'A',
+          text: 'Bile salts and crystal violet; Moraxella catarrhalis',
+          isCorrect: false,
+          rationale:
+            'Bile salts and crystal violet are the selective agents in MacConkey agar (which inhibits Neisseria and Moraxella), and M. catarrhalis is asaccharolytic (glucose-negative).',
+        },
+        {
+          id: 'B',
+          text: 'Polymyxin B and bacitracin; Neisseria meningitidis',
+          isCorrect: false,
+          rationale:
+            'N. meningitidis utilizes BOTH glucose and maltose (unlike glucose-only N. gonorrhoeae), and MTM uses VCNT rather than bacitracin.',
+        },
+        {
+          id: 'C',
+          text: 'Vancomycin, colistin, nystatin, and trimethoprim (VCNT); Neisseria gonorrhoeae',
+          isCorrect: true,
+          rationale:
+            'MTM is an enriched chocolate agar containing VCNT: vancomycin inhibits Gram-positive bacteria, colistin inhibits most Gram-negative rods, nystatin inhibits yeast, and trimethoprim suppresses swarming Proteus. Oxidase-positive Gram-negative diplococci fermenting glucose only identify Neisseria gonorrhoeae.',
+        },
+        {
+          id: 'D',
+          text: 'Cefsulodin, irgasan, and novobiocin (CIN); Neisseria lactamica',
+          isCorrect: false,
+          rationale:
+            'CIN agar is selective for Yersinia enterocolitica, and N. lactamica ferments lactose, glucose, and maltose.',
+        },
+      ],
+    },
+    {
+      id: 'micro-q-09',
+      lessonId: 'micro-gram-pos-cocci',
+      vignette:
+        'A skin abscess culture grows Staphylococcus aureus (catalase-positive, coagulase-positive). Disk diffusion susceptibility testing on Mueller-Hinton agar shows resistance to cefoxitin and erythromycin, with apparent susceptibility to clindamycin except for a blunted, flattened zone edge facing the adjacent erythromycin disk.',
+      labValues: [
+        { label: 'Cefoxitin (30 µg) Zone', value: '14 mm (Resistant)', refRange: '≥22 mm (Susceptible)', flag: 'L' },
+        { label: 'Erythromycin (15 µg) Zone', value: '6 mm (Resistant)', refRange: '≥23 mm (Susceptible)', flag: 'L' },
+        { label: 'Clindamycin (2 µg) Zone (D-test)', value: '22 mm with D-shaped flattening toward erythromycin', refRange: 'Circular ≥21 mm', flag: 'L' },
+      ],
+      question: 'How should the laboratory interpret and report the cefoxitin and D-test findings?',
+      options: [
+        {
+          id: 'A',
+          text: 'Methicillin-resistant S. aureus (MRSA, mecA/PBP2a) with inducible clindamycin resistance (erm gene); report clindamycin as RESISTANT',
+          isCorrect: true,
+          rationale:
+            'Cefoxitin ≤21 mm detects mecA-mediated PBP2a alteration (MRSA, resistant to nearly all β-lactams except ceftaroline). A flattened "D-zone" demonstrates inducible MLSB resistance (erm methylase induced by erythromycin), meaning clindamycin treatment risks in vivo failure and must be reported resistant.',
+        },
+        {
+          id: 'B',
+          text: 'Methicillin-susceptible S. aureus (MSSA) with efflux-mediated erythromycin resistance (msrA); clindamycin is safe to use',
+          isCorrect: false,
+          rationale:
+            'Efflux-mediated msrA resistance produces a fully circular clindamycin zone (negative D-test), and a 14 mm cefoxitin zone confirms MRSA rather than MSSA.',
+        },
+        {
+          id: 'C',
+          text: 'Vancomycin-resistant S. aureus (VRSA); repeat cefoxitin on MacConkey agar',
+          isCorrect: false,
+          rationale:
+            'Cefoxitin and D-test do not assess vancomycin resistance, and S. aureus does not grow on MacConkey agar.',
+        },
+        {
+          id: 'D',
+          text: 'Synergistic bactericidal activity between erythromycin and clindamycin',
+          isCorrect: false,
+          rationale:
+            'Flattening of the clindamycin zone toward erythromycin represents antagonism/inducible resistance, never synergy.',
+        },
+      ],
+    },
+    {
+      id: 'micro-q-10',
+      lessonId: 'micro-gram-pos-cocci',
+      vignette:
+        'A 2-day-old neonate develops tachypnea, lethargy, and bacteremia. Blood cultures grow small, gray, translucent colonies with a narrow zone of β-hemolysis on 5% sheep blood agar. Gram stain shows Gram-positive cocci in chains. Biochemical workup is completed.',
+      labValues: [
+        { label: 'Catalase', value: 'Negative', refRange: 'N/A', flag: 'N' },
+        { label: 'Bacitracin (0.04 U A-disk)', value: 'Resistant (no zone)', refRange: 'Susceptible in GAS', flag: 'N' },
+        { label: 'CAMP Test (with S. aureus)', value: 'Positive (arrowhead β-hemolysis)', refRange: 'Negative', flag: 'H' },
+        { label: 'Sodium Hippurate Hydrolysis', value: 'Positive (deep purple)', refRange: 'Negative', flag: 'H' },
+      ],
+      question: 'Which organism is causing this neonatal sepsis?',
+      options: [
+        {
+          id: 'A',
+          text: 'Streptococcus pyogenes (Group A)',
+          isCorrect: false,
+          rationale:
+            'S. pyogenes shows wide β-hemolysis and is Bacitracin-susceptible, PYR-positive, CAMP-negative, and hippurate-negative.',
+        },
+        {
+          id: 'B',
+          text: 'Listeria monocytogenes',
+          isCorrect: false,
+          rationale:
+            'Although L. monocytogenes also causes neonatal sepsis and produces a block-type CAMP reaction, it is a catalase-positive Gram-positive ROD (coccobacillus), not catalase-negative cocci in chains.',
+        },
+        {
+          id: 'C',
+          text: 'Enterococcus faecalis',
+          isCorrect: false,
+          rationale:
+            'Enterococci are typically non-hemolytic (γ), bile esculin-positive, 6.5% NaCl-positive, PYR-positive, and CAMP-negative.',
+        },
+        {
+          id: 'D',
+          text: 'Streptococcus agalactiae (Group B)',
+          isCorrect: true,
+          rationale:
+            'Group B Streptococcus (S. agalactiae) is a leading cause of neonatal sepsis/meningitis and presents as catalase-negative, narrow β-hemolytic Gram-positive cocci in chains that are Bacitracin-resistant, hippurate-positive, and CAMP-positive (forming an arrowhead of enhanced hemolysis with S. aureus β-lysin).',
+        },
+      ],
+    },
+    {
+      id: 'micro-q-11',
+      lessonId: 'micro-enterobacterales-biochem',
+      vignette:
+        'A 59-year-old man with chronic alcohol use disorder presents with fever, pleuritic chest pain, and thick "currant-jelly" sputum. Sputum culture grows large, dome-shaped, extremely mucoid pink colonies on MacConkey agar. Biochemical testing is performed.',
+      labValues: [
+        { label: 'Oxidase', value: 'Negative', refRange: 'Negative in Enterobacterales', flag: 'N' },
+        { label: 'TSI Slant / Butt', value: 'A/A with heavy gas, H2S (−)', refRange: 'N/A', flag: 'N' },
+        { label: 'IMViC Profile', value: 'Indole (−), MR (−), VP (+), Citrate (+)', refRange: 'N/A', flag: 'N' },
+        { label: 'Urease / Motility', value: 'Urease (+ slow), Non-motile', refRange: 'N/A', flag: 'N' },
+      ],
+      question: 'Which encapsulated Enterobacterales species matches this biochemical fingerprint?',
+      options: [
+        {
+          id: 'A',
+          text: 'Escherichia coli',
+          isCorrect: false,
+          rationale:
+            'E. coli is also A/A on TSI and pink on MacConkey, but its IMViC profile is (+ + − −) [Indole +, MR +, VP −, Citrate −] and it is urease-negative and typically motile.',
+        },
+        {
+          id: 'B',
+          text: 'Klebsiella pneumoniae',
+          isCorrect: true,
+          rationale:
+            'Klebsiella pneumoniae produces mucoid pink lactose-fermenting colonies (large polysaccharide capsule), an A/A TSI reaction with gas, IMViC (− − + +), slow urease positivity, and strictly non-motile rods (unlike motile Enterobacter).',
+        },
+        {
+          id: 'C',
+          text: 'Enterobacter cloacae',
+          isCorrect: false,
+          rationale:
+            'Enterobacter shares the (− − + +) IMViC profile with Klebsiella, but Enterobacter is MOTILE and ornithine decarboxylase-positive rather than non-motile with heavy mucoid capsules.',
+        },
+        {
+          id: 'D',
+          text: 'Serratia marcescens',
+          isCorrect: false,
+          rationale:
+            'Serratia marcescens is a late/slow lactose fermenter (colorless at 24 h on MacConkey), motile, and DNase-positive rather than producing early pink mucoid colonies.',
+        },
+      ],
+    },
+    {
+      id: 'micro-q-12',
+      lessonId: 'micro-enterobacterales-biochem',
+      vignette:
+        'A 74-year-old resident of a long-term care facility with an indwelling Foley catheter develops urosepsis with a urine pH of 8.5. Urine culture grows flat, spreading waves of swarming colonies across the entire 5% sheep blood agar plate and colorless lactose-non-fermenting colonies on MacConkey agar.',
+      labValues: [
+        { label: 'Oxidase', value: 'Negative', refRange: 'Negative in Enterobacterales', flag: 'N' },
+        { label: 'TSI Slant / Butt', value: 'K/A with H2S (+)', refRange: 'N/A', flag: 'N' },
+        { label: 'Christensen Urea Agar', value: 'Bright pink within 2 hours (Rapidly +)', refRange: 'Negative in Salmonella', flag: 'H' },
+        { label: 'Phenylalanine Deaminase (PAD) / Indole', value: 'PAD (+), Indole (−)', refRange: 'N/A', flag: 'N' },
+      ],
+      question: 'Which organism is identified, and what key biochemicals separate it from Salmonella and Proteus vulgaris?',
+      options: [
+        {
+          id: 'A',
+          text: 'Salmonella enterica; separated by positive urease and swarming motility',
+          isCorrect: false,
+          rationale:
+            'Salmonella is strictly UREASE-negative and PAD-negative, and it does not exhibit swarming motility on blood agar.',
+        },
+        {
+          id: 'B',
+          text: 'Proteus vulgaris; separated by being indole-negative',
+          isCorrect: false,
+          rationale:
+            'Proteus vulgaris is Indole-POSITIVE (unlike Indole-negative P. mirabilis).',
+        },
+        {
+          id: 'C',
+          text: 'Proteus mirabilis; separated from Salmonella by rapid urease/PAD (+) and from P. vulgaris by negative indole',
+          isCorrect: true,
+          rationale:
+            'Proteus mirabilis exhibits swarming on BAP, K/A + H2S on TSI, rapid urease positivity (alkalinizing urine to pH 8.5), and PAD positivity (which distinguishes tribe Proteeae from Salmonella). Negative indole separates P. mirabilis (~90% of clinical Proteus isolates) from indole-positive P. vulgaris.',
+        },
+        {
+          id: 'D',
+          text: 'Morganella morganii; separated by producing heavy H2S on TSI',
+          isCorrect: false,
+          rationale:
+            'Morganella morganii is PAD-positive and urease-positive, but it is H2S-negative, indole-positive, and does not swarm on sheep blood agar.',
+        },
+      ],
+    },
   ],
 };

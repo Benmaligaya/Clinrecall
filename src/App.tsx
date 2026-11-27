@@ -2,6 +2,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { StudioHeader } from './components/layout/StudioHeader';
 import { DashboardPage } from './pages/DashboardPage';
 import { GlobalFlashcardsPage } from './pages/GlobalFlashcardsPage';
+import { GlobalQuizPage } from './pages/GlobalQuizPage';
 import { GlobalWeakSpotsPage } from './pages/GlobalWeakSpotsPage';
 import { SubjectWorkspacePage } from './pages/SubjectWorkspacePage';
 import { StudyProvider } from './store/StudyContext';
@@ -22,6 +23,7 @@ export function App() {
                 path="/subject/:subjectId"
                 element={<SubjectWorkspacePage />}
               />
+              <Route path="/quiz" element={<GlobalQuizPage />} />
               <Route path="/flashcards" element={<GlobalFlashcardsPage />} />
               <Route path="/weak-spots" element={<GlobalWeakSpotsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

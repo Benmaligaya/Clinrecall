@@ -357,5 +357,303 @@ export const clinicalMicroscopySubject: SubjectModule = {
         },
       ],
     },
+    {
+      id: 'cm-q-06',
+      lessonId: 'cm-dipstick-chemistry',
+      vignette:
+        'A 56-year-old man with poorly controlled diabetes mellitus and diabetic nephropathy has a random urine specific gravity measured by both a reagent strip and an optical refractometer. The laboratory technologist performs the required refractometer correction using 0.004 per 1 g/dL protein and 0.004 per 1 g/dL glucose.',
+      labValues: [
+        { label: 'Refractometer Specific Gravity', value: '1.034', refRange: '1.005–1.030', flag: 'H' },
+        { label: 'Dipstick Specific Gravity', value: '1.018', refRange: '1.005–1.030', flag: 'N' },
+        { label: 'Urine Glucose (quantitative)', value: '3.0 g/dL (3,000 mg/dL)', refRange: 'Negative', flag: 'H' },
+        { label: 'Urine Protein (quantitative)', value: '1.0 g/dL (1,000 mg/dL)', refRange: 'Negative', flag: 'H' },
+      ],
+      question: 'What is the corrected refractometer specific gravity for this specimen?',
+      options: [
+        {
+          id: 'A',
+          text: '1.018',
+          isCorrect: true,
+          rationale:
+            'Refractometry measures total dissolved solutes, including non-ionic glucose and protein. Subtracting 0.004 × 3.0 g/dL glucose (0.012) and 0.004 × 1.0 g/dL protein (0.004) gives 1.034 − 0.016 = 1.018, which aligns with the ionic dipstick SG.',
+        },
+        {
+          id: 'B',
+          text: '1.022',
+          isCorrect: false,
+          rationale:
+            '1.022 only corrects for the 3.0 g/dL glucose (1.034 − 0.012) and omits the 0.004 subtraction required for 1.0 g/dL protein.',
+        },
+        {
+          id: 'C',
+          text: '1.030',
+          isCorrect: false,
+          rationale:
+            '1.030 only corrects for the 1.0 g/dL protein (1.034 − 0.004) while ignoring the osmotic/refractive contribution of 3.0 g/dL glucose.',
+        },
+        {
+          id: 'D',
+          text: '1.050',
+          isCorrect: false,
+          rationale:
+            'Correction factors must be subtracted—not added—because high-molecular-weight glucose and protein falsely elevate the refractive index.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-07',
+      lessonId: 'cm-dipstick-chemistry',
+      vignette:
+        'A 21-year-old woman with type 1 diabetes mellitus is admitted to the ICU in severe diabetic ketoacidosis (DKA) with Kussmaul respirations and hypotension. Point-of-care serum β-hydroxybutyrate is markedly elevated, yet her admission urine dipstick ketone pad reads only "Trace." After 6 hours of IV insulin and fluid resuscitation, her acidosis improves while a repeat urine ketone pad surprisingly increases to "Large (3+)."',
+      labValues: [
+        { label: 'Venous pH', value: '7.09', refRange: '7.35–7.45', flag: 'L' },
+        { label: 'Serum β-Hydroxybutyrate', value: '7.4 mmol/L', refRange: '<0.6 mmol/L', flag: 'H' },
+        { label: 'Admission Urine Dipstick Ketones', value: 'Trace', refRange: 'Negative', flag: 'H' },
+        { label: '6-Hour Post-Treatment Urine Ketones', value: 'Large (3+)', refRange: 'Negative', flag: 'H' },
+      ],
+      question: 'Why did the urine reagent strip appear paradoxically higher after clinical improvement began?',
+      options: [
+        {
+          id: 'A',
+          text: 'Insulin therapy stimulated hepatic ketogenesis and worsened ketoacidosis',
+          isCorrect: false,
+          rationale:
+            'Insulin suppresses lipolysis and hepatic ketogenesis; the rise in dipstick reactivity reflects a redox shift during recovery rather than worsening DKA.',
+        },
+        {
+          id: 'B',
+          text: 'Sodium nitroprusside reacts exclusively with β-hydroxybutyrate as renal perfusion improves',
+          isCorrect: false,
+          rationale:
+            'Sodium nitroprusside does NOT react with β-hydroxybutyrate at all; it reacts primarily with acetoacetate (and weakly with acetone when glycine is present).',
+        },
+        {
+          id: 'C',
+          text: 'Elevated urine glucose interfered with the nitroprusside glycine buffer',
+          isCorrect: false,
+          rationale:
+            'Glucosuria does not inhibit the nitroprusside ketone pad; false-positive ketones can occur with sulfhydryl drugs (e.g., captopril, N-acetylcysteine), not glucose.',
+        },
+        {
+          id: 'D',
+          text: 'The nitroprusside pad detects acetoacetate/acetone but misses β-hydroxybutyrate, which oxidizes back to acetoacetate during recovery',
+          isCorrect: true,
+          rationale:
+            'Severe tissue hypoxia and high NADH/NAD+ ratios in untreated DKA drive equilibrium toward β-hydroxybutyrate, which is invisible to the nitroprusside dipstick. As perfusion and insulin therapy restore oxidative metabolism, β-hydroxybutyrate converts to acetoacetate, making the urine dipstick read stronger.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-08',
+      lessonId: 'cm-urine-casts',
+      vignette:
+        'A 29-year-old woman presents with fever (39.2°C), chills, right costovertebral angle (CVA) tenderness, and dysuria. A clean-catch midstream urine is cloudy and foul-smelling. Microscopic sediment examination is performed.',
+      labValues: [
+        { label: 'Dipstick Leukocyte Esterase', value: '3+', refRange: 'Negative', flag: 'H' },
+        { label: 'Dipstick Nitrite', value: 'Positive', refRange: 'Negative', flag: 'H' },
+        { label: 'Sediment WBCs', value: '45–60 /HPF (clumps)', refRange: '0–5 /HPF', flag: 'H' },
+        { label: 'Sediment Casts', value: '4–6 WBC casts /LPF', refRange: 'None', flag: 'H' },
+      ],
+      question: 'Which clinical diagnosis is specifically localized to the upper urinary tract by the presence of WBC casts?',
+      options: [
+        {
+          id: 'A',
+          text: 'Uncomplicated lower-tract cystitis',
+          isCorrect: false,
+          rationale:
+            'Cystitis causes pyuria and bacteriuria without WBC casts because inflammation is confined to the bladder mucosa below the renal tubules.',
+        },
+        {
+          id: 'B',
+          text: 'Nephrotic syndrome',
+          isCorrect: false,
+          rationale:
+            'Nephrotic syndrome is characterized by heavy proteinuria (>3.5 g/day), oval fat bodies, and fatty casts rather than pyuria and WBC casts.',
+        },
+        {
+          id: 'C',
+          text: 'Acute bacterial pyelonephritis',
+          isCorrect: true,
+          rationale:
+            'WBC casts form only when neutrophils enter the distal tubules/collecting ducts and become trapped in Tamm-Horsfall mucoprotein, localizing infection/inflammation to the renal parenchyma (pyelonephritis or acute interstitial nephritis).',
+        },
+        {
+          id: 'D',
+          text: 'Vaginal contamination of the urine specimen',
+          isCorrect: false,
+          rationale:
+            'Vaginal contamination introduces squamous epithelial cells, free WBCs, and mixed bacteria, never true renal tubular WBC casts.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-09',
+      lessonId: 'cm-urine-casts',
+      vignette:
+        'A 42-year-old man presents with generalized anasarca, periorbital puffiness, hypoalbuminemia, and hyperlipidemia. A 24-hour urine collection demonstrates 6.8 g of protein. Brightfield microscopy of the sediment shows renal tubular epithelial cells packed with refractile lipid droplets.',
+      labValues: [
+        { label: 'Dipstick Protein', value: '4+ (>500 mg/dL)', refRange: 'Negative', flag: 'H' },
+        { label: 'Serum Albumin', value: '1.9 g/dL', refRange: '3.5–5.0 g/dL', flag: 'L' },
+        { label: 'Serum Total Cholesterol', value: '345 mg/dL', refRange: '<200 mg/dL', flag: 'H' },
+        { label: 'Polarized Microscopy', value: 'Symmetrical bright cross pattern', refRange: 'None', flag: 'H' },
+      ],
+      question: 'What are these lipid-laden structures, and what polarized light pattern confirms them?',
+      options: [
+        {
+          id: 'A',
+          text: 'Oval fat bodies exhibiting "Maltese cross" birefringence',
+          isCorrect: true,
+          rationale:
+            'In nephrotic syndrome, filtered lipoproteins are reabsorbed by renal tubular epithelial cells to form oval fat bodies and fatty casts. Under polarized light, cholesterol esters produce a characteristic symmetrical "Maltese cross" interference pattern.',
+        },
+        {
+          id: 'B',
+          text: 'Glitter cells exhibiting Brownian movement',
+          isCorrect: false,
+          rationale:
+            'Glitter cells are swollen neutrophils with cytoplasmic granule movement seen in hypotonic urine (SG < 1.010); they do not contain cholesterol esters or produce Maltese crosses.',
+        },
+        {
+          id: 'C',
+          text: 'Clue cells studded with Gardnerella vaginalis',
+          isCorrect: false,
+          rationale:
+            'Clue cells are squamous epithelial cells coated with coccobacilli in bacterial vaginosis and are non-birefringent under polarized light.',
+        },
+        {
+          id: 'D',
+          text: 'Broad waxy casts indicating end-stage tubular stasis',
+          isCorrect: false,
+          rationale:
+            'Waxy casts are homogeneous, high-refractile, cracked-margin casts lacking birefringent cholesterol droplets.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-10',
+      lessonId: 'cm-urine-casts',
+      vignette:
+        'A 64-year-old man develops acute oliguria and rising serum creatinine 48 hours after prolonged intraoperative hypotension and aminoglycoside therapy. Fractional excretion of sodium (FENa) is 3.4%, and urine sediment shows abundant dark brown granular casts alongside free renal tubular epithelial (RTE) cells.',
+      labValues: [
+        { label: 'Serum Creatinine', value: '4.1 mg/dL', refRange: '0.7–1.3 mg/dL', flag: 'H' },
+        { label: 'Dipstick Specific Gravity', value: '1.010', refRange: '1.005–1.030', flag: 'N' },
+        { label: 'Sediment Casts', value: '5–10 muddy brown granular & RTE casts /LPF', refRange: 'None', flag: 'H' },
+      ],
+      question: 'Which pathophysiologic process is confirmed by muddy brown granular casts and RTE cell casts?',
+      options: [
+        {
+          id: 'A',
+          text: 'Prerenal azotemia from reversible dehydration',
+          isCorrect: false,
+          rationale:
+            'Prerenal azotemia presents with concentrated urine (high SG > 1.020), FENa < 1%, and only occasional hyaline casts without tubular epithelial sloughing.',
+        },
+        {
+          id: 'B',
+          text: 'Acute tubular necrosis (ATN) with sloughing of necrotic tubular epithelium',
+          isCorrect: true,
+          rationale:
+            'Ischemia and nephrotoxins (such as aminoglycosides) cause necrosis and sloughing of RTE cells into Tamm-Horsfall matrix, forming RTE cell casts and degenerating "muddy brown" granular casts along with isosthenuria (SG 1.010).',
+        },
+        {
+          id: 'C',
+          text: 'Post-streptococcal acute glomerulonephritis',
+          isCorrect: false,
+          rationale:
+            'Acute glomerulonephritis is marked by dysmorphic RBCs and RBC casts rather than sloughed RTE cells and muddy brown casts.',
+        },
+        {
+          id: 'D',
+          text: 'Physiologic exercise-induced proteinuria',
+          isCorrect: false,
+          rationale:
+            'Strenuous exercise causes transient hyaline and occasional fine granular casts with normal renal function, not muddy brown RTE casts with oliguric renal failure.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-11',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A 58-year-old man presents with an acutely swollen, erythematous, intensely painful first metatarsophalangeal joint. Arthrocentesis yields turbid yellow synovial fluid with 48,000 WBCs/µL (90% neutrophils). Wet-mount examination under compensated polarized light microscopy reveals intracellular and extracellular needle-shaped crystals.',
+      labValues: [
+        { label: 'Synovial Fluid WBC', value: '48,000 /µL', refRange: '<200 /µL', flag: 'H' },
+        { label: 'Crystal Morphology', value: 'Sharp needle-shaped', refRange: 'None', flag: 'H' },
+        { label: 'Compensated Polarized Light', value: 'Yellow when parallel to slow axis; blue when perpendicular', refRange: 'None', flag: 'H' },
+      ],
+      question: 'Identify the crystal and its birefringence property.',
+      options: [
+        {
+          id: 'A',
+          text: 'Calcium pyrophosphate dihydrate (CPPD); strongly positively birefringent',
+          isCorrect: false,
+          rationale:
+            'CPPD crystals (pseudogout) are rhomboid/rod-shaped and weakly POSITIVELY birefringent—appearing blue when parallel and yellow when perpendicular to the compensator slow axis.',
+        },
+        {
+          id: 'B',
+          text: 'Cholesterol crystals; notched plates with negative birefringence',
+          isCorrect: false,
+          rationale:
+            'Cholesterol crystals appear as flat rectangular notched plates in chronic effusions/nephrotic urine, not intracellular needles.',
+        },
+        {
+          id: 'C',
+          text: 'Monosodium urate (MSU); strongly negatively birefringent',
+          isCorrect: true,
+          rationale:
+            'Monosodium urate needles in acute gout are strongly NEGATIVELY birefringent under compensated polarized light, appearing yellow when aligned parallel to the slow vibration axis and blue when perpendicular.',
+        },
+        {
+          id: 'D',
+          text: 'Calcium oxalate dihydrate; octahedral envelopes with no birefringence',
+          isCorrect: false,
+          rationale:
+            'Calcium oxalate forms octahedral envelopes/dumbbells rather than sharp phagocytosed needles in podagra.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-12',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A 19-year-old man is evaluated for recurrent bilateral renal calculi since childhood. Freshly voided acidic urine demonstrates numerous flat, colorless, uniform hexagonal plates. A confirmatory chemical screening test on the urine turns cherry-red after addition of sodium cyanide and sodium nitroprusside.',
+      labValues: [
+        { label: 'Urine pH', value: '5.5', refRange: '4.5–8.0', flag: 'N' },
+        { label: 'Cyanide-Nitroprusside Test', value: 'Positive (cherry-red)', refRange: 'Negative', flag: 'H' },
+        { label: 'Polarized Light Microscopy', value: 'Weakly/non-birefringent thin plates', refRange: 'None', flag: 'N' },
+      ],
+      question: 'Which crystal is present, and how is it reliably distinguished from hexagonal uric acid crystals?',
+      options: [
+        {
+          id: 'A',
+          text: 'Tyrosine crystals; distinguished by dissolving in acetic acid',
+          isCorrect: false,
+          rationale:
+            'Tyrosine forms fine silky yellow-brown needles arranged in sheaves in severe liver disease, not colorless hexagonal plates.',
+        },
+        {
+          id: 'B',
+          text: 'Triple phosphate crystals; distinguished by their alkaline urine pH',
+          isCorrect: false,
+          rationale:
+            'Triple phosphate forms three-dimensional "coffin-lid" prisms in alkaline urine (pH > 7.0) and is cyanide-nitroprusside negative.',
+        },
+        {
+          id: 'C',
+          text: 'Leucine crystals; distinguished by concentric radial striations',
+          isCorrect: false,
+          rationale:
+            'Leucine appears as yellow-brown concentric spheres in hepatic failure rather than colorless hexagonal plates.',
+        },
+        {
+          id: 'D',
+          text: 'Cystine crystals; distinguished by colorless uniform hexagons and positive cyanide-nitroprusside test',
+          isCorrect: true,
+          rationale:
+            'Cystinuria causes defective renal tubular reabsorption of dibasic amino acids, precipitating colorless hexagonal cystine plates in acidic urine. Unlike amber, pleomorphic, strongly birefringent uric acid, cystine gives a positive red-purple cyanide-nitroprusside reaction (due to free sulfhydryl groups).',
+        },
+      ],
+    },
   ],
 };
