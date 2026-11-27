@@ -7,15 +7,15 @@ import { SubjectWorkspacePage } from './pages/SubjectWorkspacePage';
 import { StudyProvider } from './store/StudyContext';
 
 /**
- * Root application shell with persistent StudyContext, HashRouter static navigation, and Gizmo-inspired theme.
+ * Root application shell with persistent StudyContext, HashRouter static navigation, and clinical slate/teal theme.
  */
 export function App() {
   return (
     <StudyProvider>
       <HashRouter>
-        <div className="min-h-screen bg-[#F7F6FB] text-[#1A152E] transition-colors dark:bg-[#110E1B] dark:text-[#F8FAFC]">
+        <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] transition-colors dark:bg-[#0F172A] dark:text-[#F8FAFC]">
           <StudioHeader />
-          <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+          <main className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
             <Routes>
               <Route path="/" element={<DashboardPage />} />
               <Route

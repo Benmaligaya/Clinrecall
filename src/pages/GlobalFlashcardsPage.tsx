@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Layers, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FlashcardDeck } from '../components/study/FlashcardDeck';
-import { LabMascot } from '../components/study/LabMascot';
 import { getAllFlashcards } from '../data/subjects';
 import { isFlashcardDue } from '../lib/srs';
 import { useStudy } from '../store/StudyContext';
@@ -10,7 +9,7 @@ import { useStudy } from '../store/StudyContext';
 type GlobalDeckMode = 'due' | 'all';
 
 /**
- * Cross-subject SM-2 due flashcards queue with automatic fallback to study all 50 cards when 0 are due.
+ * Cross-subject SM-2 due flashcards queue with automatic fallback to study all cards when 0 are due.
  */
 export function GlobalFlashcardsPage() {
   const { state } = useStudy();
@@ -48,25 +47,25 @@ export function GlobalFlashcardsPage() {
 
   return (
     <div className="space-y-6">
-      <section className="studio-card mx-auto max-w-4xl p-6">
+      <section className="studio-card mx-auto max-w-4xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5B5475] hover:text-[#7C3AED] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] dark:text-[#A59EC4] dark:hover:text-[#C4B5FD]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569] hover:text-[#0F766E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] dark:text-[#94A3B8] dark:hover:text-teal-400"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Back to Dashboard
             </Link>
-            <div className="mt-2.5 flex items-center gap-2.5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
-                <Layers className="h-5 w-5" aria-hidden="true" />
+            <div className="mt-2 flex items-center gap-2.5">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F766E]/10 text-[#0F766E] dark:bg-teal-500/15 dark:text-teal-400">
+                <Layers className="h-4 w-4" aria-hidden="true" />
               </span>
-              <h1 className="text-2xl font-extrabold tracking-tight text-[#1A152E] dark:text-[#F8FAFC]">
+              <h1 className="text-xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
                 Global Due Flashcards
               </h1>
             </div>
-            <p className="mt-1 text-sm text-[#5B5475] dark:text-[#A59EC4]">
+            <p className="mt-1 text-sm tabular-nums text-[#475569] dark:text-[#94A3B8]">
               {deckMode === 'due' && snapshotDueIds.length === 0
                 ? `Zero cards currently due — practicing all ${allCards.length} cross-subject flashcards.`
                 : `${liveDueIds.length} of ${allCards.length} flashcards currently due across all 5 subjects.`}
@@ -74,7 +73,6 @@ export function GlobalFlashcardsPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <LabMascot mood="happy" size="sm" />
             <button
               type="button"
               onClick={() => {
@@ -82,10 +80,10 @@ export function GlobalFlashcardsPage() {
                 setSeedVersion((v) => v + 1);
               }}
               disabled={liveDueIds.length === 0}
-              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] disabled:opacity-40 ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] disabled:opacity-40 ${
                 effectiveMode === 'due'
-                  ? 'bg-[#7C3AED] text-white'
-                  : 'border border-[#E5E0F5] bg-[#F7F6FB] text-[#5B5475] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#A59EC4]'
+                  ? 'bg-[#0F766E] text-white'
+                  : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#94A3B8]'
               }`}
             >
               Due Queue ({liveDueIds.length})
@@ -93,10 +91,10 @@ export function GlobalFlashcardsPage() {
             <button
               type="button"
               onClick={() => setDeckMode('all')}
-              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] ${
                 effectiveMode === 'all'
-                  ? 'bg-[#7C3AED] text-white'
-                  : 'border border-[#E5E0F5] bg-[#F7F6FB] text-[#5B5475] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#A59EC4]'
+                  ? 'bg-[#0F766E] text-white'
+                  : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#94A3B8]'
               }`}
             >
               Study All ({allCards.length})
@@ -105,7 +103,7 @@ export function GlobalFlashcardsPage() {
               type="button"
               onClick={() => setSeedVersion((v) => v + 1)}
               aria-label="Refresh due queue"
-              className="inline-flex items-center gap-1 rounded-xl border border-[#E5E0F5] bg-white px-3 py-2 text-xs font-bold text-[#1A152E] hover:bg-[#F7F6FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC] dark:hover:bg-[#241D38]"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC] dark:hover:bg-[#334155]/60"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               Reload

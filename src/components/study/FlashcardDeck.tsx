@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Flame, RotateCw, Sparkles, Tag, Zap } from 'lucide-react';
+import { Bookmark, Flame, RotateCw, Tag } from 'lucide-react';
 import type {
   Flashcard,
   FlashcardProgress,
@@ -11,7 +11,6 @@ import { formatIntervalPreview } from '../../lib/srs';
 import { SUBJECT_THEMES } from '../../lib/theme';
 import { useStudy } from '../../store/StudyContext';
 import { CompletionCelebration } from './CompletionCelebration';
-import { LabMascot } from './LabMascot';
 import { shouldIgnoreGlobalShortcut } from './studyShortcuts';
 
 export interface FlashcardDeckItem {
@@ -35,28 +34,28 @@ const RATING_BUTTONS: ReadonlyArray<{
     label: 'Again',
     shortcut: '1',
     classes:
-      'bg-[#F43F5E] text-white border-[#BE123C] hover:bg-[#FB7185] focus-visible:ring-[#F43F5E]',
+      'bg-[#DC2626] text-white border-[#DC2626] hover:bg-[#B91C1C] focus-visible:ring-[#DC2626]',
   },
   {
     rating: 'hard',
     label: 'Hard',
     shortcut: '2',
     classes:
-      'bg-amber-700 text-white border-amber-900 hover:bg-amber-800 focus-visible:ring-amber-500',
+      'bg-amber-700 text-white border-amber-800 hover:bg-amber-800 focus-visible:ring-amber-600',
   },
   {
     rating: 'good',
     label: 'Good',
     shortcut: '3',
     classes:
-      'bg-[#7C3AED] text-white border-[#5B21B6] hover:bg-[#8B5CF6] focus-visible:ring-[#8B5CF6]',
+      'bg-[#0F766E] text-white border-[#0F766E] hover:bg-[#115E59] focus-visible:ring-[#0F766E]',
   },
   {
     rating: 'easy',
     label: 'Easy',
     shortcut: '4',
     classes:
-      'bg-emerald-700 text-white border-emerald-900 hover:bg-emerald-800 focus-visible:ring-emerald-600',
+      'bg-emerald-700 text-white border-emerald-800 hover:bg-emerald-800 focus-visible:ring-emerald-600',
   },
 ];
 
@@ -72,7 +71,7 @@ export interface StudyStageHeaderProps {
 }
 
 /**
- * Distraction-free study stage top bar with subject pill, segmented progress bar, and live Combo/XP pill.
+ * Clean clinical study stage top bar with subject tag, segmented progress bar, and tabular-nums metrics.
  */
 export function StudyStageHeader({
   title,
@@ -91,10 +90,10 @@ export function StudyStageHeader({
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${theme.badge}`}>
+          <span className={`inline-flex items-center rounded-lg px-2.5 py-0.5 text-xs font-semibold ${theme.badge}`}>
             {subject.shortCode} · {subject.name}
           </span>
-          <h2 className="text-base font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+          <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
             {title}
           </h2>
           {extraBadge}
@@ -102,16 +101,15 @@ export function StudyStageHeader({
 
         <div className="flex items-center gap-2">
           {combo >= 2 && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#F43F5E]/15 px-3 py-1 text-xs font-extrabold text-[#F43F5E] dark:bg-[#F43F5E]/20 dark:text-[#FB7185]">
+            <span className="inline-flex items-center gap-1 rounded-lg border border-[#0F766E]/30 bg-[#0F766E]/10 px-2.5 py-1 text-xs font-semibold tabular-nums text-[#0F766E] dark:text-teal-400">
               <Flame className="h-3.5 w-3.5" aria-hidden="true" />
               {combo}x Combo
             </span>
           )}
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#7C3AED]/10 px-3 py-1 text-xs font-extrabold text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
-            <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-semibold tabular-nums text-[#0F172A] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]">
             {xp} XP
           </span>
-          <span className="text-xs font-semibold text-[#5B5475] dark:text-[#A59EC4]">
+          <span className="text-xs font-medium tabular-nums text-[#475569] dark:text-[#94A3B8]">
             {counterLabel}
           </span>
         </div>
@@ -132,12 +130,12 @@ export function StudyStageHeader({
           return (
             <div
               key={idx}
-              className={`h-2 flex-1 rounded-full transition-colors ${
+              className={`h-1.5 flex-1 rounded transition-colors ${
                 filled
-                  ? 'bg-[#10B981]'
+                  ? 'bg-[#0F766E] dark:bg-teal-500'
                   : active
-                    ? 'bg-[#8B5CF6]/50 dark:bg-[#8B5CF6]/60'
-                    : 'bg-[#E5E0F5] dark:bg-[#2E254B]'
+                    ? 'bg-[#0F766E]/40 dark:bg-teal-500/40'
+                    : 'bg-[#E2E8F0] dark:bg-[#334155]'
               }`}
             />
           );
@@ -204,19 +202,19 @@ export function FlashcardFlipStage({
   }, [isFlipped, onFlip, onRate]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* 3D Flip Card */}
       <div style={{ perspective: '1200px' }}>
         <motion.div
           animate={{ rotateY: isFlipped ? 180 : 0 }}
-          transition={{ duration: 0.42, type: 'spring', stiffness: 260, damping: 24 }}
+          transition={{ duration: 0.35, type: 'spring', stiffness: 260, damping: 24 }}
           style={{ transformStyle: 'preserve-3d' }}
-          className={`relative min-h-[270px] w-full rounded-3xl border-2 bg-white p-6 shadow-md dark:bg-[#1B162B] sm:p-8 ${theme.border}`}
+          className="relative min-h-[260px] w-full rounded-lg border border-[#E2E8F0] bg-white p-6 dark:border-[#334155] dark:bg-[#1E293B] sm:p-7"
         >
           {!isFlipped ? (
-            <div className="flex min-h-[210px] flex-col justify-between">
+            <div className="flex min-h-[200px] flex-col justify-between">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
                   Prompt
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
@@ -224,7 +222,7 @@ export function FlashcardFlipStage({
                   {card.tags.slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#F7F6FB] px-2.5 py-0.5 text-[11px] font-semibold text-[#5B5475] dark:bg-[#110E1B] dark:text-[#A59EC4]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#475569] dark:border-[#334155] dark:bg-[#0F172A] dark:text-[#94A3B8]"
                     >
                       <Tag className="h-3 w-3" aria-hidden="true" />
                       {tag}
@@ -234,7 +232,7 @@ export function FlashcardFlipStage({
               </div>
 
               <div className="my-6 text-center">
-                <p className="text-lg font-bold leading-relaxed text-[#1A152E] dark:text-[#F8FAFC] sm:text-xl">
+                <p className="text-lg font-semibold leading-relaxed text-[#0F172A] dark:text-[#F8FAFC] sm:text-xl">
                   {card.front}
                 </p>
               </div>
@@ -243,7 +241,7 @@ export function FlashcardFlipStage({
                 <button
                   type="button"
                   onClick={onFlip}
-                  className={`btn-tactile-primary focus-visible:outline-none focus-visible:ring-2 ${theme.ring}`}
+                  className={`btn-tactile-primary text-sm focus-visible:outline-none focus-visible:ring-2 ${theme.ring}`}
                 >
                   <RotateCw className="h-4 w-4" aria-hidden="true" />
                   Flip Card (Space)
@@ -253,31 +251,31 @@ export function FlashcardFlipStage({
           ) : (
             <div
               style={{ transform: 'rotateY(180deg)' }}
-              className="flex min-h-[210px] flex-col justify-between"
+              className="flex min-h-[200px] flex-col justify-between"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#10B981] dark:text-[#34D399]">
-                  Answer & High-Yield Rationale
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] dark:text-teal-400">
+                  Answer &amp; High-Yield Rationale
                 </span>
                 <button
                   type="button"
                   onClick={onFlip}
-                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-[#5B5475] hover:bg-[#F7F6FB] focus-visible:outline-none focus-visible:ring-2 dark:text-[#A59EC4] dark:hover:bg-[#241D38] ${theme.ring}`}
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 dark:text-[#94A3B8] dark:hover:bg-[#334155] ${theme.ring}`}
                 >
                   <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />
                   Flip Back
                 </button>
               </div>
 
-              <div className="my-5 space-y-4">
-                <p className="text-base font-semibold leading-relaxed text-[#1A152E] dark:text-[#F8FAFC] sm:text-lg">
+              <div className="my-5 space-y-3.5">
+                <p className="text-base font-semibold leading-relaxed text-[#0F172A] dark:text-[#F8FAFC] sm:text-lg">
                   {card.back}
                 </p>
 
                 {card.mnemonic && (
-                  <div className="rounded-2xl border border-[#7C3AED]/25 bg-[#7C3AED]/10 px-4 py-3 text-sm text-[#1A152E] dark:border-[#8B5CF6]/40 dark:bg-[#8B5CF6]/15 dark:text-[#F8FAFC]">
-                    <span className="inline-flex items-center gap-1.5 font-bold text-[#7C3AED] dark:text-[#C4B5FD]">
-                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <div className="rounded-lg border border-[#0F766E]/30 bg-[#0F766E]/10 px-4 py-3 text-sm text-[#0F172A] dark:border-teal-500/30 dark:bg-teal-500/10 dark:text-[#F8FAFC]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#0F766E] dark:text-teal-400">
+                      <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
                       Mnemonic:
                     </span>{' '}
                     {card.mnemonic}
@@ -285,8 +283,8 @@ export function FlashcardFlipStage({
                 )}
               </div>
 
-              <div className="text-center text-xs text-[#5B5475] dark:text-[#A59EC4]">
-                Rate recall quality using keys <kbd className="rounded border px-1.5 py-0.5 font-mono">1</kbd>–<kbd className="rounded border px-1.5 py-0.5 font-mono">4</kbd>
+              <div className="text-center text-xs text-[#475569] dark:text-[#94A3B8]">
+                Rate recall quality using keys <kbd className="rounded border border-[#E2E8F0] px-1.5 py-0.5 font-mono dark:border-[#334155]">1</kbd>–<kbd className="rounded border border-[#E2E8F0] px-1.5 py-0.5 font-mono dark:border-[#334155]">4</kbd>
               </div>
             </div>
           )}
@@ -303,15 +301,15 @@ export function FlashcardFlipStage({
                 key={btn.rating}
                 type="button"
                 onClick={() => onRate(btn.rating)}
-                className={`btn-tactile flex-col gap-0.5 py-3 focus-visible:outline-none focus-visible:ring-2 ${btn.classes}`}
+                className={`btn-tactile flex-col gap-0.5 py-2.5 focus-visible:outline-none focus-visible:ring-2 ${btn.classes}`}
               >
-                <span className="text-sm font-extrabold">
+                <span className="text-sm font-semibold">
                   {btn.label}{' '}
-                  <span className="ml-1 rounded bg-black/15 px-1.5 py-0.5 text-[10px] font-mono">
+                  <span className="ml-1 rounded bg-black/15 px-1.5 py-0.5 font-mono text-[10px]">
                     {btn.shortcut}
                   </span>
                 </span>
-                <span className="text-xs font-medium opacity-90">{interval}</span>
+                <span className="text-xs font-medium tabular-nums opacity-90">{interval}</span>
               </button>
             );
           })}
@@ -402,8 +400,7 @@ export function FlashcardDeck({ items, title }: FlashcardDeckProps) {
   if (items.length === 0) {
     return (
       <div className="studio-card mx-auto max-w-2xl p-8 text-center">
-        <LabMascot mood="encourage" size="md" />
-        <p className="mt-3 text-sm font-medium text-[#5B5475] dark:text-[#A59EC4]">
+        <p className="text-sm font-medium text-[#475569] dark:text-[#94A3B8]">
           No flashcards available in this deck yet.
         </p>
       </div>
@@ -450,7 +447,7 @@ export function FlashcardDeck({ items, title }: FlashcardDeckProps) {
         onRate={handleRate}
         statusBadge={
           cardProgress?.needsReview ? (
-            <span className="inline-flex items-center rounded-full bg-[#F43F5E]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#F43F5E] dark:bg-[#F43F5E]/20 dark:text-[#FB7185]">
+            <span className="inline-flex items-center rounded-lg border border-[#DC2626]/30 bg-[#DC2626]/10 px-2 py-0.5 text-[11px] font-semibold text-[#DC2626] dark:text-red-400">
               Needs Review
             </span>
           ) : null

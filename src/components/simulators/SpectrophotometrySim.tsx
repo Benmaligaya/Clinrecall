@@ -16,8 +16,8 @@ interface WavelengthPreset {
 }
 
 const WAVELENGTH_PRESETS: readonly WavelengthPreset[] = [
-  { nm: 340, label: '340 nm', assay: 'Hexokinase (NADPH)', color: '#8B5CF6' },
-  { nm: 405, label: '405 nm', assay: 'ALP / p-NPP', color: '#A855F7' },
+  { nm: 340, label: '340 nm', assay: 'Hexokinase (NADPH)', color: '#0EA5E9' },
+  { nm: 405, label: '405 nm', assay: 'ALP / p-NPP', color: '#2563EB' },
   { nm: 505, label: '505 nm', assay: 'Trinder Glucose', color: '#10B981' },
   { nm: 540, label: '540 nm', assay: 'Biuret Protein', color: '#22C55E' },
   { nm: 620, label: '620 nm', assay: 'BCG Albumin', color: '#F97316' },
@@ -28,8 +28,8 @@ const VMAX_DEFAULT = 120;
 const KM_DEFAULT = 10;
 
 function wavelengthToColor(nm: number): string {
-  if (nm < 390) return '#8B5CF6'; // UV-violet representation
-  if (nm < 450) return '#6366F1';
+  if (nm < 390) return '#0EA5E9'; // UV representation
+  if (nm < 450) return '#2563EB';
   if (nm < 495) return '#06B6D4';
   if (nm < 570) return '#10B981';
   if (nm < 595) return '#EAB308';
@@ -83,7 +83,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
     }
     return {
       label: 'Mixed-Order Transition (Km ≤ [S] < 10 × Km)',
-      tone: 'purple' as const,
+      tone: 'teal' as const,
       note: 'Increasing [S] still boosts velocity; add excess substrate to reach Vmax plateau.',
     };
   }, [substrateConc]);
@@ -123,15 +123,15 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
   return (
     <section
       aria-label="Clinical Chemistry Spectrophotometry and Enzymology Simulator"
-      className="rounded-3xl border border-[#E5E0F5] bg-white p-5 shadow-sm dark:border-[#2E254B] dark:bg-[#1B162B]"
+      className="rounded-lg border border-[#E2E8F0] bg-white p-5 dark:border-[#334155] dark:bg-[#1E293B]"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7C3AED]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F766E] dark:bg-[#14B8A6]/20 dark:text-[#2DD4BF]">
             <FlaskConical className="h-3.5 w-3.5" />
             ClinChem Interactive Lab
           </span>
-          <h3 className="mt-1.5 text-lg font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">
+          <h3 className="mt-1.5 text-lg font-bold text-[#0F172A] dark:text-[#F8FAFC]">
             {activeTab === 'beer-lambert'
               ? 'Beer-Lambert Photometer & Chromogen Cuvette'
               : 'Michaelis-Menten Enzyme Kinetics Curve'}
@@ -141,17 +141,17 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
         <div
           role="tablist"
           aria-label="Clinical Chemistry Simulation Modes"
-          className="inline-flex rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-1 dark:border-[#2E254B] dark:bg-[#110E1B]"
+          className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-1 dark:border-[#334155] dark:bg-[#0F172A]"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'beer-lambert'}
             onClick={() => setActiveTab('beer-lambert')}
-            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
+            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
               activeTab === 'beer-lambert'
-                ? 'bg-[#7C3AED] text-white shadow-sm'
-                : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-white'
+                ? 'bg-[#0F766E] text-white'
+                : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
             }`}
           >
             Beer-Lambert Cuvette
@@ -161,10 +161,10 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
             role="tab"
             aria-selected={activeTab === 'michaelis-menten'}
             onClick={() => setActiveTab('michaelis-menten')}
-            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
+            className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
               activeTab === 'michaelis-menten'
-                ? 'bg-[#7C3AED] text-white shadow-sm'
-                : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-white'
+                ? 'bg-[#0F766E] text-white'
+                : 'text-[#475569] hover:text-[#0F172A] dark:text-[#94A3B8] dark:hover:text-[#F8FAFC]'
             }`}
           >
             Michaelis-Menten
@@ -175,12 +175,12 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
       {activeTab === 'beer-lambert' ? (
         <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
           {/* Animated Optical Path SVG */}
-          <div className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
-            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#5B5475] dark:text-[#A59EC4]">
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
               <span>
                 {isGlucosePreset ? 'Hexokinase Standard Preset (340 nm)' : 'Spectrophotometric Optical Path'}
               </span>
-              <span className="rounded-lg bg-[#7C3AED]/10 px-2 py-0.5 font-bold text-[#7C3AED] dark:text-[#C4B5FD]">
+              <span className="rounded-lg bg-[#0F766E]/10 px-2 py-0.5 font-bold tabular-nums text-[#0F766E] dark:bg-[#14B8A6]/20 dark:text-[#2DD4BF]">
                 λ = {wavelength} nm · ε = {absorptivity.toFixed(2)}
               </span>
             </div>
@@ -195,19 +195,19 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
               transition={{ duration: 0.25 }}
             >
               {/* Optical bench rail */}
-              <rect x="18" y="168" width="444" height="10" rx="5" fill="#CBD5E1" className="dark:fill-[#2E254B]" />
+              <rect x="18" y="168" width="444" height="10" rx="5" fill="#CBD5E1" className="dark:fill-[#334155]" />
 
               {/* Light source */}
-              <rect x="20" y="64" width="52" height="72" rx="12" fill="#1E1B4B" stroke="#7C3AED" strokeWidth="2.5" />
+              <rect x="20" y="64" width="52" height="72" rx="12" fill="#0F172A" stroke="#0F766E" strokeWidth="2.5" />
               <text x="46" y="96" textAnchor="middle" fill="#F8FAFC" fontSize="11" fontWeight="700">
                 Lamp
               </text>
-              <text x="46" y="112" textAnchor="middle" fill="#C4B5FD" fontSize="9">
+              <text x="46" y="112" textAnchor="middle" fill="#2DD4BF" fontSize="9">
                 {wavelength < 380 ? 'D₂ UV' : 'Tungsten'}
               </text>
 
               {/* Monochromator prism */}
-              <polygon points="108,58 148,100 108,142" fill="#8B5CF6" fillOpacity="0.25" stroke="#8B5CF6" strokeWidth="2" />
+              <polygon points="108,58 148,100 108,142" fill="#0D9488" fillOpacity="0.25" stroke="#0D9488" strokeWidth="2" />
               <text x="122" y="156" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="10" fontWeight="600">
                 Monochromator
               </text>
@@ -247,7 +247,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 rx="8"
                 fill="#FFFFFF"
                 fillOpacity="0.45"
-                stroke="#7C3AED"
+                stroke="#0F766E"
                 strokeWidth="2.5"
                 initial={false}
                 animate={{ attrX: cuvetteX, width: cuvetteWidth }}
@@ -311,36 +311,36 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
 
             {/* Live Absorbance & %T Readouts */}
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 dark:border-[#2E254B] dark:bg-[#1B162B]">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
+              <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 dark:border-[#334155] dark:bg-[#1E293B]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
                   Absorbance (A = εbc)
                 </div>
                 <div
                   data-testid="absorbance-value"
-                  className="mt-1 text-xl font-black text-[#7C3AED] dark:text-[#C4B5FD]"
+                  className="mt-1 text-xl font-bold tabular-nums text-[#0F766E] dark:text-[#2DD4BF]"
                 >
                   {absorbance.toFixed(3)} A
                 </div>
               </div>
-              <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 dark:border-[#2E254B] dark:bg-[#1B162B]">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
+              <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 dark:border-[#334155] dark:bg-[#1E293B]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
                   Transmittance (%T)
                 </div>
                 <div
                   data-testid="transmittance-value"
-                  className="mt-1 text-xl font-black text-[#1A152E] dark:text-[#F8FAFC]"
+                  className="mt-1 text-xl font-bold tabular-nums text-[#0F172A] dark:text-[#F8FAFC]"
                 >
                   {transmittancePct.toFixed(1)}%
                 </div>
               </div>
               <div className="col-span-2 flex items-center sm:col-span-1">
                 {isNonLinear ? (
-                  <div className="flex w-full items-center gap-2 rounded-xl border border-[#F43F5E]/40 bg-[#F43F5E]/10 px-3 py-2.5 text-xs font-bold text-[#BE123C] dark:text-[#FDA4AF]">
-                    <AlertTriangle className="h-4 w-4 shrink-0 text-[#F43F5E]" />
+                  <div className="flex w-full items-center gap-2 rounded-lg border border-[#DC2626]/40 bg-[#DC2626]/10 px-3 py-2.5 text-xs font-bold text-[#DC2626] dark:text-red-400">
+                    <AlertTriangle className="h-4 w-4 shrink-0 text-[#DC2626] dark:text-red-400" />
                     <span>Linearity Warning: A &gt; 2.0 (Dilute sample)</span>
                   </div>
                 ) : (
-                  <div className="flex w-full items-center gap-2 rounded-xl border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2.5 text-xs font-bold text-[#047857] dark:text-[#6EE7B7]">
+                  <div className="flex w-full items-center gap-2 rounded-lg border border-[#10B981]/40 bg-[#10B981]/10 px-3 py-2.5 text-xs font-bold text-[#047857] dark:text-[#6EE7B7]">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
                     <span>Linear Range (A ≤ 2.0)</span>
                   </div>
@@ -350,12 +350,12 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
           </div>
 
           {/* Interactive Photometer Controls */}
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
+          <div className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
             <div className="space-y-4">
               <div>
-                <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+                <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                   <label htmlFor="spec-wavelength">Wavelength (λ)</label>
-                  <span className="text-[#7C3AED] dark:text-[#C4B5FD]">{wavelength} nm</span>
+                  <span className="tabular-nums text-[#0F766E] dark:text-[#2DD4BF]">{wavelength} nm</span>
                 </div>
                 <input
                   id="spec-wavelength"
@@ -366,7 +366,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                   step={5}
                   value={wavelength}
                   onChange={(e) => setWavelength(Number(e.target.value))}
-                  className="w-full accent-[#7C3AED]"
+                  className="w-full accent-[#0F766E]"
                 />
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {WAVELENGTH_PRESETS.map((preset) => (
@@ -374,10 +374,10 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                       key={preset.nm}
                       type="button"
                       onClick={() => setWavelength(preset.nm)}
-                      className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                      className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold tabular-nums transition-colors ${
                         wavelength === preset.nm
-                          ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
-                          : 'border-[#E5E0F5] bg-white text-[#5B5475] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]'
+                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                          : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]'
                       }`}
                       title={preset.assay}
                     >
@@ -388,9 +388,9 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
               </div>
 
               <div>
-                <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+                <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                   <label htmlFor="spec-concentration">Analyte Concentration (c)</label>
-                  <span className="text-[#7C3AED] dark:text-[#C4B5FD]">{concentration.toFixed(2)} mmol/L</span>
+                  <span className="tabular-nums text-[#0F766E] dark:text-[#2DD4BF]">{concentration.toFixed(2)} mmol/L</span>
                 </div>
                 <input
                   id="spec-concentration"
@@ -401,12 +401,12 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                   step={0.05}
                   value={concentration}
                   onChange={(e) => setConcentration(Number(e.target.value))}
-                  className="w-full accent-[#7C3AED]"
+                  className="w-full accent-[#0F766E]"
                 />
               </div>
 
               <div>
-                <span className="mb-1.5 block text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+                <span className="mb-1.5 block text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                   Cuvette Path Length (b)
                 </span>
                 <div className="grid grid-cols-3 gap-2">
@@ -415,10 +415,10 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                       key={len}
                       type="button"
                       onClick={() => setPathLength(len)}
-                      className={`rounded-xl border-b-4 px-3 py-2 text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
+                      className={`rounded-lg border px-3 py-2 text-xs font-bold tabular-nums transition-colors ${
                         pathLength === len
-                          ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
-                          : 'border-[#E5E0F5] bg-white text-[#1A152E] hover:bg-[#F7F6FB] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC]'
+                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                          : 'border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#F8FAFC]'
                       }`}
                     >
                       {len.toFixed(1)} cm
@@ -428,8 +428,8 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 text-xs leading-relaxed text-[#5B5475] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]">
-              <strong className="text-[#1A152E] dark:text-[#F8FAFC]">Board Pearl:</strong>{' '}
+            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs leading-relaxed text-[#475569] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]">
+              <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Board Pearl:</strong>{' '}
               <code>A = 2 − log(%T)</code> and <code>%T = 10^(2−A)</code>. At <code>A &gt; 2.0</code> (&lt;1% T), stray
               light causes negative deviation—dilute the specimen and multiply by the dilution factor.
             </div>
@@ -438,10 +438,10 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
       ) : (
         <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
           {/* Michaelis-Menten SVG Hyperbola */}
-          <div className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
-            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#5B5475] dark:text-[#A59EC4]">
+          <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
+            <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#475569] dark:text-[#94A3B8]">
               <span>Reaction Velocity (V₀) vs. Substrate [S]</span>
-              <span className="inline-flex items-center gap-1 font-bold text-[#7C3AED] dark:text-[#C4B5FD]">
+              <span className="inline-flex items-center gap-1 font-bold tabular-nums text-[#0F766E] dark:text-[#2DD4BF]">
                 <Eye className="h-3.5 w-3.5" />
                 Vmax = {VMAX_DEFAULT} IU/L · Km = {KM_DEFAULT} mmol/L
               </span>
@@ -478,11 +478,11 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 y1={plotTop}
                 x2={plotRight}
                 y2={plotTop}
-                stroke="#F43F5E"
+                stroke="#DC2626"
                 strokeWidth="1.75"
                 strokeDasharray="6 4"
               />
-              <text x={plotLeft + 8} y={plotTop - 6} className="fill-[#BE123C] dark:fill-[#FB7185]" fontSize="11" fontWeight="800">
+              <text x={plotLeft + 8} y={plotTop - 6} className="fill-[#DC2626] dark:fill-red-400" fontSize="11" fontWeight="700">
                 Vmax ({VMAX_DEFAULT} IU/L)
               </text>
 
@@ -492,7 +492,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 y1={halfVmaxY}
                 x2={kmX}
                 y2={halfVmaxY}
-                stroke="#8B5CF6"
+                stroke="#0D9488"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
@@ -501,12 +501,12 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 y1={halfVmaxY}
                 x2={kmX}
                 y2={plotBottom}
-                stroke="#8B5CF6"
+                stroke="#0D9488"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
               />
-              <circle cx={kmX} cy={halfVmaxY} r={4.5} fill="#8B5CF6" />
-              <text x={kmX + 6} y={halfVmaxY + 14} className="fill-[#6D28D9] dark:fill-[#C4B5FD]" fontSize="10.5" fontWeight="700">
+              <circle cx={kmX} cy={halfVmaxY} r={4.5} fill="#0D9488" />
+              <text x={kmX + 6} y={halfVmaxY + 14} className="fill-[#0F766E] dark:fill-[#2DD4BF]" fontSize="10.5" fontWeight="700">
                 Km = {KM_DEFAULT} (½ Vmax)
               </text>
 
@@ -514,7 +514,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
               <motion.path
                 d={curvePath}
                 fill="none"
-                stroke="#7C3AED"
+                stroke="#0F766E"
                 strokeWidth="3.5"
                 strokeLinecap="round"
                 initial={{ opacity: 0.3 }}
@@ -553,28 +553,28 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
             </motion.svg>
 
             <div className="mt-3 grid grid-cols-3 gap-3">
-              <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 dark:border-[#2E254B] dark:bg-[#1B162B]">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
+              <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 dark:border-[#334155] dark:bg-[#1E293B]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
                   Velocity (V₀)
                 </div>
                 <div
                   data-testid="velocity-value"
-                  className="mt-1 text-lg font-black text-[#10B981]"
+                  className="mt-1 text-lg font-bold tabular-nums text-[#10B981]"
                 >
                   {velocity.toFixed(1)} IU/L
                 </div>
               </div>
-              <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 dark:border-[#2E254B] dark:bg-[#1B162B]">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
+              <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 dark:border-[#334155] dark:bg-[#1E293B]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
                   Vmax Ceiling
                 </div>
-                <div className="mt-1 text-lg font-black text-[#F43F5E]">{VMAX_DEFAULT} IU/L</div>
+                <div className="mt-1 text-lg font-bold tabular-nums text-[#DC2626] dark:text-red-400">{VMAX_DEFAULT} IU/L</div>
               </div>
-              <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 dark:border-[#2E254B] dark:bg-[#1B162B]">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
+              <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 dark:border-[#334155] dark:bg-[#1E293B]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
                   Km Constant
                 </div>
-                <div className="mt-1 text-lg font-black text-[#7C3AED] dark:text-[#C4B5FD]">
+                <div className="mt-1 text-lg font-bold tabular-nums text-[#0F766E] dark:text-[#2DD4BF]">
                   {KM_DEFAULT} mmol/L
                 </div>
               </div>
@@ -582,12 +582,12 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
           </div>
 
           {/* Michaelis-Menten Controls */}
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
+          <div className="flex flex-col justify-between gap-4 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-[#334155] dark:bg-[#0F172A]">
             <div className="space-y-4">
               <div>
-                <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+                <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                   <label htmlFor="mm-substrate">Substrate Concentration [S]</label>
-                  <span className="text-[#7C3AED] dark:text-[#C4B5FD]">{substrateConc} mmol/L</span>
+                  <span className="tabular-nums text-[#0F766E] dark:text-[#2DD4BF]">{substrateConc} mmol/L</span>
                 </div>
                 <input
                   id="mm-substrate"
@@ -598,7 +598,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                   step={2}
                   value={substrateConc}
                   onChange={(e) => setSubstrateConc(Number(e.target.value))}
-                  className="w-full accent-[#7C3AED]"
+                  className="w-full accent-[#0F766E]"
                 />
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {[
@@ -611,10 +611,10 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                       key={btn.val}
                       type="button"
                       onClick={() => setSubstrateConc(btn.val)}
-                      className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                      className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold tabular-nums transition-colors ${
                         substrateConc === btn.val
-                          ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
-                          : 'border-[#E5E0F5] bg-white text-[#5B5475] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]'
+                          ? 'border-[#0F766E] bg-[#0F766E] text-white'
+                          : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-[#0D9488] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]'
                       }`}
                     >
                       {btn.label}
@@ -624,15 +624,15 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
               </div>
 
               <div
-                className={`rounded-xl border p-3 ${
+                className={`rounded-lg border p-3 ${
                   kineticsRegime.tone === 'mint'
                     ? 'border-[#10B981]/40 bg-[#10B981]/10 text-[#047857] dark:text-[#6EE7B7]'
                     : kineticsRegime.tone === 'coral'
-                      ? 'border-[#F43F5E]/40 bg-[#F43F5E]/10 text-[#BE123C] dark:text-[#FDA4AF]'
-                      : 'border-[#8B5CF6]/40 bg-[#8B5CF6]/10 text-[#5B21B6] dark:text-[#C4B5FD]'
+                      ? 'border-[#DC2626]/40 bg-[#DC2626]/10 text-[#DC2626] dark:text-red-400'
+                      : 'border-[#0D9488]/40 bg-[#0D9488]/10 text-[#0F766E] dark:text-[#2DD4BF]'
                 }`}
               >
-                <div className="flex items-center gap-2 text-xs font-extrabold">
+                <div className="flex items-center gap-2 text-xs font-bold">
                   <Gauge className="h-4 w-4 shrink-0" />
                   <span>{kineticsRegime.label}</span>
                 </div>
@@ -640,8 +640,8 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#E5E0F5] bg-white p-3 text-xs leading-relaxed text-[#5B5475] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#A59EC4]">
-              <strong className="text-[#1A152E] dark:text-[#F8FAFC]">Equation:</strong>{' '}
+            <div className="rounded-lg border border-[#E2E8F0] bg-white p-3 text-xs leading-relaxed text-[#475569] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#94A3B8]">
+              <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Equation:</strong>{' '}
               <code>V₀ = (Vmax × [S]) / (Km + [S])</code>. When <code>[S] = Km</code>, velocity equals exactly half of{' '}
               <code>Vmax</code> ({(VMAX_DEFAULT / 2).toFixed(0)} IU/L).
             </div>

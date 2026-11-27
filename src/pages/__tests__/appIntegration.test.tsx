@@ -57,11 +57,10 @@ beforeEach(() => {
 });
 
 describe('MedTech Finals Studio Integration', () => {
-  it('renders Dashboard with all 5 subjects and global Due/Weak Spots counts', () => {
+  it('renders clean header, compact summary strip, and all 5 subjects without hero clutter', () => {
     const seeded = createDefaultState();
     const targetMcq = clinicalChemistrySubject.mcqs[0]!;
     const targetCard = clinicalChemistrySubject.flashcards[0]!;
-    // 1 weak MCQ + 1 flashcard scheduled in the future (not due) with needsReview = true
     seeded.mcqs[targetMcq.id] = recordMcqAttempt(undefined, false);
     seeded.flashcards[targetCard.id] = {
       ...scheduleFlashcard(undefined, 'again', Date.now()),
@@ -79,14 +78,10 @@ describe('MedTech Finals Studio Integration', () => {
     expect(screen.getByText('Immunology & Serology')).toBeInTheDocument();
     expect(screen.getByText('Microbiology / Bacteriology')).toBeInTheDocument();
 
-    // 49 of 50 flashcards are currently due (1 was scheduled in the future)
-    const dueCard = screen.getByTestId('dashboard-due-action');
-    expect(within(dueCard).getByText('49')).toBeInTheDocument();
-
-    // 2 weak spots total (1 missed MCQ + 1 needsReview flashcard)
-    const weakCard = screen.getByTestId('dashboard-weak-action');
-    expect(within(weakCard).getByText('2')).toBeInTheDocument();
-
+    expect(screen.queryByText(/ready for clinical lab mastery/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/finals readiness:/i)).toBeInTheDocument();
+    expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Review Due Cards (49)');
+    expect(screen.getByTestId('dashboard-weak-action')).toHaveTextContent('Drill Weak Spots (2)');
     expect(screen.getByTitle('Total Studio XP')).toHaveTextContent('120 XP');
   });
 
@@ -118,30 +113,24 @@ describe('MedTech Finals Studio Integration', () => {
     expect(backLink).toHaveAttribute('href', '#/');
   });
 
-  it('navigates into a valid subject workspace with 4 study tabs and into global flashcards & weak spots routes', async () => {
+  it('navigates from compact strip into global flashcards & weak spots routes and into subject tabs', async () => {
     const user = userEvent.setup();
-    window.location.hash = '#/subject/clinical-chemistry';
     render(<App />);
+
+    await user.click(screen.getByTestId('dashboard-due-action'));
+    expect(screen.getByText(/global due flashcards/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
+    await user.click(screen.getByTestId('dashboard-weak-action'));
+    expect(screen.getByText(/global weak spots drill/i)).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole('link', { name: /back to dashboard/i })[0]!);
+    await user.click(screen.getByRole('link', { name: /clinical chemistry 1/i }));
 
     expect(screen.getByRole('tab', { name: /lessons/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /flashcards/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /case mcqs/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /weak spots/i })).toBeInTheDocument();
-
-    const dueCardsLink = screen.getByRole('link', { name: /due cards/i });
-    await user.click(dueCardsLink);
-    expect(screen.getByText(/global due flashcards/i)).toBeInTheDocument();
-    const dueBadge = within(dueCardsLink).getByText('50');
-    expect(dueBadge).toHaveClass('bg-white/20', 'text-white');
-    expect(dueBadge).not.toHaveClass('text-[#7C3AED]');
-
-    const weakSpotsLink = screen.getByRole('link', { name: /weak spots/i });
-    await user.click(weakSpotsLink);
-    expect(screen.getByText(/global weak spots/i)).toBeInTheDocument();
-    const weakBadge = within(weakSpotsLink).getByText('0');
-    expect(weakBadge).toHaveClass('bg-white/20', 'text-white');
-    expect(weakBadge).not.toHaveClass('text-[#F43F5E]');
-    expect(weakSpotsLink.querySelector('svg')).toHaveClass('text-white');
   });
 
   it('BackupModal rejects malformed JSON with inline error and applies valid backup only after confirmation', async () => {
@@ -162,7 +151,6 @@ describe('MedTech Finals Studio Integration', () => {
     expect(within(dialog).getByRole('alert')).toBeInTheDocument();
     expect(loadStudyState().xp).toBe(40);
 
-    // Prepare a valid backup payload with 350 XP and 2 completed lessons
     const validState = createDefaultState();
     validState.xp = 350;
     validState.completedLessons = ['cc1-spectrophotometry', 'cc1-enzymology'];
@@ -173,7 +161,6 @@ describe('MedTech Finals Studio Integration', () => {
 
     fireEvent.change(pasteArea, { target: { value: content } });
 
-    // Preview shows summary, but state is NOT replaced yet until confirmation click
     expect(within(dialog).getByText(/350 XP/i)).toBeInTheDocument();
     expect(within(dialog).getByText(/2 lessons/i)).toBeInTheDocument();
     expect(loadStudyState().xp).toBe(40);
@@ -199,25 +186,21 @@ describe('MedTech Finals Studio Integration', () => {
       const widget = screen.getByTestId('pomodoro-widget');
       expect(within(widget).getByText('25:00')).toBeInTheDocument();
 
-      // Start Focus timer
       fireEvent.click(within(widget).getByRole('button', { name: /start timer/i }));
       act(() => {
         vi.advanceTimersByTime(3000);
       });
       expect(within(widget).getByText('24:57')).toBeInTheDocument();
 
-      // Pause timer
       fireEvent.click(within(widget).getByRole('button', { name: /pause timer/i }));
       act(() => {
         vi.advanceTimersByTime(2000);
       });
       expect(within(widget).getByText('24:57')).toBeInTheDocument();
 
-      // Switch to Break mode (05:00)
       fireEvent.click(within(widget).getByRole('button', { name: /switch to break/i }));
       expect(within(widget).getByText('05:00')).toBeInTheDocument();
 
-      // Switch back to Focus mode (25:00)
       fireEvent.click(within(widget).getByRole('button', { name: /switch to focus/i }));
       expect(within(widget).getByText('25:00')).toBeInTheDocument();
     } finally {
