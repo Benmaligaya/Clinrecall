@@ -228,9 +228,11 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
 
               {/* Animated photon pulse entering */}
               <motion.circle
+                cx={76}
                 cy={100}
                 r={4}
                 fill="#FFFFFF"
+                initial={{ cx: 76 }}
                 animate={{ cx: [76, cuvetteX - 4] }}
                 transition={{ duration: 1.1, repeat: Infinity, ease: 'linear' }}
               />
@@ -462,7 +464,7 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
                 fill="#10B981"
                 fillOpacity="0.1"
               />
-              <text x={zeroOrderX + 6} y={plotTop + 14} className="fill-[#047857] dark:fill-[#34D399]" fontSize="9.5" fontWeight="700">
+              <text x={zeroOrderX + 8} y={plotBottom - 10} className="fill-[#047857] dark:fill-[#34D399]" fontSize="9.5" fontWeight="700">
                 Zero-Order Zone
               </text>
 
@@ -522,6 +524,8 @@ export function SpectrophotometrySim({ initialPreset = 'beer-lambert' }: Spectro
 
               {/* Live operating point */}
               <motion.circle
+                cx={currentX}
+                cy={currentY}
                 r={7}
                 fill="#10B981"
                 stroke="#FFFFFF"
