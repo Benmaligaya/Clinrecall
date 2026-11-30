@@ -14,6 +14,12 @@ const VALID_RATINGS: ReadonlySet<string> = new Set<Rating>([
   'easy',
 ]);
 
+const FORBIDDEN_RECORD_KEYS: ReadonlySet<string> = new Set([
+  '__proto__',
+  'constructor',
+  'prototype',
+]);
+
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -22,9 +28,13 @@ function isFiniteNonNegativeNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
 }
 
+function isNonNegativeSafeInteger(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
 function isValidFlashcardProgress(value: unknown): value is FlashcardProgress {
   if (!isPlainObject(value)) return false;
-  if (!isFiniteNonNegativeNumber(value.repetitions)) return false;
+  if (!isNonNegativeSafeInteger(value.repetitions)) return false;
   if (!isFiniteNonNegativeNumber(value.intervalDays)) return false;
   if (
     typeof value.easeFactor !== 'number' ||
@@ -48,15 +58,21 @@ function isValidFlashcardProgress(value: unknown): value is FlashcardProgress {
 
 function isValidMcqProgress(value: unknown): value is MCQProgress {
   if (!isPlainObject(value)) return false;
-  if (!isFiniteNonNegativeNumber(value.attempts)) return false;
+  if (!isNonNegativeSafeInteger(value.attempts)) return false;
   if (typeof value.lastCorrect !== 'boolean') return false;
   if (
     value.weakStreak !== null &&
-    !isFiniteNonNegativeNumber(value.weakStreak)
+    !isNonNegativeSafeInteger(value.weakStreak)
   ) {
     return false;
   }
   if (typeof value.mastered !== 'boolean') return false;
+  if (
+    value.lastAttemptDay !== undefined &&
+    (typeof value.lastAttemptDay !== 'number' || !Number.isSafeInteger(value.lastAttemptDay))
+  ) {
+    return false;
+  }
   return true;
 }
 
@@ -107,6 +123,9 @@ export function parseAndValidateBackup(
 
   const flashcards: Record<string, FlashcardProgress> = {};
   for (const [id, entry] of Object.entries(parsed.flashcards)) {
+    if (FORBIDDEN_RECORD_KEYS.has(id)) {
+      return { ok: false, error: `Invalid flashcard key "${id}" in backup.` };
+    }
     if (!isValidFlashcardProgress(entry)) {
       return { ok: false, error: `Invalid flashcard progress entry for "${id}".` };
     }
@@ -126,6 +145,9 @@ export function parseAndValidateBackup(
 
   const mcqs: Record<string, MCQProgress> = {};
   for (const [id, entry] of Object.entries(parsed.mcqs)) {
+    if (FORBIDDEN_RECORD_KEYS.has(id)) {
+      return { ok: false, error: `Invalid MCQ key "${id}" in backup.` };
+    }
     if (!isValidMcqProgress(entry)) {
       return { ok: false, error: `Invalid MCQ progress entry for "${id}".` };
     }
@@ -134,6 +156,7 @@ export function parseAndValidateBackup(
       lastCorrect: entry.lastCorrect,
       weakStreak: entry.weakStreak,
       mastered: entry.mastered,
+      ...(entry.lastAttemptDay === undefined ? {} : { lastAttemptDay: entry.lastAttemptDay }),
     };
   }
 
@@ -144,11 +167,33 @@ export function parseAndValidateBackup(
     return { ok: false, error: 'Invalid completedLessons list in backup.' };
   }
 
-  if (!isFiniteNonNegativeNumber(parsed.xp)) {
+  if (!isNonNegativeSafeInteger(parsed.xp)) {
     return { ok: false, error: 'Invalid xp value in backup.' };
   }
 
-  if (!isFiniteNonNegativeNumber(parsed.pomodoroSessionsCompleted)) {
+  if (parsed.dailyXp !== undefined && !isNonNegativeSafeInteger(parsed.dailyXp)) {
+    return { ok: false, error: 'Invalid dailyXp value in backup.' };
+  }
+
+  if (
+    parsed.dailyXpDay !== undefined &&
+    (typeof parsed.dailyXpDay !== 'number' || !Number.isSafeInteger(parsed.dailyXpDay))
+  ) {
+    return { ok: false, error: 'Invalid dailyXpDay value in backup.' };
+  }
+
+  if (parsed.streakDays !== undefined && !isNonNegativeSafeInteger(parsed.streakDays)) {
+    return { ok: false, error: 'Invalid streakDays value in backup.' };
+  }
+
+  if (
+    parsed.lastActiveDay !== undefined &&
+    (typeof parsed.lastActiveDay !== 'number' || !Number.isSafeInteger(parsed.lastActiveDay))
+  ) {
+    return { ok: false, error: 'Invalid lastActiveDay value in backup.' };
+  }
+
+  if (!isNonNegativeSafeInteger(parsed.pomodoroSessionsCompleted)) {
     return {
       ok: false,
       error: 'Invalid pomodoroSessionsCompleted value in backup.',
@@ -166,8 +211,12 @@ export function parseAndValidateBackup(
       theme: parsed.theme,
       flashcards,
       mcqs,
-      completedLessons: [...parsed.completedLessons],
+      completedLessons: Array.from(new Set(parsed.completedLessons)),
       xp: parsed.xp,
+      ...(parsed.dailyXp !== undefined ? { dailyXp: parsed.dailyXp } : {}),
+      ...(parsed.dailyXpDay !== undefined ? { dailyXpDay: parsed.dailyXpDay } : {}),
+      ...(parsed.streakDays !== undefined ? { streakDays: parsed.streakDays } : {}),
+      ...(parsed.lastActiveDay !== undefined ? { lastActiveDay: parsed.lastActiveDay } : {}),
       pomodoroSessionsCompleted: parsed.pomodoroSessionsCompleted,
       updatedAt: parsed.updatedAt,
     },

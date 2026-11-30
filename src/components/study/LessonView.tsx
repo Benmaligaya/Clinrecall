@@ -22,7 +22,7 @@ export interface LessonViewProps {
  * Renders Feynman-layered lessons with an embedded interactive lab simulator and XP completion flow.
  */
 export function LessonView({ subject }: LessonViewProps) {
-  const { state, markLessonCompleted, awardXp } = useStudy();
+  const { state, markLessonCompleted } = useStudy();
   const [selectedLessonId, setSelectedLessonId] = useState<string>(
     () => subject.lessons[0]?.id ?? ''
   );
@@ -54,8 +54,7 @@ export function LessonView({ subject }: LessonViewProps) {
 
   const handleMarkUnderstood = () => {
     if (isCompleted) return;
-    markLessonCompleted(activeLesson.id);
-    awardXp(25);
+    markLessonCompleted(activeLesson.id, 25);
   };
 
   return (

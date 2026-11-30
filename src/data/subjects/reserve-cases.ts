@@ -1,0 +1,198 @@
+import type { CaseMCQ, MCQOption, SubjectId } from '../types';
+
+type ReserveOption = readonly [text: string, rationale: string];
+
+const OPTION_IDS = ['A', 'B', 'C', 'D'] as const;
+
+function reserveCase(
+  id: string,
+  lessonId: string,
+  vignette: string,
+  question: string,
+  correctId: MCQOption['id'],
+  options: readonly [ReserveOption, ReserveOption, ReserveOption, ReserveOption],
+): CaseMCQ {
+  return {
+    id,
+    lessonId,
+    vignette,
+    question,
+    options: OPTION_IDS.map((optionId, index) => ({
+      id: optionId,
+      text: options[index]![0],
+      isCorrect: optionId === correctId,
+      rationale: options[index]![1],
+    })),
+  };
+}
+
+export const RESERVE_CASES: Record<SubjectId, readonly CaseMCQ[]> = {
+  'clinical-chemistry': [
+    reserveCase(
+      'cc1-reserve-01',
+      'cc1-spectrophotometry',
+      "A chemistry analyzer uses the same wavelength and cuvette for a 100 mg/dL calibrator and a patient sample within the linear range (C_sample = C_cal × A_sample ÷ A_cal). The blank-corrected absorbances are 0.200 for the calibrator and 0.300 for the patient sample.",
+      "What concentration should the technologist calculate?",
+      'B',
+      [
+        ["67 mg/dL", "This reverses the sample-to-calibrator absorbance ratio (0.200 ÷ 0.300)."],
+        ["150 mg/dL", "Multiply the sample-to-calibrator ratio (0.300 ÷ 0.200 = 1.5) by the calibrator concentration (100 mg/dL)."],
+        ["100 mg/dL", "This would require equal blank-corrected absorbances."],
+        ["300 mg/dL", "Absorbance is unitless. The calibrator supplies the concentration scale in mg/dL."],
+      ],
+    ),
+    reserveCase(
+      'cc1-reserve-02',
+      'cc1-enzymology',
+      "Two enzyme preparations are compared at the same pH and temperature. Both reach a Vmax of 120 units. Preparation X reaches 60 units at 2 mmol/L substrate, while preparation Y reaches 60 units at 8 mmol/L.",
+      "Which kinetic statement is supported?",
+      'C',
+      [
+        ["Y has a higher Vmax.", "They reach the same maximum measured rate."],
+        ["X and Y have the same Km.", "They reach half their shared Vmax at different substrate concentrations."],
+        ["X has a lower apparent Km than Y.", "For this model, Km is the substrate concentration at half Vmax. X reaches it at 2 mmol/L and Y at 8 mmol/L."],
+        ["Y compensates for its lower Km by a higher Vmax.", "Y has the higher apparent Km, and their Vmax values match."],
+      ],
+    ),
+  ],
+  'hematology': [
+    reserveCase(
+      'hema1-reserve-01',
+      'hema1-erythropoiesis-indices',
+      "The automated analyzer is unavailable and the technologist calculates MCH (MCH = Hgb × 10 ÷ RBC) from a verified hemoglobin of 10.0 g/dL and an RBC count of 4.00 × 10¹²/L.",
+      "What is the calculated mean corpuscular hemoglobin?",
+      'A',
+      [
+        ["25.0 pg", "MCH = hemoglobin × 10 ÷ RBC count in millions per µL, so 10.0 × 10 ÷ 4.00 = 25.0 pg."],
+        ["2.5 pg", "This result omits the factor of 10 used with the supplied units."],
+        ["40.0 pg", "This reverses the ratio of hemoglobin to cell count."],
+        ["400 pg", "MCH divides by the RBC count rather than multiplying, because it expresses hemoglobin mass per cell."],
+      ],
+    ),
+    reserveCase(
+      'hema1-reserve-02',
+      'hema1-hemostasis-coagulation',
+      "An isolated prolonged aPTT initially corrects after a 1:1 mix with normal plasma. The mixed sample becomes prolonged after incubation, while incubated normal control plasma remains within limits.",
+      "What best explains the change after incubation?",
+      'D',
+      [
+        ["The sample contains a simple factor deficiency.", "A simple deficiency usually stays corrected when the missing factor is supplied by normal plasma."],
+        ["The patient has isolated factor VII deficiency.", "Factor VII belongs to the pathway screened primarily by PT."],
+        ["The initial aPTT was a reporting typo.", "The controlled change after incubation provides evidence of a measurable laboratory effect."],
+        ["A time-dependent inhibitor should be investigated.", "Loss of correction on incubation can occur with a time-dependent factor inhibitor. Specific assays are needed to identify it."],
+      ],
+    ),
+  ],
+  'clinical-microscopy': [
+    reserveCase(
+      'cm-reserve-01',
+      'cm-dipstick-chemistry',
+      "A dilute urine sample has a positive heme pad but very few intact red cells on sediment microscopy. A promptly examined sample from the same patient has the same dipstick reaction and numerous intact red cells.",
+      "What best accounts for the difference between microscopic counts?",
+      'B',
+      [
+        ["The dipstick only detects intact erythrocytes.", "A heme pad can react with both intact cells and free heme-containing pigment."],
+        ["Some red cells lysed in the first sample.", "Dilute urine and delayed examination can reduce the number of intact cells while the released hemoglobin still reacts on the strip."],
+        ["The second sample proves the patient has myoglobinuria.", "Recovery of intact erythrocytes supports a red-cell contribution to the heme reaction."],
+        ["The strip detected albumin on its blood pad.", "The blood reaction detects heme activity. Albumin is assessed on a separate protein pad."],
+      ],
+    ),
+    reserveCase(
+      'cm-reserve-02',
+      'cm-urine-casts',
+      "A technologist is checking a sediment slide for true casts. One structure is nearly transparent, has parallel sides and rounded ends, and has no embedded cells or granules.",
+      "Which description best fits this finding?",
+      'C',
+      [
+        ["A red-cell cast.", "A red-cell cast has recognizable red cells embedded in its matrix."],
+        ["A waxy cast.", "Waxy casts are more refractile and can have blunt or cracked edges."],
+        ["A hyaline cast.", "The transparent protein matrix and lack of inclusions fit a hyaline cast."],
+        ["A white-cell cast.", "A white-cell cast has visible leukocytes embedded in its matrix."],
+      ],
+    ),
+  ],
+  'immunology-serology': [
+    reserveCase(
+      'is-reserve-01',
+      'is-elisa-principles',
+      "During a sandwich immunoassay run, samples and the positive control produce strong signal, but the blank does too. The operator suspects the final wash steps were skipped.",
+      "How would that issue contribute to the blank signal?",
+      'A',
+      [
+        ["Unbound enzyme label remained in the blank well.", "A wash removes free labeled reagent. Label left in the blank well can act on the substrate and give background signal."],
+        ["The blank had too much patient antigen.", "The blank has no patient sample, so this does not explain its signal."],
+        ["The capture antibody switched from binding antigen to producing substrate.", "Capture antibody supports binding. The enzyme label generates the measured signal."],
+        ["The missed washes removed too much enzyme label.", "Skipping a wash leaves more unbound label behind."],
+      ],
+    ),
+    reserveCase(
+      'is-reserve-02',
+      'is-zone-of-equivalence',
+      "In a teaching model of precipitation, one tube contains excess soluble antigen relative to a fixed amount of antibody. Visible precipitation is weak.",
+      "Which change would tend to strengthen precipitation if it moves the mixture toward equivalence?",
+      'D',
+      [
+        ["Add more antigen to the tube.", "Adding antigen would deepen the antigen excess."],
+        ["Replace the antibody with unrelated antibody.", "An unrelated antibody cannot bridge the relevant antigen."],
+        ["Dilute the already mixed tube uniformly.", "Uniform dilution preserves the antigen-to-antibody ratio."],
+        ["Reduce the antigen concentration before adding the same quantity of specific antibody.", "Moving from antigen excess toward equivalence makes larger cross-linked lattices more likely."],
+      ],
+    ),
+  ],
+  'microbiology': [
+    reserveCase(
+      'micro-reserve-01',
+      'micro-gram-stain',
+      "A teaching slide contains known Gram-positive and Gram-negative controls. Both appear purple on the same slide, while a separately prepared reference slide shows each with its expected color.",
+      "Which staining error best explains this pattern?",
+      'B',
+      [
+        ["Over-decolorization.", "Excess decolorization tends to make the Gram-positive control appear pink."],
+        ["Insufficient decolorization.", "The Gram-negative control can retain the primary stain when decolorization is inadequate."],
+        ["Omission of the primary stain.", "Without the primary stain, the purple signal would be missing."],
+        ["Omission of the counterstain alone.", "With adequate decolorization, the Gram-negative control would be very faint or colorless without counterstain."],
+      ],
+    ),
+    reserveCase(
+      'micro-reserve-02',
+      'micro-gram-pos-cocci',
+      "In a laboratory teaching exercise, a Gram-positive coccus appears in clusters. The catalase result is positive, but no coagulase result or species-specific identification is available.",
+      "Which preliminary interpretation is best supported?",
+      'C',
+      [
+        ["The isolate is definitely Staphylococcus aureus.", "Catalase and the arrangement alone cannot determine the species."],
+        ["The isolate is a beta-hemolytic Streptococcus.", "The catalase-positive, clustered pattern favors staphylococci in this teaching differential."],
+        ["The pattern is consistent with a staphylococcus, with species identification still pending.", "The screening observations support a preliminary group assignment. Species confirmation requires additional evidence."],
+        ["The organism is methicillin-resistant.", "Species-level identification and susceptibility are separate questions. These findings do not determine resistance."],
+      ],
+    ),
+  ],
+  'uploaded-pdf': [
+    reserveCase(
+      'up-reserve-01',
+      'up-csf-meningitis',
+      "In a paired classroom panel, the CSF glucose is 40 mg/dL and plasma glucose is 80 mg/dL. Both samples use the same reporting units.",
+      "What is the CSF-to-plasma glucose ratio?",
+      'D',
+      [
+        ["40", "The absolute difference is 40 mg/dL, which is not a ratio."],
+        ["2.00", "This divides plasma glucose by CSF glucose (80 ÷ 40)."],
+        ["0.40", "This would be the ratio only if plasma glucose were 100 mg/dL."],
+        ["0.50", "Divide CSF glucose by plasma glucose: 40 ÷ 80 = 0.50, or 50%."],
+      ],
+    ),
+    reserveCase(
+      'up-reserve-02',
+      'up-amniotic-hcg',
+      "In an amniotic-fluid spectrophotometry exercise, measured absorbance at 450 nm is 0.200 and the extrapolated baseline at 450 nm is 0.120.",
+      "What is the baseline-corrected ΔA450?",
+      'A',
+      [
+        ["0.080", "Subtract the baseline from the measured absorbance: 0.200 − 0.120 = 0.080."],
+        ["0.320", "Adding the baseline increases the result instead of removing background absorbance."],
+        ["0.600", "Dividing the baseline by the measured absorbance gives a ratio, not an absorbance difference."],
+        ["1.67", "This is the ratio of measured absorbance to baseline, not the requested difference."],
+      ],
+    ),
+  ],
+};

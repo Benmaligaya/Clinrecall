@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RefreshCw, ShieldAlert } from 'lucide-react';
 import { SUBJECTS } from '../../data/subjects';
+import { useQuestionHints } from '../../hooks/useQuestionHints';
 import type {
   MCQOption,
   MCQProgress,
-  Rating,
   SubjectId,
 } from '../../data/types';
 import { getWeakSpotItems, type WeakSpotItem } from '../../lib/weakSpots';
 import { useStudy } from '../../store/StudyContext';
 import { McqQuestionCard } from './CaseMcqRunner';
 import { CompletionCelebration } from './CompletionCelebration';
-import { FlashcardFlipStage, StudyStageHeader } from './FlashcardDeck';
+import { StudyStageHeader } from './FlashcardDeck';
 import { LabMascot } from './LabMascot';
 
 export interface WeakSpotsDrillProps {
@@ -27,11 +27,10 @@ function formatMcqStreakBadge(progress: MCQProgress | undefined): string {
 }
 
 /**
- * Single-pass Weak Spots recovery drill unifying missed MCQs (0/2 -> 1/2 -> graduated)
- * and 'again'/'hard' flashcards (Needs Review).
+ * Single-pass Weak Spots recovery drill for missed MCQs.
  */
 export function WeakSpotsDrill({ subjectId }: WeakSpotsDrillProps) {
-  const { state, submitMcqAttempt, rateFlashcard, awardXp } = useStudy();
+  const { state, stateVersion, submitMcqAttempt } = useStudy();
 
   const targetSubjects = useMemo(
     () =>
@@ -49,29 +48,30 @@ export function WeakSpotsDrill({ subjectId }: WeakSpotsDrillProps) {
   const [roundItems, setRoundItems] = useState<WeakSpotItem[]>(() =>
     getWeakSpotItems(targetSubjects, state)
   );
+  const { forQuestion, reset: resetHints } = useQuestionHints(roundItems.length);
   const [roundIndex, setRoundIndex] = useState<number>(0);
   const [roundNumber, setRoundNumber] = useState<number>(1);
   const [selectedOptionId, setSelectedOptionId] = useState<MCQOption['id'] | null>(null);
-  const [isFlipped, setIsFlipped] = useState<boolean>(false);
   const [combo, setCombo] = useState<number>(0);
   const [sessionXp, setSessionXp] = useState<number>(0);
   const [roundsCompleted, setRoundsCompleted] = useState<number>(0);
 
-  const prevSubjectRef = useRef<SubjectId | undefined>(subjectId);
+  const prevResetKeyRef = useRef<string>(`${subjectId ?? 'all'}:${stateVersion}`);
 
   useEffect(() => {
-    if (prevSubjectRef.current !== subjectId) {
-      prevSubjectRef.current = subjectId;
+    const resetKey = `${subjectId ?? 'all'}:${stateVersion}`;
+    if (prevResetKeyRef.current !== resetKey) {
+      prevResetKeyRef.current = resetKey;
       setRoundItems(getWeakSpotItems(targetSubjects, state));
       setRoundIndex(0);
       setRoundNumber(1);
       setSelectedOptionId(null);
-      setIsFlipped(false);
       setCombo(0);
       setSessionXp(0);
       setRoundsCompleted(0);
+      resetHints();
     }
-  }, [subjectId, targetSubjects, state]);
+  }, [subjectId, stateVersion, targetSubjects, state, resetHints]);
 
   const currentItem = roundItems[roundIndex];
   const roundEnded = roundItems.length === 0 || roundIndex >= roundItems.length;
@@ -81,23 +81,21 @@ export function WeakSpotsDrill({ subjectId }: WeakSpotsDrillProps) {
     setRoundIndex(0);
     setRoundNumber((prev) => prev + 1);
     setSelectedOptionId(null);
-    setIsFlipped(false);
-  }, [liveWeakSpots]);
+    resetHints();
+  }, [liveWeakSpots, resetHints]);
 
   const handleSelectMcqOption = useCallback(
     (option: MCQOption) => {
-      if (!currentItem || currentItem.kind !== 'mcq' || selectedOptionId !== null) {
+      if (!currentItem || selectedOptionId !== null) {
         return;
       }
-      setSelectedOptionId(option.id);
-      submitMcqAttempt(currentItem.mcq.id, option.isCorrect);
-
       const xpGain = option.isCorrect ? 15 : 5;
-      awardXp(xpGain);
+      setSelectedOptionId(option.id);
+      submitMcqAttempt(currentItem.mcq.id, option.isCorrect, xpGain);
       setSessionXp((prev) => prev + xpGain);
       setCombo((prev) => (option.isCorrect ? prev + 1 : 0));
     },
-    [awardXp, currentItem, selectedOptionId, submitMcqAttempt]
+    [currentItem, selectedOptionId, submitMcqAttempt]
   );
 
   const handleAdvanceMcq = useCallback(() => {
@@ -109,41 +107,12 @@ export function WeakSpotsDrill({ subjectId }: WeakSpotsDrillProps) {
     }
   }, [roundIndex, roundItems.length]);
 
-  const handleRateFlashcard = useCallback(
-    (rating: Rating) => {
-      if (!currentItem || currentItem.kind !== 'flashcard') return;
-
-      rateFlashcard(currentItem.card.id, rating);
-
-      if (rating === 'again') {
-        setCombo(0);
-      } else {
-        const xpGain = rating === 'hard' ? 5 : 10;
-        awardXp(xpGain);
-        setSessionXp((prev) => prev + xpGain);
-        setCombo((prev) => prev + 1);
-      }
-
-      const nextIdx = roundIndex + 1;
-      setRoundIndex(nextIdx);
-      setIsFlipped(false);
-      if (nextIdx >= roundItems.length) {
-        setRoundsCompleted((prev) => prev + 1);
-      }
-    },
-    [awardXp, currentItem, rateFlashcard, roundIndex, roundItems.length]
-  );
-
-  const handleFlip = useCallback(() => {
-    setIsFlipped((prev) => !prev);
-  }, []);
-
   if (roundEnded) {
     if (liveWeakSpots.length === 0) {
       return (
         <CompletionCelebration
           title="All Weak Spots Cleared!"
-          subtitle="Zero missed cases or flagged flashcards remain. Your recall recovery is complete."
+          subtitle="You’ve cleared all your missed cases."
           stats={[
             { label: 'Weak Spots Left', value: '0' },
             { label: 'Rounds Completed', value: String(Math.max(roundsCompleted, roundItems.length > 0 ? 1 : 0)) },
@@ -173,29 +142,17 @@ export function WeakSpotsDrill({ subjectId }: WeakSpotsDrillProps) {
         </p>
 
         <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {liveWeakSpots.map((item) =>
-            item.kind === 'mcq' ? (
-              <span
-                key={`rem-mcq-${item.mcq.id}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E0F5] bg-[#F7F6FB] px-3 py-1 text-xs font-semibold text-[#1A152E] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#F8FAFC]"
-              >
-                <span>{item.subject.shortCode} Case</span>
-                <span className="rounded-full bg-[#F43F5E]/15 px-2 py-0.5 font-bold text-[#F43F5E] dark:text-[#FB7185]">
-                  {formatMcqStreakBadge(state.mcqs[item.mcq.id])}
-                </span>
+          {liveWeakSpots.map((item) => (
+            <span
+              key={`rem-mcq-${item.mcq.id}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E0F5] bg-[#F7F6FB] px-3 py-1 text-xs font-semibold text-[#1A152E] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#F8FAFC]"
+            >
+              <span>{item.subject.shortCode} Case</span>
+              <span className="rounded-full bg-[#F43F5E]/15 px-2 py-0.5 font-bold text-[#F43F5E] dark:text-[#FB7185]">
+                {formatMcqStreakBadge(state.mcqs[item.mcq.id])}
               </span>
-            ) : (
-              <span
-                key={`rem-fc-${item.card.id}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E0F5] bg-[#F7F6FB] px-3 py-1 text-xs font-semibold text-[#1A152E] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#F8FAFC]"
-              >
-                <span>{item.subject.shortCode} Card</span>
-                <span className="rounded-full bg-amber-500/15 px-2 py-0.5 font-bold text-amber-700 dark:text-amber-300">
-                  Needs Review
-                </span>
-              </span>
-            )
-          )}
+            </span>
+          ))}
         </div>
 
         <div className="mt-7">
@@ -232,59 +189,33 @@ export function WeakSpotsDrill({ subjectId }: WeakSpotsDrillProps) {
         counterLabel={`Item ${roundIndex + 1} of ${roundItems.length}`}
       />
 
-      {/* Round queue overview with live 0/2, 1/2, Needs Review pills */}
+      {/* Round queue overview with live recovery streaks */}
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#E5E0F5] bg-white px-4 py-3 dark:border-[#2E254B] dark:bg-[#1B162B]">
         <span className="text-xs font-bold uppercase tracking-wider text-[#5B5475] dark:text-[#A59EC4]">
           Round Queue:
         </span>
         {roundItems.map((item, idx) => {
           const isCurrent = idx === roundIndex;
-          if (item.kind === 'mcq') {
-            const liveMcq = state.mcqs[item.mcq.id];
-            const badgeText = formatMcqStreakBadge(liveMcq);
-            return (
-              <span
-                key={`q-mcq-${item.mcq.id}`}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${
-                  isCurrent
-                    ? 'border-[#7C3AED] bg-[#7C3AED]/10 text-[#1A152E] dark:border-[#8B5CF6] dark:bg-[#8B5CF6]/20 dark:text-[#F8FAFC]'
-                    : 'border-[#E5E0F5] bg-[#F7F6FB] text-[#5B5475] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#A59EC4]'
-                }`}
-              >
-                <span>Case #{idx + 1}</span>
-                <span
-                  className={`rounded-full px-1.5 py-0.5 text-[11px] font-extrabold ${
-                    badgeText === '2/2'
-                      ? 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
-                      : 'bg-[#F43F5E]/15 text-[#F43F5E] dark:text-[#FB7185]'
-                  }`}
-                >
-                  {badgeText}
-                </span>
-              </span>
-            );
-          }
-
-          const liveCard = state.flashcards[item.card.id];
-          const needsReview = liveCard?.needsReview ?? true;
+          const liveMcq = state.mcqs[item.mcq.id];
+          const badgeText = formatMcqStreakBadge(liveMcq);
           return (
             <span
-              key={`q-fc-${item.card.id}`}
+              key={`q-mcq-${item.mcq.id}`}
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${
                 isCurrent
                   ? 'border-[#7C3AED] bg-[#7C3AED]/10 text-[#1A152E] dark:border-[#8B5CF6] dark:bg-[#8B5CF6]/20 dark:text-[#F8FAFC]'
                   : 'border-[#E5E0F5] bg-[#F7F6FB] text-[#5B5475] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#A59EC4]'
               }`}
             >
-              <span>Card #{idx + 1}</span>
+              <span>Case #{idx + 1}</span>
               <span
                 className={`rounded-full px-1.5 py-0.5 text-[11px] font-extrabold ${
-                  needsReview
-                    ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                    : 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
+                  badgeText === '2/2'
+                    ? 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
+                    : 'bg-[#F43F5E]/15 text-[#F43F5E] dark:text-[#FB7185]'
                 }`}
               >
-                {needsReview ? 'Needs Review' : 'Cleared'}
+                {badgeText}
               </span>
             </span>
           );
@@ -292,37 +223,20 @@ export function WeakSpotsDrill({ subjectId }: WeakSpotsDrillProps) {
       </div>
 
       {/* Active recovery item */}
-      {currentItem.kind === 'mcq' ? (
-        <McqQuestionCard
-          mcq={currentItem.mcq}
-          subject={currentItem.subject}
-          selectedOptionId={selectedOptionId}
-          onSelectOption={handleSelectMcqOption}
-          actionLabel={roundIndex + 1 >= roundItems.length ? 'Finish Round' : 'Next Item'}
-          onAdvance={handleAdvanceMcq}
-          statusBadge={
-            <span className="inline-flex items-center rounded-full bg-[#F43F5E]/15 px-2.5 py-0.5 text-xs font-extrabold text-[#F43F5E] dark:bg-[#F43F5E]/20 dark:text-[#FB7185]">
-              Recovery {formatMcqStreakBadge(state.mcqs[currentItem.mcq.id])}
-            </span>
-          }
-        />
-      ) : (
-        <FlashcardFlipStage
-          card={currentItem.card}
-          subject={currentItem.subject}
-          progress={state.flashcards[currentItem.card.id]}
-          isFlipped={isFlipped}
-          onFlip={handleFlip}
-          onRate={handleRateFlashcard}
-          statusBadge={
-            <span className="inline-flex items-center rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">
-              {state.flashcards[currentItem.card.id]?.needsReview ?? true
-                ? 'Needs Review'
-                : 'Cleared'}
-            </span>
-          }
-        />
-      )}
+      <McqQuestionCard
+        mcq={currentItem.mcq}
+        hint={forQuestion(currentItem.mcq.id)}
+        subject={currentItem.subject}
+        selectedOptionId={selectedOptionId}
+        onSelectOption={handleSelectMcqOption}
+        actionLabel={roundIndex + 1 >= roundItems.length ? 'Finish Round' : 'Next Item'}
+        onAdvance={handleAdvanceMcq}
+        statusBadge={
+          <span className="inline-flex items-center rounded-full bg-[#F43F5E]/15 px-2.5 py-0.5 text-xs font-extrabold text-[#F43F5E] dark:bg-[#F43F5E]/20 dark:text-[#FB7185]">
+            Recovery {formatMcqStreakBadge(state.mcqs[currentItem.mcq.id])}
+          </span>
+        }
+      />
     </div>
   );
 }

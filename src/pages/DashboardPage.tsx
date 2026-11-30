@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
-import { ClipboardList, Flame, Layers, ShieldAlert } from 'lucide-react';
+import { ClipboardList, Flame, FlaskConical, Layers, ShieldAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LabMascot } from '../components/study/LabMascot';
 import { SubjectIcon } from '../components/study/SubjectIcon';
 import { SUBJECTS, getAllFlashcards, getAllMcqs } from '../data/subjects';
+import { getAvailableCases, getLocalStudyDay } from '../lib/dailyCases';
 import { isFlashcardDue } from '../lib/srs';
 import { SUBJECT_THEMES } from '../lib/theme';
 import { getWeakSpotItems } from '../lib/weakSpots';
@@ -18,6 +19,7 @@ export function DashboardPage() {
   const { state } = useStudy();
 
   const metrics = useMemo(() => {
+    const today = getLocalStudyDay();
     const allCards = getAllFlashcards();
     const dueCount = allCards.filter(({ card }) =>
       isFlashcardDue(state.flashcards[card.id])
@@ -25,43 +27,84 @@ export function DashboardPage() {
 
     const allMcqs = getAllMcqs();
     const totalMcqs = allMcqs.length;
-    const unmasteredMcqs = allMcqs.filter(
-      ({ mcq }) => state.mcqs[mcq.id]?.mastered !== true
-    ).length;
+    const availableCases = getAvailableCases(SUBJECTS, state.mcqs).items.length;
 
     const weakCount = getWeakSpotItems(SUBJECTS, state).length;
 
-    const hasActivityToday =
+    const hasActivity =
       state.xp > 0 ||
       state.completedLessons.length > 0 ||
       Object.keys(state.flashcards).length > 0 ||
       Object.keys(state.mcqs).length > 0 ||
       state.pomodoroSessionsCompleted > 0;
 
+    // Daily XP resets at local midnight; falls back cleanly for legacy v1 backups without dailyXpDay.
+    const todayXp =
+      state.dailyXpDay !== undefined
+        ? state.dailyXpDay === today
+          ? (state.dailyXp ?? 0)
+          : 0
+        : state.xp;
+
+    // Consecutive-day streak stays active if studied today or yesterday.
     const streakCount =
-      state.pomodoroSessionsCompleted > 0
-        ? state.pomodoroSessionsCompleted
-        : hasActivityToday
+      state.lastActiveDay !== undefined
+        ? state.lastActiveDay === today || state.lastActiveDay === today - 1
+          ? (state.streakDays ?? 1)
+          : 0
+        : hasActivity
           ? 1
           : 0;
 
     const dailyGoalPct = Math.min(
       100,
-      Math.round((state.xp / DAILY_XP_GOAL) * 100)
+      Math.round((todayXp / DAILY_XP_GOAL) * 100)
     );
+
+    const subjectCards = SUBJECTS.map((subject) => {
+      const lessonsDone = subject.lessons.filter((lesson) =>
+        state.completedLessons.includes(lesson.id)
+      ).length;
+      const mcqsMastered = subject.mcqs.filter(
+        (mcq) => state.mcqs[mcq.id]?.mastered === true
+      ).length;
+      const available = getAvailableCases([subject], state.mcqs);
+      const dueInSubject = subject.flashcards.filter((card) =>
+        isFlashcardDue(state.flashcards[card.id])
+      ).length;
+      const weakInSubject = getWeakSpotItems([subject], state).length;
+
+      const subjectTotal = subject.lessons.length + subject.mcqs.length;
+      const subjectPct =
+        subjectTotal > 0
+          ? Math.round(((lessonsDone + mcqsMastered) / subjectTotal) * 100)
+          : 0;
+
+      return {
+        subject,
+        lessonsDone,
+        mcqsMastered,
+        remainingCases: available.items.length,
+        isReserveRemaining: available.reserve,
+        dueInSubject,
+        weakInSubject,
+        subjectPct,
+      };
+    });
 
     return {
       dueCount,
       totalMcqs,
-      unmasteredMcqs,
+      availableCases,
       weakCount,
+      todayXp,
       streakCount,
       dailyGoalPct,
+      subjectCards,
     };
   }, [state]);
 
-  const quizButtonCount =
-    metrics.unmasteredMcqs > 0 ? metrics.unmasteredMcqs : metrics.totalMcqs;
+  const quizButtonCount = metrics.availableCases;
 
   return (
     <div className="space-y-6">
@@ -74,7 +117,7 @@ export function DashboardPage() {
           {/* Mascot + Daily XP Goal Bar + Streak Counter */}
           <div className="flex flex-wrap items-center gap-4">
             <LabMascot
-              mood={state.xp >= DAILY_XP_GOAL ? 'excited' : 'happy'}
+              mood={metrics.todayXp >= DAILY_XP_GOAL ? 'excited' : 'happy'}
               size="sm"
             />
 
@@ -84,16 +127,16 @@ export function DashboardPage() {
                   Daily Goal
                 </span>
                 <span
-                  title="Total Studio XP"
+                  title={`Total Studio XP: ${state.xp} XP`}
                   className="tabular-nums text-[#7C3AED] dark:text-[#C4B5FD]"
                 >
-                  {state.xp} / {DAILY_XP_GOAL} XP
+                  {metrics.todayXp} / {DAILY_XP_GOAL} XP
                 </span>
               </div>
               <div
                 className="h-3 w-full overflow-hidden rounded-full border border-[#E5E0F5] bg-[#F7F6FB] sm:w-48 dark:border-[#2E254B] dark:bg-[#110E1B]"
                 role="progressbar"
-                aria-valuenow={Math.min(state.xp, DAILY_XP_GOAL)}
+                aria-valuenow={Math.min(metrics.todayXp, DAILY_XP_GOAL)}
                 aria-valuemin={0}
                 aria-valuemax={DAILY_XP_GOAL}
                 aria-label="Daily XP Goal"
@@ -130,6 +173,11 @@ export function DashboardPage() {
               <span>Practice Case Quiz ({quizButtonCount})</span>
             </Link>
 
+            <Link to="/lab-shift" className="btn-tactile-secondary px-3.5 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">
+              <FlaskConical className="h-4 w-4 text-violet-700 dark:text-violet-300" aria-hidden="true" />
+              Lab Shift
+            </Link>
+
             <Link
               to="/weak-spots"
               data-testid="dashboard-weak-action"
@@ -149,7 +197,7 @@ export function DashboardPage() {
               className="btn-tactile-secondary px-3.5 py-2 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
             >
               <Layers className="h-4 w-4 text-[#7C3AED] dark:text-[#C4B5FD]" aria-hidden="true" />
-              <span>Due Cards ({metrics.dueCount})</span>
+              <span>Optional Flashcards ({metrics.dueCount} due)</span>
             </Link>
           </div>
         </div>
@@ -167,106 +215,98 @@ export function DashboardPage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SUBJECTS.map((subject) => {
-            const theme = SUBJECT_THEMES[subject.meta.accent];
-            const lessonsDone = subject.lessons.filter((lesson) =>
-              state.completedLessons.includes(lesson.id)
-            ).length;
-            const mcqsMastered = subject.mcqs.filter(
-              (mcq) => state.mcqs[mcq.id]?.mastered === true
-            ).length;
-            const remainingCases = subject.mcqs.length - mcqsMastered;
-            const dueInSubject = subject.flashcards.filter((card) =>
-              isFlashcardDue(state.flashcards[card.id])
-            ).length;
-            const weakInSubject = getWeakSpotItems([subject], state).length;
+          {metrics.subjectCards.map(
+            ({
+              subject,
+              lessonsDone,
+              mcqsMastered,
+              remainingCases,
+              isReserveRemaining,
+              dueInSubject,
+              weakInSubject,
+              subjectPct,
+            }) => {
+              const theme = SUBJECT_THEMES[subject.meta.accent];
 
-            const subjectTotal =
-              subject.lessons.length +
-              subject.mcqs.length +
-              subject.flashcards.length;
-            const subjectCardsMastered = subject.flashcards.filter((card) => {
-              const p = state.flashcards[card.id];
-              return p !== undefined && p.repetitions > 0 && !p.needsReview;
-            }).length;
-            const subjectPct =
-              subjectTotal > 0
-                ? Math.round(
-                    ((lessonsDone + mcqsMastered + subjectCardsMastered) /
-                      subjectTotal) *
-                      100
-                  )
-                : 0;
-
-            return (
-              <Link
-                key={subject.meta.id}
-                to={`/subject/${subject.meta.id}`}
-                className={`studio-deck-card group flex flex-col justify-between p-5 focus-visible:outline-none focus-visible:ring-2 ${theme.ring} ${theme.deckBorder}`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${theme.iconBox}`}
-                      >
-                        <SubjectIcon subjectId={subject.meta.id} className="h-6 w-6" />
-                      </span>
-                      <div>
+              return (
+                <Link
+                  key={subject.meta.id}
+                  to={`/subject/${subject.meta.id}`}
+                  className={`studio-deck-card group flex flex-col justify-between p-5 focus-visible:outline-none focus-visible:ring-2 ${theme.ring} ${theme.deckBorder}`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3">
                         <span
-                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-extrabold ${theme.badge}`}
+                          className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${theme.iconBox}`}
                         >
-                          {subject.meta.shortCode}
+                          <SubjectIcon subjectId={subject.meta.id} className="h-6 w-6" />
                         </span>
-                        <h2 className="mt-1 text-base font-extrabold tracking-tight text-[#1A152E] dark:text-[#F8FAFC]">
-                          {subject.meta.name}
-                        </h2>
+                        <div>
+                          <span
+                            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-extrabold ${theme.badge}`}
+                          >
+                            {subject.meta.shortCode}
+                          </span>
+                          <h2 className="mt-1 text-base font-extrabold tracking-tight text-[#1A152E] dark:text-[#F8FAFC]">
+                            {subject.meta.name}
+                          </h2>
+                        </div>
                       </div>
+
+                      <span className="text-xs font-extrabold tabular-nums text-[#5B5475] dark:text-[#A59EC4]">
+                        {subjectPct}%
+                      </span>
                     </div>
 
-                    <span className="text-xs font-extrabold tabular-nums text-[#5B5475] dark:text-[#A59EC4]">
-                      {subjectPct}%
-                    </span>
-                  </div>
-
-                  {/* Quiz-first punchy chips */}
-                  <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center rounded-full bg-[#7C3AED]/10 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
-                      {remainingCases > 0
-                        ? `${remainingCases} quiz cases left`
-                        : `${subject.mcqs.length} cases mastered`}
-                    </span>
-                    <span className="inline-flex items-center rounded-full bg-[#F7F6FB] px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#5B5475] dark:bg-[#110E1B] dark:text-[#A59EC4]">
-                      {dueInSubject} cards due
-                    </span>
-                    {weakInSubject > 0 && (
-                      <span className="inline-flex items-center rounded-full bg-[#F43F5E]/15 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#F43F5E] dark:text-[#FB7185]">
-                        {weakInSubject} weak spot{weakInSubject === 1 ? '' : 's'}
+                    {/* Quiz-first punchy chips */}
+                    <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                      <span className="inline-flex items-center rounded-full bg-[#7C3AED]/10 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
+                        {remainingCases > 0
+                          ? isReserveRemaining
+                            ? `${remainingCases} reserve case${remainingCases === 1 ? '' : 's'} left`
+                            : `${remainingCases} fresh case${remainingCases === 1 ? '' : 's'} left`
+                          : 'All cases answered'}
                       </span>
-                    )}
+                      <span className="inline-flex items-center rounded-full bg-[#F7F6FB] px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#5B5475] dark:bg-[#110E1B] dark:text-[#A59EC4]">
+                        {dueInSubject} cards due
+                      </span>
+                      {weakInSubject > 0 && (
+                        <span className="inline-flex items-center rounded-full bg-[#F43F5E]/15 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#F43F5E] dark:text-[#FB7185]">
+                          {weakInSubject} weak spot{weakInSubject === 1 ? '' : 's'}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                <div className="mt-4 space-y-2.5">
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E5E0F5] dark:bg-[#2E254B]">
+                  <div className="mt-4 space-y-2.5">
                     <div
-                      className={`h-full rounded-full transition-all duration-300 ${theme.progressFill}`}
-                      style={{ width: `${subjectPct}%` }}
-                    />
-                  </div>
+                      role="progressbar"
+                      aria-label={`${subject.meta.name} progress`}
+                      aria-valuenow={subjectPct}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      className="h-2.5 w-full overflow-hidden rounded-full bg-[#E5E0F5] dark:bg-[#2E254B]"
+                    >
+                      <div
+                        className={`h-full rounded-full transition-all duration-300 ${theme.progressFill}`}
+                        style={{ width: `${subjectPct}%` }}
+                      />
+                    </div>
 
-                  <div className="flex items-center justify-between text-xs font-bold tabular-nums text-[#5B5475] dark:text-[#A59EC4]">
-                    <span className="text-[#1A152E] dark:text-[#F8FAFC]">
-                      {mcqsMastered}/{subject.mcqs.length} cases
-                    </span>
-                    <span>
-                      {lessonsDone}/{subject.lessons.length} lessons
-                    </span>
+                    <div className="flex items-center justify-between text-xs font-bold tabular-nums text-[#5B5475] dark:text-[#A59EC4]">
+                      <span className="text-[#1A152E] dark:text-[#F8FAFC]">
+                        {mcqsMastered}/{subject.mcqs.length} cases
+                      </span>
+                      <span>
+                        {lessonsDone}/{subject.lessons.length} lessons
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            );
-          })}
+                </Link>
+              );
+            }
+          )}
         </div>
       </section>
     </div>

@@ -1,0 +1,77 @@
+.mcq-answer-sparks {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-answer-feedback='correct'] > button {
+    animation: mcq-correct-rebound 420ms ease-out;
+  }
+
+  [data-answer-feedback='incorrect'] > button {
+    animation: mcq-incorrect-nudge 300ms ease-out;
+  }
+
+  [data-answer-feedback='correct'] .mcq-answer-check {
+    animation: mcq-check-pop 440ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .mcq-answer-sparks {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .mcq-answer-sparks > span {
+    position: absolute;
+    top: calc(50% - 2px);
+    left: calc(50% - 2px);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: mcq-spark-burst 540ms ease-out both;
+  }
+
+  .mcq-answer-sparks > span:nth-child(1) { --spark-angle: -16deg; }
+  .mcq-answer-sparks > span:nth-child(2) { --spark-angle: 48deg; }
+  .mcq-answer-sparks > span:nth-child(3) { --spark-angle: 116deg; }
+  .mcq-answer-sparks > span:nth-child(4) { --spark-angle: 173deg; }
+  .mcq-answer-sparks > span:nth-child(5) { --spark-angle: 231deg; }
+  .mcq-answer-sparks > span:nth-child(6) { --spark-angle: 293deg; }
+
+  .mcq-answer-sparks > span:nth-child(even) {
+    color: #8b5cf6;
+  }
+
+  @keyframes mcq-correct-rebound {
+    0% { transform: scale(0.99); }
+    45% { transform: scale(1.008); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes mcq-check-pop {
+    0% { transform: scale(0.65); }
+    55% { transform: scale(1.26); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes mcq-incorrect-nudge {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    55% { transform: translateX(3px); }
+    80% { transform: translateX(-1px); }
+  }
+
+  @keyframes mcq-spark-burst {
+    0% {
+      opacity: 0;
+      transform: rotate(var(--spark-angle)) translateX(7px) scale(0.65);
+    }
+    28% { opacity: 1; }
+    100% {
+      opacity: 0;
+      transform: rotate(var(--spark-angle)) translateX(21px) scale(0.35);
+    }
+  }
+}

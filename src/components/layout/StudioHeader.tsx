@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Database,
+  Download,
   FlaskConical,
   Moon,
   Pause,
@@ -24,18 +24,17 @@ function formatClock(totalSeconds: number): string {
 }
 
 /**
- * Clean persistent Gizmo studio top bar: brand mark, tactile Pomodoro timer, Backup modal trigger, and theme toggle.
+ * Clean persistent Gizmo studio top bar: brand mark, tactile Pomodoro timer, Backup modal, and theme toggle.
  */
 export function StudioHeader() {
-  const { state, toggleTheme, awardXp, incrementPomodoro } = useStudy();
-  const [isBackupOpen, setIsBackupOpen] = useState<boolean>(false);
+  const { state, toggleTheme, incrementPomodoro } = useStudy();
   const [showFocusToast, setShowFocusToast] = useState<boolean>(false);
+  const [isBackupOpen, setIsBackupOpen] = useState<boolean>(false);
 
   const handleFocusComplete = useCallback(() => {
-    incrementPomodoro();
-    awardXp(25);
+    incrementPomodoro(25);
     setShowFocusToast(true);
-  }, [awardXp, incrementPomodoro]);
+  }, [incrementPomodoro]);
 
   const {
     mode,
@@ -68,7 +67,7 @@ export function StudioHeader() {
             </span>
             <span className="flex flex-col leading-tight">
               <span className="text-sm font-extrabold tracking-tight text-[#1A152E] dark:text-[#F8FAFC] sm:text-base">
-                MedTech Studio
+                Clinrecall
               </span>
               <span className="text-[11px] font-semibold text-[#5B5475] dark:text-[#A59EC4]">
                 Finals Active Recall
@@ -76,7 +75,7 @@ export function StudioHeader() {
             </span>
           </Link>
 
-          {/* Pomodoro + Backup + Theme */}
+          {/* Pomodoro + Theme */}
           <div className="flex flex-wrap items-center gap-2">
             {/* Compact Tactile Pomodoro Widget */}
             <div
@@ -155,15 +154,15 @@ export function StudioHeader() {
               </button>
             </div>
 
-            {/* Backup Modal Trigger */}
+            {/* Backup & Restore Trigger */}
             <button
               type="button"
               onClick={() => setIsBackupOpen(true)}
-              aria-label="Open backup and restore modal"
-              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-b-4 border-[#E5E0F5] bg-white px-3 py-1.5 text-xs font-bold text-[#1A152E] transition-all hover:bg-[#F7F6FB] active:translate-y-[2px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC] dark:hover:bg-[#241D38]"
+              aria-label="Backup & restore progress"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border-2 border-b-4 border-[#E5E0F5] bg-white px-3 text-xs font-bold text-[#1A152E] transition-all hover:bg-[#F7F6FB] active:translate-y-[2px] active:border-b-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#1B162B] dark:text-[#F8FAFC] dark:hover:bg-[#241D38]"
             >
-              <Database className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#A78BFA]" aria-hidden="true" />
-              <span>Backup</span>
+              <Download className="h-3.5 w-3.5 text-[#7C3AED] dark:text-[#C4B5FD]" aria-hidden="true" />
+              <span className="hidden sm:inline">Backup</span>
             </button>
 
             {/* Theme Toggle */}
@@ -186,6 +185,8 @@ export function StudioHeader() {
           </div>
         </div>
       </header>
+
+      <BackupModal isOpen={isBackupOpen} onClose={() => setIsBackupOpen(false)} />
 
       {/* Focus completion celebration toast */}
       {showFocusToast && (
@@ -213,7 +214,6 @@ export function StudioHeader() {
         </div>
       )}
 
-      <BackupModal isOpen={isBackupOpen} onClose={() => setIsBackupOpen(false)} />
     </>
   );
 }

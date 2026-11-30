@@ -1,26 +1,31 @@
 import type {
   CaseMCQ,
-  Flashcard,
-  FlashcardProgress,
   MCQProgress,
   StudyState,
   SubjectMeta,
   SubjectModule,
 } from '../data/types';
+import { RESERVE_CASES } from '../data/subjects/reserve-cases';
+import { LAB_SHIFT_CASES } from '../data/subjects/lab-shift-cases';
 
-export type WeakSpotItem =
-  | {
-      kind: 'mcq';
-      mcq: CaseMCQ;
-      subject: SubjectMeta;
-      progress: MCQProgress;
-    }
-  | {
-      kind: 'flashcard';
-      card: Flashcard;
-      subject: SubjectMeta;
-      progress: FlashcardProgress;
-    };
+const labShiftMcqs = LAB_SHIFT_CASES.map(({ mcq }) => mcq);
+const subjectMcqPoolCache = new WeakMap<SubjectModule, readonly CaseMCQ[]>();
+
+function getSubjectCasePool(subject: SubjectModule): readonly CaseMCQ[] {
+  const cached = subjectMcqPoolCache.get(subject);
+  if (cached) return cached;
+
+  const extraCases = subject.meta.id === 'clinical-microscopy' ? labShiftMcqs : [];
+  const pool = [...subject.mcqs, ...RESERVE_CASES[subject.meta.id], ...extraCases];
+  subjectMcqPoolCache.set(subject, pool);
+  return pool;
+}
+
+export interface WeakSpotItem {
+  mcq: CaseMCQ;
+  subject: SubjectMeta;
+  progress: MCQProgress;
+}
 
 /**
  * Updates MCQ mastery progress.
@@ -70,7 +75,7 @@ export function recordMcqAttempt(
 }
 
 /**
- * Collects all active weak-spot MCQs and `needsReview` flashcards across subjects.
+ * Collects missed cases still in recovery across subjects.
  */
 export function getWeakSpotItems(
   subjects: SubjectModule[],
@@ -79,24 +84,11 @@ export function getWeakSpotItems(
   const items: WeakSpotItem[] = [];
 
   for (const subject of subjects) {
-    for (const mcq of subject.mcqs) {
+    for (const mcq of getSubjectCasePool(subject)) {
       const progress = state.mcqs[mcq.id];
       if (progress !== undefined && progress.weakStreak !== null) {
         items.push({
-          kind: 'mcq',
           mcq,
-          subject: subject.meta,
-          progress,
-        });
-      }
-    }
-
-    for (const card of subject.flashcards) {
-      const progress = state.flashcards[card.id];
-      if (progress !== undefined && progress.needsReview) {
-        items.push({
-          kind: 'flashcard',
-          card,
           subject: subject.meta,
           progress,
         });

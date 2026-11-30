@@ -1,8 +1,9 @@
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../../App';
 import { clinicalChemistrySubject } from '../../data/subjects/clinical-chemistry';
+import { getLocalStudyDay } from '../../lib/dailyCases';
 import { scheduleFlashcard } from '../../lib/srs';
 import {
   createDefaultState,
@@ -12,44 +13,6 @@ import {
 } from '../../lib/storage';
 import { recordMcqAttempt } from '../../lib/weakSpots';
 
-function ensureLocalStorage(): Storage {
-  const existing = window.localStorage;
-  if (existing && typeof existing.getItem === 'function') {
-    return existing;
-  }
-  const store = new Map<string, string>();
-  const memoryStorage: Storage = {
-    get length() {
-      return store.size;
-    },
-    clear() {
-      store.clear();
-    },
-    getItem(key: string) {
-      return store.get(key) ?? null;
-    },
-    key(index: number) {
-      return Array.from(store.keys())[index] ?? null;
-    },
-    removeItem(key: string) {
-      store.delete(key);
-    },
-    setItem(key: string, value: string) {
-      store.set(key, String(value));
-    },
-  };
-  Object.defineProperty(window, 'localStorage', {
-    value: memoryStorage,
-    configurable: true,
-    writable: true,
-  });
-  return memoryStorage;
-}
-
-beforeAll(() => {
-  ensureLocalStorage();
-});
-
 beforeEach(() => {
   window.localStorage.clear();
   document.documentElement.classList.remove('dark');
@@ -57,7 +20,8 @@ beforeEach(() => {
 });
 
 describe('MedTech Finals Studio Integration', () => {
-  it('renders clean Gizmo header, compact Daily Goal bar, and tactile 5-subject deck grid without AI hero clutter', () => {
+  it('renders clean Gizmo header with Backup button, compact Daily Goal bar, and tactile 6-subject deck grid without AI hero clutter', () => {
+    const today = getLocalStudyDay();
     const seeded = createDefaultState();
     const targetMcq = clinicalChemistrySubject.mcqs[0]!;
     const targetCard = clinicalChemistrySubject.flashcards[0]!;
@@ -68,10 +32,15 @@ describe('MedTech Finals Studio Integration', () => {
       needsReview: true,
     };
     seeded.xp = 120;
+    seeded.dailyXp = 45;
+    seeded.dailyXpDay = today;
+    seeded.streakDays = 3;
+    seeded.lastActiveDay = today;
     saveStudyState(seeded);
 
     render(<App />);
 
+    expect(screen.getByRole('button', { name: /backup/i })).toBeInTheDocument();
     expect(screen.getByText('Clinical Chemistry 1')).toBeInTheDocument();
     expect(screen.getByText('Hematology 1')).toBeInTheDocument();
     expect(screen.getByText('Clinical Microscopy')).toBeInTheDocument();
@@ -83,13 +52,27 @@ describe('MedTech Finals Studio Integration', () => {
     expect(screen.queryByText(/ready for clinical lab mastery/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/3rd-year medtech finals workbench/i)).not.toBeInTheDocument();
     expect(screen.getByText(/daily goal/i)).toBeInTheDocument();
-    expect(screen.getByTestId('dashboard-streak')).toHaveTextContent('1 streak');
-    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (72)');
+    expect(screen.getByTestId('dashboard-streak')).toHaveTextContent('3 streak');
+    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (71)');
     expect(screen.getByTestId('dashboard-quiz-action')).toHaveClass('btn-tactile-primary');
-    expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Due Cards (59)');
-    expect(screen.getByTestId('dashboard-weak-action')).toHaveTextContent('Weak Spots (2)');
+    expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Optional Flashcards (59 due)');
+    expect(screen.getByTestId('dashboard-weak-action')).toHaveTextContent('Weak Spots (1)');
     expect(screen.getByRole('link', { name: /clinical chemistry 1/i })).toHaveClass('studio-deck-card', 'border-b-amber-500');
-    expect(screen.getByTitle('Total Studio XP')).toHaveTextContent('120 / 100 XP');
+    expect(screen.getByTitle('Total Studio XP: 120 XP')).toHaveTextContent('45 / 100 XP');
+  });
+
+  it('reaches full subject progress without studying flashcards and labels remaining reserve cases clearly', () => {
+    const seeded = createDefaultState();
+    seeded.completedLessons = clinicalChemistrySubject.lessons.map(({ id }) => id);
+    for (const { id } of clinicalChemistrySubject.mcqs) {
+      seeded.mcqs[id] = recordMcqAttempt(undefined, true);
+    }
+    saveStudyState(seeded);
+    render(<App />);
+
+    expect(screen.getByRole('progressbar', { name: 'Clinical Chemistry 1 progress' }))
+      .toHaveAttribute('aria-valuenow', '100');
+    expect(screen.getByText(/2 reserve cases left/i)).toBeInTheDocument();
   });
 
   it('toggles dark mode on document.documentElement and persists theme to localStorage', async () => {
@@ -111,11 +94,11 @@ describe('MedTech Finals Studio Integration', () => {
     expect(loadStudyState().theme).toBe('light');
   });
 
-  it('renders "Subject not found" with a link back to #/ for unknown subject routes', () => {
+  it('renders "Subject not found" with a link back to #/ for unknown subject routes', async () => {
     window.location.hash = '#/subject/unknown-id';
     render(<App />);
 
-    expect(screen.getByText(/subject not found/i)).toBeInTheDocument();
+    expect(await screen.findByText(/subject not found/i)).toBeInTheDocument();
     const backLink = screen.getByRole('link', { name: /back to dashboard/i });
     expect(backLink).toHaveAttribute('href', '#/');
   });
@@ -125,35 +108,36 @@ describe('MedTech Finals Studio Integration', () => {
     render(<App />);
 
     await user.click(screen.getByTestId('dashboard-quiz-action'));
-    expect(screen.getByText(/global case quiz/i)).toBeInTheDocument();
+    expect(await screen.findByText(/global case quiz/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
     await user.click(screen.getByTestId('dashboard-due-action'));
-    expect(screen.getByText(/global due flashcards/i)).toBeInTheDocument();
+    expect(await screen.findByText(/global due flashcards/i)).toBeInTheDocument();
+    expect(screen.getByText(/across all 6 subjects/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
     await user.click(screen.getByTestId('dashboard-weak-action'));
-    expect(screen.getByText(/global weak spots drill/i)).toBeInTheDocument();
+    expect(await screen.findByText(/global weak spots drill/i)).toBeInTheDocument();
 
     await user.click(screen.getAllByRole('link', { name: /back to dashboard/i })[0]!);
     await user.click(screen.getByRole('link', { name: /clinical chemistry 1/i }));
 
-    const mcqsTab = screen.getByRole('tab', { name: /case mcqs/i });
+    const mcqsTab = await screen.findByRole('tab', { name: /case mcqs/i });
     expect(mcqsTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tab', { name: /lessons/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /flashcards/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /weak spots/i })).toBeInTheDocument();
   });
 
-  it('BackupModal rejects malformed JSON with inline error and applies valid backup only after confirmation', async () => {
+  it('BackupModal opens from StudioHeader, rejects malformed JSON with inline error, and applies valid backup only after confirmation', async () => {
     const user = userEvent.setup();
     const initial = createDefaultState();
     initial.xp = 40;
     saveStudyState(initial);
 
     render(<App />);
-
     await user.click(screen.getByRole('button', { name: /backup/i }));
+
     const dialog = screen.getByRole('dialog', { name: /backup/i });
     expect(dialog).toBeInTheDocument();
 

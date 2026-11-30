@@ -7,11 +7,15 @@ import type {
   SubjectMeta,
 } from '../../data/types';
 import { SUBJECT_THEMES } from '../../lib/theme';
+import { CASE_HINTS } from '../../data/subjects/case-hints';
+import { useQuestionHints, type QuestionHint } from '../../hooks/useQuestionHints';
 import { useStudy } from '../../store/StudyContext';
 import { CompletionCelebration } from './CompletionCelebration';
 import { StudyStageHeader } from './FlashcardDeck';
 import { LabMascot } from './LabMascot';
+import { HintButton } from './HintButton';
 import { shouldIgnoreGlobalShortcut } from './studyShortcuts';
+import './mcqAnswerFeedback.css';
 
 export interface CaseMcqItem {
   mcq: CaseMCQ;
@@ -21,6 +25,7 @@ export interface CaseMcqItem {
 export interface CaseMcqRunnerProps {
   items: CaseMcqItem[];
   title: string;
+  completionAction?: { label: string; onClick: () => void } | null;
 }
 
 const FLAG_STYLES: Record<NonNullable<LabValueItem['flag']>, string> = {
@@ -47,8 +52,8 @@ export function LabValuesTable({ labValues }: { labValues: LabValueItem[] }) {
           </tr>
         </thead>
         <tbody className="divide-y divide-[#E5E0F5] dark:divide-[#2E254B]">
-          {labValues.map((item) => (
-            <tr key={`${item.label}-${item.value}`}>
+          {labValues.map((item, idx) => (
+            <tr key={`${item.label}-${item.value}-${idx}`}>
               <td className="px-4 py-2.5 font-semibold text-[#1A152E] dark:text-[#F8FAFC]">
                 {item.label}
               </td>
@@ -85,6 +90,8 @@ export interface McqQuestionCardProps {
   actionLabel: string;
   onAdvance: () => void;
   statusBadge?: ReactNode;
+  afterAnswer?: ReactNode;
+  hint: QuestionHint;
 }
 
 /**
@@ -98,6 +105,8 @@ export function McqQuestionCard({
   actionLabel,
   onAdvance,
   statusBadge,
+  afterAnswer,
+  hint,
 }: McqQuestionCardProps) {
   const theme = SUBJECT_THEMES[subject.accent];
   const isAnswered = selectedOptionId !== null;
@@ -159,6 +168,8 @@ export function McqQuestionCard({
         {mcq.question}
       </h3>
 
+      {!isAnswered && <HintButton hint={hint} clue={CASE_HINTS[mcq.id] ?? 'Identify the finding that most directly distinguishes two plausible choices.'} />}
+
       {/* Options with immediate 4-option rationales after answering */}
       <div className="space-y-3">
         {mcq.options.map((option) => {
@@ -182,6 +193,7 @@ export function McqQuestionCard({
           return (
             <div
               key={option.id}
+              data-answer-feedback={isSelected ? (option.isCorrect ? 'correct' : 'incorrect') : undefined}
               className={`rounded-2xl border-2 transition-colors ${optionStyle}`}
             >
               <button
@@ -205,10 +217,19 @@ export function McqQuestionCard({
                   {option.text}
                 </span>
                 {isAnswered && option.isCorrect && (
-                  <CheckCircle2
-                    className="mt-0.5 h-5 w-5 shrink-0 text-[#10B981]"
-                    aria-label="Correct option"
-                  />
+                  <span className="relative mt-0.5 h-5 w-5 shrink-0 text-[#10B981] dark:text-[#34D399]">
+                    <CheckCircle2 className="mcq-answer-check h-full w-full" aria-label="Correct option" />
+                    {isSelected && (
+                      <span className="mcq-answer-sparks" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                      </span>
+                    )}
+                  </span>
                 )}
                 {isAnswered && isSelected && !option.isCorrect && (
                   <XCircle
@@ -242,6 +263,8 @@ export function McqQuestionCard({
           );
         })}
       </div>
+
+      {isAnswered && afterAnswer}
 
       {/* Feedback banner + advance button */}
       {isAnswered && chosenOption && (
@@ -292,8 +315,8 @@ export function McqQuestionCard({
 /**
  * Clinical case MCQ runner with lab panels, immediate 4-option rationales, combo/XP tracking, and celebration.
  */
-export function CaseMcqRunner({ items, title }: CaseMcqRunnerProps) {
-  const { state, submitMcqAttempt, awardXp } = useStudy();
+export function CaseMcqRunner({ items, title, completionAction }: CaseMcqRunnerProps) {
+  const { state, submitMcqAttempt } = useStudy();
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [selectedOptionId, setSelectedOptionId] = useState<MCQOption['id'] | null>(null);
   const [correctCount, setCorrectCount] = useState<number>(0);
@@ -301,6 +324,7 @@ export function CaseMcqRunner({ items, title }: CaseMcqRunnerProps) {
   const [bestCombo, setBestCombo] = useState<number>(0);
   const [sessionXp, setSessionXp] = useState<number>(0);
   const [isFinished, setIsFinished] = useState<boolean>(false);
+  const { forQuestion, reset: resetHints } = useQuestionHints(items.length);
 
   const quizSignature = `${title}::${items.map((item) => item.mcq.id).join('|')}`;
   const prevSignatureRef = useRef<string>(quizSignature);
@@ -315,8 +339,9 @@ export function CaseMcqRunner({ items, title }: CaseMcqRunnerProps) {
       setBestCombo(0);
       setSessionXp(0);
       setIsFinished(false);
+      resetHints();
     }
-  }, [quizSignature]);
+  }, [quizSignature, resetHints]);
 
   const handleRestart = useCallback(() => {
     setCurrentIndex(0);
@@ -326,7 +351,8 @@ export function CaseMcqRunner({ items, title }: CaseMcqRunnerProps) {
     setBestCombo(0);
     setSessionXp(0);
     setIsFinished(false);
-  }, []);
+    resetHints();
+  }, [resetHints]);
 
   const currentItem = items[currentIndex];
 
@@ -334,11 +360,9 @@ export function CaseMcqRunner({ items, title }: CaseMcqRunnerProps) {
     (option: MCQOption) => {
       if (!currentItem || selectedOptionId !== null) return;
 
-      setSelectedOptionId(option.id);
-      submitMcqAttempt(currentItem.mcq.id, option.isCorrect);
-
       const xpGain = option.isCorrect ? 15 : 5;
-      awardXp(xpGain);
+      setSelectedOptionId(option.id);
+      submitMcqAttempt(currentItem.mcq.id, option.isCorrect, xpGain);
       setSessionXp((prev) => prev + xpGain);
 
       if (option.isCorrect) {
@@ -352,7 +376,7 @@ export function CaseMcqRunner({ items, title }: CaseMcqRunnerProps) {
         setCombo(0);
       }
     },
-    [awardXp, currentItem, selectedOptionId, submitMcqAttempt]
+    [currentItem, selectedOptionId, submitMcqAttempt]
   );
 
   const handleAdvance = useCallback(() => {
@@ -380,14 +404,17 @@ export function CaseMcqRunner({ items, title }: CaseMcqRunnerProps) {
     return (
       <CompletionCelebration
         title="Quiz Complete!"
-        subtitle={`You completed ${title} with ${accuracy}% diagnostic accuracy.`}
+        subtitle={completionAction === null
+          ? `You scored ${accuracy}% and have answered every main and reserve case in this quiz.`
+          : `You completed ${title} with ${accuracy}% diagnostic accuracy.`}
         stats={[
           { label: 'Score', value: `${correctCount}/${items.length}` },
           { label: 'Accuracy', value: `${accuracy}%` },
           { label: 'Session XP', value: `+${sessionXp} XP` },
           { label: 'Best Combo', value: `${bestCombo}x` },
         ]}
-        onRestart={handleRestart}
+        onRestart={completionAction === undefined ? handleRestart : completionAction?.onClick}
+        restartLabel={completionAction?.label}
         backToDashboard={true}
       />
     );
@@ -407,6 +434,7 @@ export function CaseMcqRunner({ items, title }: CaseMcqRunnerProps) {
 
       <McqQuestionCard
         mcq={currentItem.mcq}
+        hint={forQuestion(currentItem.mcq.id)}
         subject={currentItem.subject}
         selectedOptionId={selectedOptionId}
         onSelectOption={handleSelectOption}

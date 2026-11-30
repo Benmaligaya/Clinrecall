@@ -1,4 +1,4 @@
-name: Deploy MedTech Finals Studio to GitHub Pages
+name: Deploy Clinrecall to GitHub Pages
 
 on:
   push:

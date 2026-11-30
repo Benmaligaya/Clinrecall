@@ -145,41 +145,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-01',
       lessonId: 'up-sputum-bal-sweat',
       vignette:
-        'A 62-year-old man with chronic alcohol use disorder presents with fever, pleuritic chest pain, and thick, gelatinous, brick-red "currant-jelly" sputum. A 24-hour sputum specimen does not separate into three layers, and Gram stain shows encapsulated Gram-negative rods.',
+        'A 62-year-old man with chronic alcohol use disorder presents with fever and thick, gelatinous, brick-red "currant-jelly" sputum. Sputum Gram stain shows encapsulated Gram-negative rods with >25 WBCs/LPF and <10 squamous epithelial cells/LPF.',
       labValues: [
         { label: 'Sputum Appearance', value: 'Thick, mucoid, currant-jelly', refRange: 'Clear/thin mucoid', flag: 'H' },
         { label: 'Sputum WBCs', value: '>25 /LPF', refRange: '<10 /LPF', flag: 'H' },
         { label: 'Squamous Epithelial Cells', value: '<10 /LPF', refRange: '<10 /LPF', flag: 'N' },
       ],
-      question: 'Which organism and sputum pattern are most consistent with this presentation?',
+      question: 'Which organism or condition best matches this sputum presentation?',
       options: [
         {
           id: 'A',
-          text: 'Klebsiella pneumoniae necrotizing lobar pneumonia',
+          text: 'Klebsiella pneumoniae pneumonia',
           isCorrect: true,
           rationale:
-            'Thick, mucoid, bloody "currant-jelly" sputum with <10 squamous epithelial cells/LPF (valid lower-respiratory sample) and encapsulated Gram-negative bacilli is classic for Klebsiella pneumoniae.',
+            'Thick, bloody "currant-jelly" sputum with encapsulated Gram-negative rods in an acceptable lower-airway sample is classic for Klebsiella pneumoniae.',
         },
         {
           id: 'B',
-          text: 'Pseudomonas aeruginosa airway colonization',
+          text: 'Pseudomonas aeruginosa airway infection',
           isCorrect: false,
           rationale:
-            'Pseudomonas aeruginosa classically produces bright green sputum due to pyocyanin and pyoverdin pigments rather than currant-jelly sputum.',
+            'Pseudomonas aeruginosa classically produces bright green sputum from pyocyanin and pyoverdin pigments.',
         },
         {
           id: 'C',
-          text: 'Congestive heart failure with pulmonary edema',
+          text: 'Congestive heart failure (pulmonary congestion)',
           isCorrect: false,
           rationale:
-            'Congestive heart failure produces rusty sputum WITHOUT pus (containing hemosiderin-laden heart failure macrophages) rather than purulent currant-jelly sputum.',
+            'Congestive heart failure produces rusty sputum WITHOUT pus (containing hemosiderin-laden heart failure cells), not purulent currant-jelly sputum.',
         },
         {
           id: 'D',
           text: 'Ruptured amebic liver abscess (Entamoeba histolytica)',
           isCorrect: false,
           rationale:
-            'An amebic abscess rupturing into a bronchus yields anchovy-sauce or chocolate-brown sputum rather than gelatinous red currant-jelly mucoid sputum.',
+            'A ruptured amebic liver abscess produces chocolate-brown "anchovy-sauce" sputum rather than mucoid red currant-jelly sputum.',
         },
       ],
     },
@@ -187,41 +187,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-02',
       lessonId: 'up-sputum-bal-sweat',
       vignette:
-        'A 29-year-old woman with poorly controlled bronchial asthma submits a first-morning induced sputum sample during an acute wheezing episode. Wet-mount microscopy reveals coiled mucinous threads, clusters of ciliated epithelial cells, colorless hexagonal needle-like crystals, and spherical lipid-like globules.',
+        'A 29-year-old woman with acute bronchial asthma submits an induced sputum specimen. Wet-mount microscopy shows coiled mucus threads, clusters of ciliated epithelial cells, and colorless hexagonal needle-like crystals alongside abundant eosinophils.',
       labValues: [
         { label: 'Sputum Eosinophils', value: 'Markedly increased', refRange: 'Rare', flag: 'H' },
         { label: 'Prussian Blue Stain', value: 'Negative', refRange: 'Negative', flag: 'N' },
         { label: 'Blood Eosinophils', value: '12%', refRange: '1–4%', flag: 'H' },
       ],
-      question: 'Which statement accurately identifies the sputum microscopic elements and a classic diagnostic pitfall?',
+      question: 'Which triad of microscopic structures matches these asthma sputum findings?',
       options: [
         {
           id: 'A',
-          text: 'Dittrich’s plugs derived from degenerated neutrophils; carbon-laden macrophages mimic Pneumocystis',
+          text: 'Dittrich’s plugs, carbon-laden macrophages, and fungal hyphae',
           isCorrect: false,
           rationale:
-            'Dittrich’s plugs are macroscopic foul-smelling cheesy masses seen in bronchiectasis/putrid abscess, not the microscopic asthma findings described here, and carbon macrophages mark anthracosis.',
+            'Dittrich’s plugs are foul-smelling cheesy masses seen in bronchiectasis/lung abscess, and carbon-laden macrophages reflect smoke or dust exposure (anthracosis).',
         },
         {
           id: 'B',
-          text: 'Charcot-Leyden crystals (eosinophils), Creola bodies, and Curschmann’s spirals; myelin globules may be mistaken for Blastomyces',
+          text: 'Curschmann’s spirals (coiled mucus), Creola bodies (ciliated epithelial clusters), and Charcot-Leyden crystals (eosinophils)',
           isCorrect: true,
           rationale:
-            'Bronchial asthma characteristically produces eosinophil-derived Charcot-Leyden crystals, ciliated epithelial Creola bodies, and coiled mucus Curschmann’s spirals; benign myelin globules closely resemble Blastomyces dermatitidis.',
+            'Allergic asthma classically produces coiled mucus Curschmann’s spirals, exfoliated ciliated epithelial Creola bodies, and eosinophil-derived hexagonal needle Charcot-Leyden crystals.',
         },
         {
           id: 'C',
-          text: 'Pneumoliths from calcified granulomas; heart failure cells mimic ASH migrating larvae',
+          text: 'Pneumoliths (lung stones), heart failure cells, and helminth larvae',
           isCorrect: false,
           rationale:
-            'Pneumoliths are macroscopic calcified lung stones (TB/histoplasmosis), and Prussian blue-positive heart failure cells are hemosiderin-laden macrophages unrelated to helminth ASH larvae.',
+            'Pneumoliths are calcified fragments from TB/histoplasmosis, and Prussian blue-positive heart failure cells indicate congestive heart failure.',
         },
         {
           id: 'D',
-          text: 'Three-layer sputum formation; Creola bodies indicate acute bacterial lobar pneumonia',
+          text: 'Myelin globules, squamous epithelial cells, and Blastomyces budding yeast',
           isCorrect: false,
           rationale:
-            'Three-layer sputum sedimentation occurs on 24-hour standing in bronchiectasis/gangrene, while Creola bodies are exfoliated ciliated epithelial clusters typical of asthma.',
+            'Benign myelin globules can mimic Blastomyces yeast, but neither explains the coiled mucus threads, ciliated clusters, and eosinophil crystals seen here.',
         },
       ],
     },
@@ -229,41 +229,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-03',
       lessonId: 'up-sputum-bal-sweat',
       vignette:
-        'A 37-year-old immunocompromised man with fever, dry cough, and bilateral ground-glass opacities undergoes bronchoalveolar lavage (BAL) because routine expectorated sputum was non-diagnostic. A comparative normal BAL differential is reviewed alongside special fungal stains.',
+        'A 37-year-old immunocompromised man with fever and dry cough undergoes bronchoalveolar lavage (BAL). Gomori methenamine silver (GMS) staining of the BAL fluid reveals cup-shaped cysts within a foamy alveolar exudate.',
       labValues: [
-        { label: 'Normal BAL Macrophages', value: '56–80%', refRange: '56–80%', flag: 'N' },
-        { label: 'Patient BAL GMS Stain', value: 'Cup-shaped cysts in foamy exudate', refRange: 'Negative', flag: 'H' },
-        { label: 'BAL Lymphocytes', value: '28%', refRange: '1–15%', flag: 'H' },
+        { label: 'BAL GMS Stain', value: 'Cup-shaped cysts in foamy exudate', refRange: 'Negative', flag: 'H' },
+        { label: 'BAL Lymphocytes', value: '28%', refRange: '1–15% (normal BAL)', flag: 'H' },
+        { label: 'BAL Neutrophils', value: '2%', refRange: '<3% (normal BAL)', flag: 'N' },
       ],
-      question: 'What cell normally predominates in BAL fluid, and which pathogen is confirmed by the GMS-positive cysts?',
+      question: 'Which cell normally predominates (56–80%) in BAL fluid, and which pathogen is confirmed by the GMS stain?',
       options: [
         {
           id: 'A',
-          text: 'Neutrophils (56–80%); Klebsiella pneumoniae',
+          text: 'Neutrophils; Klebsiella pneumoniae',
           isCorrect: false,
           rationale:
-            'Neutrophils normally make up <3% of BAL cells, and Klebsiella is a bacterial rod diagnosed by Gram stain/culture rather than GMS-positive cysts.',
+            'Neutrophils make up <3% of normal BAL cells, and Klebsiella is a Gram-negative bacterium rather than a GMS-positive cyst-forming organism.',
         },
         {
           id: 'B',
-          text: 'Lymphocytes (56–80%); Ascaris lumbricoides (ASH) larvae',
+          text: 'Lymphocytes; Ascaris lumbricoides larvae',
           isCorrect: false,
           rationale:
-            'Lymphocytes represent 1–15% of normal BAL cells, and ASH larvae are large helminth larvae seen on wet mounts rather than small GMS-stained cysts.',
+            'Lymphocytes represent only 1–15% of normal BAL cells, and helminth larvae are seen on wet mounts rather than as GMS-stained cysts.',
         },
         {
           id: 'C',
-          text: 'Alveolar macrophages (56–80%); Pneumocystis jiroveci',
+          text: 'Alveolar macrophages; Pneumocystis jiroveci',
           isCorrect: true,
           rationale:
-            'Alveolar macrophages normally predominate at 56–80% in BAL fluid, and BAL is the preferred diagnostic specimen for detecting Pneumocystis jiroveci cysts via Gomori methenamine silver (GMS) or toluidine blue O.',
+            'Alveolar macrophages normally predominate (56–80%) in BAL fluid, and BAL is the specimen of choice to detect Pneumocystis jiroveci cysts using GMS or toluidine blue O.',
         },
         {
           id: 'D',
-          text: 'Eosinophils (56–80%); Blastomyces dermatitidis',
+          text: 'Eosinophils; Blastomyces dermatitidis',
           isCorrect: false,
           rationale:
-            'Eosinophils account for <1% of normal BAL cells, and Blastomyces appears as broad-based budding yeast rather than cup-shaped Pneumocystis cysts in foamy alveolar casts.',
+            'Eosinophils make up <1% of normal BAL cells, and Blastomyces forms broad-based budding yeast rather than cup-shaped cysts.',
         },
       ],
     },
@@ -271,41 +271,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-04',
       lessonId: 'up-sputum-bal-sweat',
       vignette:
-        'A 10-month-old infant with recurrent Pseudomonas respiratory infections, steatorrhea, and failure to thrive undergoes sweat testing using pilocarpine iontophoresis. Two adequate sweat collections are analyzed for chloride.',
+        'A 10-month-old infant with recurrent lung infections and poor weight gain undergoes sweat testing stimulated electrically with pilocarpine. Two adequate sweat samples are tested for chloride.',
       labValues: [
-        { label: 'Sweat Chloride (Sample 1)', value: '86 mEq/L', refRange: '<40 mEq/L (40 borderline)', flag: 'H' },
-        { label: 'Sweat Chloride (Sample 2)', value: '89 mEq/L', refRange: '<40 mEq/L (40 borderline)', flag: 'H' },
+        { label: 'Sweat Chloride (Sample 1)', value: '86 mEq/L', refRange: '<40 Normal; 40 Borderline; >70 CF', flag: 'H' },
+        { label: 'Sweat Chloride (Sample 2)', value: '89 mEq/L', refRange: '<40 Normal; 40 Borderline; >70 CF', flag: 'H' },
         { label: 'Sweat Sodium', value: '84 mEq/L', refRange: '<40 mEq/L', flag: 'H' },
       ],
-      question: 'Which method was used and how are these sweat chloride values interpreted?',
+      question: 'Which test method was used, and how should these sweat chloride results be interpreted?',
       options: [
         {
           id: 'A',
-          text: 'Throat swab culture; values are normal because CF requires >120 mEq/L',
+          text: 'Pediatric throat swab; values are normal because CF requires >120 mEq/L',
           isCorrect: false,
           rationale:
-            'Throat swabs collect pediatric respiratory secretions when sputum cannot be expectorated, not sweat; sweat Cl⁻ >70 mEq/L is already diagnostic for cystic fibrosis.',
+            'Throat swabs collect airway secretions in infants, not sweat, and sweat chloride >70 mEq/L is already diagnostic for cystic fibrosis.',
         },
         {
           id: 'B',
           text: 'Tracheal aspiration; values are borderline and require repeat testing',
           isCorrect: false,
           rationale:
-            'Tracheal aspiration collects lower airway secretions in intubated patients, and 40 mEq/L—not 86–89 mEq/L—is the borderline sweat chloride value.',
+            'Tracheal aspiration samples airway secretions, and 40 mEq/L—not 86–89 mEq/L—is the borderline sweat chloride level.',
         },
         {
           id: 'C',
-          text: 'Sputum induction with hypertonic saline; values indicate congestive heart failure',
+          text: 'Hypertonic saline induction; values indicate congestive heart failure',
           isCorrect: false,
           rationale:
-            'Hypertonic saline induction aids sputum collection, not sweat electrolyte diagnosis, and elevated sweat Cl⁻ reflects defective CFTR chloride transport.',
+            'Hypertonic saline induces sputum collection, whereas elevated sweat chloride reflects defective CFTR salt transport in cystic fibrosis.',
         },
         {
           id: 'D',
           text: 'Gibson-Cooke pilocarpine iontophoresis; values >70 mEq/L are diagnostic for cystic fibrosis',
           isCorrect: true,
           rationale:
-            'The Gibson-Cooke pilocarpine iontophoresis sweat test is the gold-standard assay for cystic fibrosis: sweat Cl⁻ >70 mEq/L is diagnostic for CF, whereas 40 mEq/L is borderline.',
+            'The Gibson-Cooke pilocarpine iontophoresis sweat test is the gold standard for diagnosing cystic fibrosis, with sweat chloride >70 mEq/L considered diagnostic.',
         },
       ],
     },
@@ -313,41 +313,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-05',
       lessonId: 'up-amniotic-hcg',
       vignette:
-        'A 28-year-old woman at 32 weeks gestation presents to labor and delivery with a sudden gush of clear vaginal fluid. The clinician needs to confirm whether the fluid is amniotic fluid from premature rupture of membranes (PROM) or accidental maternal urine.',
+        'A 28-year-old woman at 32 weeks gestation has a sudden gush of clear vaginal fluid. The lab tests the fluid to distinguish amniotic fluid (premature rupture of membranes) from maternal urine.',
       labValues: [
         { label: 'Fluid Urea', value: '18 mg/dL', refRange: 'AF <30 vs. Urine >300 mg/dL', flag: 'N' },
         { label: 'Fluid Creatinine', value: '1.8 mg/dL', refRange: 'AF <3.5 vs. Urine >10 mg/dL', flag: 'N' },
-        { label: 'Air-Dried Slide Microscopy', value: 'Positive Fern-like arborization', refRange: 'Negative in urine', flag: 'H' },
+        { label: 'Air-Dried Slide Microscopy', value: 'Positive fern-like crystals', refRange: 'Negative in urine', flag: 'H' },
       ],
-      question: 'How should this fluid be classified based on the biochemical and microscopic results?',
+      question: 'How should this clear fluid be classified?',
       options: [
         {
           id: 'A',
-          text: 'Amniotic fluid (urea <30 mg/dL, creatinine <3.5 mg/dL, positive Fern test)',
+          text: 'Amniotic fluid (low urea/creatinine compared with urine plus positive Fern test)',
           isCorrect: true,
           rationale:
-            'Although fetal urine is the major contributor to amniotic fluid after the 1st trimester, amniotic fluid remains dilute compared with maternal urine: urea <30 mg/dL, creatinine <3.5 mg/dL (vs. >10 mg/dL in urine), and a positive Fern test.',
+            'Amniotic fluid is much more dilute than maternal urine (urea <30 mg/dL, creatinine <3.5 mg/dL) and forms fern-like NaCl–protein crystals when air-dried on a slide.',
         },
         {
           id: 'B',
-          text: 'Maternal urine (urea <30 mg/dL and creatinine <3.5 mg/dL characterize urine)',
+          text: 'Maternal urine (characterized by urea <30 mg/dL and positive ferning)',
           isCorrect: false,
           rationale:
-            'Maternal urine has much higher urea and creatinine (>10 mg/dL) and does not form NaCl-protein fern crystals upon air drying.',
+            'Maternal urine has high urea (>300 mg/dL) and creatinine (>10 mg/dL) and does not produce a positive Fern test.',
         },
         {
           id: 'C',
-          text: 'Meconium-contaminated amniotic fluid indicating fetal death',
+          text: 'Meconium-stained amniotic fluid indicating fetal death',
           isCorrect: false,
           rationale:
-            'Meconium stains amniotic fluid dark green (fetal distress) and fetal death produces dark red-brown fluid; neither applies to clear fluid with positive ferning.',
+            'Meconium turns amniotic fluid dark green (fetal distress) and fetal death produces dark red-brown fluid—neither matches clear fluid.',
         },
         {
           id: 'D',
-          text: 'Amniotic fluid from a ≥36-week gestation fetus based on creatinine >2.0 mg/dL',
+          text: 'Normal maternal vaginal secretions (typically fern-negative with high urea)',
           isCorrect: false,
           rationale:
-            'A creatinine value >2.0 mg/dL indicates fetal age ≥36 weeks (9 months), whereas this patient’s fluid creatinine is 1.8 mg/dL at 32 weeks.',
+            'Routine vaginal secretions do not form true amniotic arborization (ferning) with this classic clear gush and low urea/creatinine profile.',
         },
       ],
     },
@@ -355,41 +355,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-06',
       lessonId: 'up-amniotic-hcg',
       vignette:
-        'An Rh-negative pregnant woman with rising anti-D titers undergoes amniocentesis at 30 weeks gestation to evaluate suspected hemolytic disease of the newborn (HDN). The tube is wrapped in aluminum foil to protect it from light, and spectrophotometric absorbance is measured from 365 to 550 nm.',
+        'An Rh-negative pregnant woman with rising anti-D titers undergoes amniocentesis at 30 weeks to evaluate hemolytic disease of the newborn (HDN). The yellow fluid is wrapped in aluminum foil to block light before measuring spectrophotometric ΔA450.',
       labValues: [
         { label: 'Fluid Color', value: 'Yellow', refRange: 'Colorless to pale straw', flag: 'H' },
-        { label: 'ΔA450 (Liley Plot)', value: '0.28 (Zone III)', refRange: 'Zone I (<0.08)', flag: 'H' },
+        { label: 'ΔA450 (Liley Graph)', value: '0.28 (Zone III)', refRange: 'Zone I (<0.08)', flag: 'H' },
         { label: 'Gestational Age', value: '30 weeks', refRange: 'Term 37–40 weeks', flag: 'N' },
       ],
-      question: 'Why was the specimen protected from light, and what does a Liley Zone III ΔA450 indicate?',
+      question: 'Why was the specimen protected from light, and what does Liley Zone III indicate?',
       options: [
         {
           id: 'A',
-          text: 'To prevent phospholipid degradation for FLM; Zone III indicates a normal unaffected fetus',
+          text: 'To protect phospholipids for FLM; Zone III indicates a normal unaffected fetus',
           isCorrect: false,
           rationale:
-            'FLM samples are placed on ice and filtered (not light-protected for bilirubin), and Liley Zone I—not Zone III—indicates an unaffected or mildly affected fetus.',
+            'FLM specimens are placed on ice and filtered (not foil-wrapped for bilirubin), and Zone I—not Zone III—represents an unaffected or mildly affected fetus.',
         },
         {
           id: 'B',
-          text: 'To prevent bilirubin photo-oxidation; Zone III indicates a severely affected fetus requiring urgent intervention',
+          text: 'To prevent bilirubin photo-oxidation; Zone III indicates a severely affected fetus needing urgent intervention',
           isCorrect: true,
           rationale:
-            'HDN amniotic fluid is yellow from fetal unconjugated bilirubin, which degrades rapidly in light; ΔA450 in Liley Zone III signifies severe fetal hemolysis requiring immediate delivery or intrauterine transfusion.',
+            'Yellow HDN amniotic fluid contains fetal bilirubin, which breaks down rapidly in light and would falsely lower ΔA450. Liley Zone III marks severe hemolysis requiring immediate delivery or intrauterine transfusion.',
         },
         {
           id: 'C',
-          text: 'To preserve viable cells for cytogenetics; Zone III indicates intrauterine fetal death',
+          text: 'To keep fetal cells alive for cytogenetics; Zone III indicates fetal death',
           isCorrect: false,
           rationale:
-            'Cytogenetic specimens require room or body temperature (not light protection), and fetal death classically turns amniotic fluid dark red-brown rather than yellow.',
+            'Cytogenetic samples are kept at room/body temperature (not dark-wrapped for bilirubin), and fetal death classically yields dark red-brown fluid.',
         },
         {
           id: 'D',
-          text: 'To prevent meconium oxidation; Zone III indicates moderate hemolysis requiring routine follow-up',
+          text: 'To prevent meconium oxidation; Zone III indicates mild hemolysis needing only routine care',
           isCorrect: false,
           rationale:
-            'Meconium produces dark-green fluid, and moderate hemolysis corresponds to Liley Zone II rather than Zone III.',
+            'Meconium makes fluid dark green, and moderate (not mild) hemolysis falls in Zone II rather than Zone III.',
         },
       ],
     },
@@ -397,7 +397,7 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-07',
       lessonId: 'up-amniotic-hcg',
       vignette:
-        'A 34-year-old woman with insulin-dependent gestational diabetes at 36 weeks gestation has an amniocentesis for fetal lung maturity (FLM) before planned delivery. The sample is placed immediately on ice, filtered, and shows slight blood contamination.',
+        'A 34-year-old woman with gestational diabetes at 36 weeks undergoes amniocentesis for fetal lung maturity (FLM). The sample is properly chilled on ice and filtered, and shows slight blood contamination.',
       labValues: [
         { label: 'L/S Ratio', value: '2.3', refRange: '>2.0 (Mature)', flag: 'N' },
         { label: 'Amniostat-PG', value: 'Negative', refRange: 'Positive (Mature)', flag: 'L' },
@@ -408,31 +408,31 @@ export const uploadedPdfSubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Fetal lungs are mature because L/S >2.0 is unaffected by blood and diabetes',
+          text: 'Fetal lungs are mature because the L/S ratio is unaffected by blood or maternal diabetes',
           isCorrect: false,
           rationale:
-            'Blood and meconium can falsely elevate the L/S ratio, and diabetic mothers can still have immature lungs despite an L/S ratio >2.0.',
+            'Blood and meconium can falsely elevate the L/S ratio, and infants of diabetic mothers can still have immature lungs despite an L/S >2.0.',
         },
         {
           id: 'B',
-          text: 'The ice bath destroyed lamellar bodies, causing falsely low LBC and OD 650 nm',
+          text: 'Chilling the sample on ice destroyed the lamellar bodies and invalidated the panel',
           isCorrect: false,
           rationale:
-            'Chilling FLM specimens on ice and filtering (rather than centrifuging out phospholipids) is the proper handling protocol; the low LBC (<32,000/µL) and OD 650 (<0.150) are true indicators of immaturity.',
+            'Placing FLM samples on ice and filtering them is the standard proper handling method; the low LBC and OD 650 are valid.',
         },
         {
           id: 'C',
-          text: 'Fetal lungs remain immature: Amniostat-PG is unaffected by blood/meconium and PG production is delayed in diabetic mothers',
+          text: 'Fetal lungs are still immature: blood likely raised the L/S ratio, while Amniostat-PG (unaffected by blood), LBC, and OD 650 confirm immaturity',
           isCorrect: true,
           rationale:
-            'Blood contamination can falsely raise L/S >2.0, whereas immunologic Amniostat-PG is unaffected by blood/meconium and PG synthesis is delayed in diabetic pregnancies. Together with LBC <32,000/µL, OD 650 <0.150, and microviscosity <55 mg/g, this indicates pulmonary immaturity.',
+            'Blood contamination can falsely push L/S above 2.0. Immunologic Amniostat-PG is unaffected by blood/meconium (and PG matures later in diabetic pregnancies), agreeing with the immature LBC (<32,000/µL) and OD 650 (<0.150).',
         },
         {
           id: 'D',
-          text: 'The sample should have been kept at 37°C to stabilize Foam/Shake test surfactant bubbles',
+          text: 'The specimen should have been held at 37°C to preserve surfactant',
           isCorrect: false,
           rationale:
-            'Room/body temperature (37°C) is required for cytogenetics to preserve living cells, whereas FLM samples are chilled on ice.',
+            'Room or 37°C storage is for cytogenetics (living cells), whereas FLM specimens are chilled on ice.',
         },
       ],
     },
@@ -440,41 +440,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-08',
       lessonId: 'up-amniotic-hcg',
       vignette:
-        'A 31-year-old woman at 16 weeks gestation has an elevated maternal serum AFP on her Quadruple screen (AFP, hCG, uE3, Inhibin A), prompting second-trimester amniocentesis. A clinical microscopy review quiz also pairs classic historical hCG pregnancy bioassays with their test species.',
+        'A 31-year-old woman at 16 weeks gestation has an elevated maternal serum AFP on her Quadruple screen, prompting amniocentesis to confirm an open neural tube defect (NTD). For your AUBF review, also identify the test animal used in the classic Hogben hCG pregnancy bioassay.',
       labValues: [
         { label: 'Maternal Serum AFP', value: '3.2 MoM', refRange: '<2.0 MoM', flag: 'H' },
         { label: 'Amniotic Fluid AFP', value: 'Elevated', refRange: 'Normal for 16 wk', flag: 'H' },
         { label: 'Amniotic Fluid AChE', value: 'Positive band', refRange: 'Absent', flag: 'H' },
       ],
-      question: 'Which statement correctly matches the NTD confirmatory test and a classic hCG bioassay?',
+      question: 'Which analyte confirms an open NTD, and which animal is used in the Hogben hCG bioassay?',
       options: [
         {
           id: 'A',
-          text: 'Inhibin A confirms NTDs; Galli-Mainini uses virgin female rabbits for ovulation',
+          text: 'Inhibin A confirms NTDs; Hogben uses virgin female rabbits',
           isCorrect: false,
           rationale:
-            'Inhibin A is part of the Quadruple screen (elevated in Down syndrome), not NTD confirmation; Friedman uses virgin female rabbits whereas Galli-Mainini uses male frogs/toads.',
+            'Inhibin A is a Quadruple screen marker (elevated in Down syndrome), not an NTD confirmatory test, and virgin female rabbits are used in the Friedman test.',
         },
         {
           id: 'B',
-          text: 'Unconjugated estriol (uE3) confirms NTDs; Ascheim-Zondek uses female Xenopus toads',
+          text: 'Unconjugated estriol (uE3) confirms NTDs; Hogben uses immature female mice',
           isCorrect: false,
           rationale:
-            'uE3 is a Quadruple screen analyte (decreased in Trisomy 21 and 18), not NTD confirmation; Hogben uses female Xenopus toads whereas Ascheim-Zondek uses immature female mice.',
+            'uE3 is a Quadruple screen marker rather than an NTD confirmatory test, and immature female mice are used in the Ascheim-Zondek test.',
         },
         {
           id: 'C',
-          text: 'AFP confirms NTDs after AChE screening; Kupperman uses male frogs for sperm release',
+          text: 'AFP confirms NTDs; Hogben uses male frogs for sperm release',
           isCorrect: false,
           rationale:
-            'AFP is the screening test and Acetylcholinesterase (AChE) is the confirmatory test; Kupperman is a 2-hour ovarian hyperemia test in immature female rats.',
+            'AFP is the screening test (confirmed by AChE), and male frogs/toads are used in the Galli-Mainini test.',
         },
         {
           id: 'D',
-          text: 'Acetylcholinesterase (AChE) confirms NTDs after AFP screening; Hogben uses the female Xenopus toad (egg extrusion)',
+          text: 'Acetylcholinesterase (AChE) confirms NTDs; Hogben uses the female Xenopus toad',
           isCorrect: true,
           rationale:
-            'AFP screens for open neural tube defects (often causing polyhydramnios) and amniotic fluid Acetylcholinesterase (AChE) provides confirmation. In classic hCG bioassays, Hogben uses female Xenopus toads (while Ascheim-Zondek = mice, Friedman = rabbit, Galli-Mainini = male frog/toad, Frank-Berman & Kupperman = rats).',
+            'Elevated AFP screens for open NTDs and amniotic fluid Acetylcholinesterase (AChE) confirms them. In classic hCG bioassays, the Hogben test uses female Xenopus toads (egg extrusion).',
         },
       ],
     },
@@ -482,41 +482,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-09',
       lessonId: 'up-csf-meningitis',
       vignette:
-        'A 54-year-old man presents with sudden "thunderclap" headache and nuchal rigidity. Lumbar puncture at L3–L5 yields three tubes of uniformly blood-tinged CSF that do not clot. After prompt centrifugation, the supernatant is pink-yellow, and Wright-stained cytospin slides show macrophages containing ingested RBCs.',
+        'A 54-year-old man presents with a sudden "thunderclap" headache and stiff neck. Lumbar puncture yields three tubes of uniformly bloody CSF that do not clot. After prompt centrifugation, the supernatant is pink-yellow (xanthochromic), and cytospin slides show macrophages containing ingested RBCs (erythrophages).',
       labValues: [
         { label: 'Tube 1 RBC Count', value: '48,000 /µL', refRange: '0 /µL', flag: 'H' },
         { label: 'Tube 3 RBC Count', value: '47,500 /µL', refRange: '0 /µL', flag: 'H' },
         { label: 'Supernatant', value: 'Xanthochromic (pink-yellow)', refRange: 'Colorless/clear', flag: 'H' },
       ],
-      question: 'What is the diagnosis and correct storage assignment for the 3 CSF tubes?',
+      question: 'Which condition best explains these CSF findings?',
       options: [
         {
           id: 'A',
-          text: 'Intracranial/subarachnoid hemorrhage (ICH); Tube 1 Chem/Sero (freeze), Tube 2 Micro (RT), Tube 3 Hema (refrigerate)',
+          text: 'Intracranial/subarachnoid hemorrhage (uniform RBCs across tubes, xanthochromia, and erythrophages)',
           isCorrect: true,
           rationale:
-            'Equal blood across tubes (1=2=3), absence of clots (clot−), xanthochromic supernatant, and erythrophages confirm true ICH/SAH over a traumatic tap (1>2>3, clot+, clear supernatant). Standard 3-tube storage: Tube 1 Chem/Sero frozen, Tube 2 Micro at room temp, Tube 3 Hema refrigerated.',
+            'Equal blood across all three tubes (1 = 2 = 3), absence of clots, xanthochromic supernatant, and erythrophages confirm true intracranial/subarachnoid hemorrhage rather than a needle-stick traumatic tap.',
         },
         {
           id: 'B',
-          text: 'Traumatic tap; Tube 1 Micro (refrigerate), Tube 2 Hema (RT), Tube 3 Chem/Sero (freeze)',
+          text: 'Traumatic lumbar puncture (blood typically clears from Tube 1 to Tube 3)',
           isCorrect: false,
           rationale:
-            'Traumatic taps clear from Tube 1 to Tube 3 (1>2>3), clot, and leave a clear supernatant; additionally, Tube 2 is Microbiology (never refrigerated) and Tube 3 is Hematology (refrigerated).',
+            'A traumatic tap clears progressively across tubes (1 > 2 > 3), often forms clots, leaves a clear supernatant, and lacks erythrophages.',
         },
         {
           id: 'C',
-          text: 'Intracranial hemorrhage; if only 1 tube is received, test Chemistry first, then Hematology, then Microbiology',
+          text: 'Delayed centrifugation artifact from a traumatic tap',
           isCorrect: false,
           rationale:
-            'When only 1 CSF tube is available, the mandatory priority order is Microbiology → Hematology → Chemistry/Serology to prevent contamination.',
+            'Delayed centrifugation can cause mild in vitro hemolysis, but it does not produce equal RBC counts across tubes or macrophages containing ingested RBCs (erythrophages).',
         },
         {
           id: 'D',
-          text: 'Traumatic tap with delayed centrifugation; Tube 1 Hema (RT), Tube 2 Chem/Sero (freeze), Tube 3 Micro (refrigerate)',
+          text: 'Acute viral meningitis',
           isCorrect: false,
           rationale:
-            'Erythrophages and equal tube RBC counts (1=2=3) indicate true in vivo hemorrhage rather than delayed centrifugation alone, and tube assignments are reversed.',
+            'Viral meningitis shows clear CSF with lymphocytic pleocytosis, not tens of thousands of RBCs, xanthochromia, and erythrophages.',
         },
       ],
     },
@@ -524,41 +524,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-10',
       lessonId: 'up-csf-meningitis',
       vignette:
-        'A traumatic lumbar puncture in an adult yields CSF diluted 1:2 with 3% acetic acid and methylene blue for a manual Neubauer chamber WBC count. Across 4 large corner squares (area = 4 mm², depth = 0.1 mm), 40 WBCs are counted. Concurrent CSF RBC count is 21,000 /µL and uncorrected CSF total protein is 62 mg/dL.',
+        'A traumatic lumbar puncture yields CSF diluted 1:2 with 3% acetic acid and methylene blue for a manual Neubauer WBC count. Across 4 large corner squares (area = 4 mm², depth = 0.1 mm), 40 WBCs are counted. Use the Neubauer formula [(Cells × Dilution) / (Squares × 0.1)] and subtract 1 WBC per 700 RBCs for blood contamination.',
       labValues: [
-        { label: 'Uncorrected WBCs', value: '200 /µL', refRange: '0–5 /µL (Adult)', flag: 'H' },
-        { label: 'CSF RBCs', value: '21,000 /µL', refRange: '0 /µL', flag: 'H' },
-        { label: 'Uncorrected CSF Protein', value: '62 mg/dL', refRange: '15–45 mg/dL', flag: 'H' },
+        { label: 'WBCs Counted (4 large squares)', value: '40 cells', refRange: 'Depth = 0.1 mm', flag: 'N' },
+        { label: 'Dilution Factor', value: '1:2 (×2)', refRange: '3% acetic acid lyses RBCs', flag: 'N' },
+        { label: 'CSF RBC Count', value: '14,000 /µL', refRange: 'Subtract 1 WBC / 700 RBCs', flag: 'H' },
       ],
-      question: 'Verify the Neubauer WBC calculation and apply the traumatic tap corrections for WBCs and protein.',
+      question: 'What are the uncorrected and blood-corrected CSF WBC counts?',
       options: [
         {
           id: 'A',
-          text: 'Uncorrected WBC = 20 /µL; corrected WBC = 0 /µL; corrected protein = 54.0 mg/dL',
+          text: 'Uncorrected WBC = 20 /µL; Corrected WBC = 0 /µL',
           isCorrect: false,
           rationale:
-            'Applying (# cells × dilution) / (# squares × 0.1) = (40 × 2) / (4 × 0.1) = 80 / 0.4 gives 200 /µL (not 20 /µL), and 21,000 RBCs requires subtracting 16.8 mg/dL by Henry (not 8 mg/dL).',
+            'Volume counted is 4 × 0.1 = 0.4 µL. Dividing (40 × 2) by 0.4 gives 200 /µL, not 20 /µL.',
         },
         {
           id: 'B',
-          text: 'Uncorrected WBC = 200 /µL; corrected WBC = 170 /µL; corrected protein = 45.2 mg/dL (Henry) or 44.5 mg/dL (Strasinger)',
+          text: 'Uncorrected WBC = 200 /µL; Corrected WBC = 180 /µL',
           isCorrect: true,
           rationale:
-            'Neubauer WBC = (40 × 2) / (4 × 0.1) = 200 /µL. Subtracting 1 WBC per 700 RBCs (21,000 / 700 = 30) gives 170 /µL. Subtracting 8 mg/dL protein per 10,000 RBCs (Henry: 2.1 × 8 = 16.8 → 62 − 16.8 = 45.2 mg/dL) or 1 mg/dL per 1,200 RBCs (Strasinger: 21,000 / 1,200 = 17.5 → 62 − 17.5 = 44.5 mg/dL) yields the corrected protein.',
+            'Volume counted = 4 × 0.1 = 0.4 µL, so uncorrected WBC = (40 × 2) / 0.4 = 200 /µL. Subtracting 1 WBC per 700 RBCs (14,000 / 700 = 20 WBCs) yields a corrected count of 180 /µL.',
         },
         {
           id: 'C',
-          text: 'Uncorrected WBC = 200 /µL; corrected WBC = 197 /µL (subtracting 1 WBC/7,000 RBCs); corrected protein = 54.0 mg/dL',
+          text: 'Uncorrected WBC = 200 /µL; Corrected WBC = 198 /µL',
           isCorrect: false,
           rationale:
-            'The traumatic tap WBC correction is 1 WBC per 700 RBCs (not 7,000), and Henry’s protein correction subtracts 8 mg/dL per 10,000 RBCs (16.8 mg/dL for 21,000 RBCs).',
+            'The traumatic tap correction subtracts 1 WBC per 700 RBCs (20 WBCs for 14,000 RBCs), not 1 per 7,000 RBCs.',
         },
         {
           id: 'D',
-          text: 'Uncorrected WBC = 80 /µL (3% acetic acid lyses WBCs); corrected protein = 62.0 mg/dL',
+          text: 'Uncorrected WBC = 80 /µL; Corrected WBC = 60 /µL',
           isCorrect: false,
           rationale:
-            '3% acetic acid lyses RBCs while methylene blue stains WBC nuclei, and failing to divide by (# squares × 0.1) = 0.4 yields the wrong WBC count; traumatic blood also falsely elevates protein.',
+            '80 is only (40 × 2) before dividing by the counted chamber volume of 0.4 µL.',
         },
       ],
     },
@@ -566,42 +566,42 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-11',
       lessonId: 'up-csf-meningitis',
       vignette:
-        'A 33-year-old woman with optic neuritis and relapsing paresthesias undergoes lumbar puncture and paired serum testing. CSF electrophoresis shows ≥2 oligoclonal bands absent from serum, normal Beta-2 transferrin, and elevated myelin basic protein (MBP).',
+        'A 33-year-old woman with optic neuritis and numbness undergoes lumbar puncture with paired serum testing. CSF electrophoresis shows 4 oligoclonal bands that are absent in her serum, and myelin basic protein (MBP) is elevated.',
       labValues: [
         { label: 'CSF Total Protein', value: '52 mg/dL', refRange: '15–45 mg/dL', flag: 'H' },
-        { label: 'CSF/Serum Albumin Index', value: '6.2', refRange: '<9.0', flag: 'N' },
-        { label: 'CSF IgG Index', value: '1.18', refRange: '≤0.77', flag: 'H' },
+        { label: 'CSF/Serum Albumin Index', value: '6.2', refRange: '<9.0 (intact BBB)', flag: 'N' },
+        { label: 'CSF IgG Index', value: '1.18', refRange: '≤0.77 (normal)', flag: 'H' },
         { label: 'Oligoclonal Bands', value: '4 bands in CSF only', refRange: 'Absent', flag: 'H' },
       ],
-      question: 'How should the BBB integrity, intrathecal IgG synthesis, and CSF-specific protein findings be interpreted?',
+      question: 'How should the blood-brain barrier (BBB) status and IgG findings be interpreted?',
       options: [
         {
           id: 'A',
-          text: 'Severe BBB disruption (Albumin Index 6.2) with CSF rhinorrhea confirmed by Beta-2 transferrin',
+          text: 'Severe blood-brain barrier disruption causing passive leakage of serum proteins into CSF',
           isCorrect: false,
           rationale:
-            'A CSF/Serum Albumin Index <9 indicates an intact blood-brain barrier (BBB), and Beta-2 transferrin ("tau") is a normal CSF-unique protein used to confirm CSF leakage in nasal/ear fluid.',
+            'A CSF/Serum Albumin Index <9.0 confirms an intact blood-brain barrier rather than BBB breakdown.',
         },
         {
           id: 'B',
-          text: 'Reye’s syndrome/hepatic coma indicated by elevated IgG Index and normal CSF glutamine (8–18 mg/dL)',
+          text: 'Hepatic encephalopathy / Reye’s syndrome',
           isCorrect: false,
           rationale:
-            'Hepatic encephalopathy/Reye’s syndrome elevates CSF glutamine (>35 mg/dL vs. normal 8–18 mg/dL), not CSF-only oligoclonal bands and MBP.',
+            'Hepatic coma and Reye’s syndrome elevate CSF glutamine (>35 mg/dL), not CSF-only oligoclonal bands and MBP.',
         },
         {
           id: 'C',
-          text: 'Intact BBB with intrathecal IgG synthesis and active demyelination consistent with multiple sclerosis',
+          text: 'Intact blood-brain barrier with intrathecal IgG synthesis consistent with multiple sclerosis',
           isCorrect: true,
           rationale:
-            'CSF/Serum Albumin Index <9 confirms an intact BBB; IgG Index >0.77 plus ≥2 CSF-only oligoclonal bands demonstrates intrathecal IgG synthesis (characteristic of MS, and also seen in ENeNG: Encephalitis, Neurosyphilis, Guillain-Barré), while MBP reflects active myelin breakdown.',
+            'An Albumin Index <9.0 confirms an intact BBB, while an IgG Index >0.77 plus ≥2 CSF-only oligoclonal bands and elevated MBP show intrathecal IgG synthesis and demyelination typical of multiple sclerosis.',
         },
         {
           id: 'D',
-          text: 'Pre-albumin predominance causing false-positive TCA turbidity and systemic lupus serum spillover',
+          text: 'Systemic serum gammopathy spilling identical antibodies into the CSF',
           isCorrect: false,
           rationale:
-            'Albumin is the major CSF protein and pre-albumin is 2nd; systemic serum spillover produces identical oligoclonal bands in both serum and CSF rather than CSF-only bands.',
+            'Passive spillover from serum produces matching oligoclonal bands in both serum and CSF, not CSF-only bands.',
         },
       ],
     },
@@ -609,42 +609,42 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-12',
       lessonId: 'up-csf-meningitis',
       vignette:
-        'A 19-year-old college student presents with high fever, petechial rash, and confusion. CSF is turbid with 1,850 WBCs/µL (92% PMNs). Concurrent plasma glucose drawn 2 hours prior was 100 mg/dL. Limulus Lysate testing is positive, and LDH isoenzymes show LD5 > LD4 > LD3 > LD2 > LD1.',
+        'A 19-year-old college student presents with high fever, petechial rash, and confusion. CSF is turbid with 1,850 WBCs/µL (92% neutrophils/PMNs). Plasma glucose drawn 2 hours earlier was 100 mg/dL, and the CSF Limulus Lysate Test is positive.',
       labValues: [
         { label: 'CSF Glucose', value: '18 mg/dL', refRange: '60–70% of plasma (60–70 mg/dL)', flag: 'L' },
         { label: 'CSF Lactate', value: '48 mg/dL', refRange: '<25 mg/dL (>35 bacterial)', flag: 'H' },
         { label: 'CSF Protein', value: '210 mg/dL', refRange: '15–45 mg/dL', flag: 'H' },
         { label: 'Limulus Lysate Test', value: 'Positive (gel clot)', refRange: 'Negative', flag: 'H' },
       ],
-      question: 'Which diagnosis, pathogen age group, and test principle match these CSF findings?',
+      question: 'Which type of meningitis and Limulus Lysate principle match these CSF findings?',
       options: [
         {
           id: 'A',
-          text: 'Viral (enteroviral) meningitis; lactate >35 mg/dL and LD5>LD1 reflect lymphocyte predominance',
+          text: 'Viral meningitis; Limulus Lysate detects enteroviral RNA',
           isCorrect: false,
           rationale:
-            'Viral meningitis (commonly enteroviruses) presents with lymphocytes, normal glucose, lactate <25 mg/dL, and a negative Limulus Lysate test.',
+            'Viral meningitis shows lymphocytes, normal glucose, lactate <25 mg/dL, and a negative Limulus Lysate test.',
         },
         {
           id: 'B',
-          text: 'Tubercular meningitis; web-like pellicle clot forms on refrigeration and Limulus Lysate detects mycolic acid',
+          text: 'Tubercular meningitis; Limulus Lysate detects mycobacterial pellicle clot proteins',
           isCorrect: false,
           rationale:
-            'TB meningitis shows lymphocytes/monocytes, lactate >25 mg/dL, and a pellicle clot upon refrigeration, whereas Limulus Lysate detects Gram-negative bacterial endotoxin (LPS).',
+            'TB meningitis is lymphocyte/monocyte-predominant and forms a pellicle clot on refrigeration; Limulus Lysate detects Gram-negative endotoxin, not mycobacteria.',
         },
         {
           id: 'C',
-          text: 'Fungal meningitis (Cryptococcus neoformans); India ink halo and CDC VDRL confirm acute neutrophilic sepsis',
+          text: 'Fungal meningitis (Cryptococcus); Limulus Lysate detects fungal capsular antigen',
           isCorrect: false,
           rationale:
-            'Cryptococcus causes lymphocytic meningitis with India ink halo/starburst pattern, and CDC VDRL is the specific CSF test for neurosyphilis.',
+            'Cryptococcal meningitis is lymphocyte-predominant and diagnosed by India ink or cryptococcal antigen, not Limulus Lysate.',
         },
         {
           id: 'D',
-          text: 'Bacterial meningitis (Neisseria meningitidis in young adults); horseshoe crab copper-hemocyanin Limulus Lysate detects Gram-negative endotoxin',
+          text: 'Bacterial meningitis (e.g., Neisseria meningitidis); Limulus Lysate detects Gram-negative bacterial endotoxin',
           isCorrect: true,
           rationale:
-            'PMN predominance, markedly low glucose (inversely proportional to lactate >35 mg/dL), high protein, reversed LDH (5>4>3>2>1 from PMNs), and positive Limulus Lysate (horseshoe crab amebocyte lysate with copper-based hemocyanin detecting Gram-negative endotoxin) confirm acute bacterial meningitis—most commonly Neisseria meningitidis or S. pneumoniae in young adults.',
+            'High PMNs, markedly low glucose, elevated lactate (>35 mg/dL), and high protein confirm acute bacterial meningitis. The horseshoe crab Limulus Lysate test specifically clots in the presence of Gram-negative endotoxin (such as N. meningitidis).',
         },
       ],
     },

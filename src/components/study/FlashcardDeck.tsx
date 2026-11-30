@@ -325,7 +325,7 @@ export function FlashcardFlipStage({
  * Centered SM-2 flashcard study stage with intra-session 'again' re-queuing and completion flow.
  */
 export function FlashcardDeck({ items, title }: FlashcardDeckProps) {
-  const { state, rateFlashcard, awardXp } = useStudy();
+  const { state, rateFlashcard } = useStudy();
   const [queue, setQueue] = useState<FlashcardDeckItem[]>(() => [...items]);
   const [graduatedIds, setGraduatedIds] = useState<string[]>([]);
   const [againCount, setAgainCount] = useState<number>(0);
@@ -370,7 +370,8 @@ export function FlashcardDeck({ items, title }: FlashcardDeckProps) {
     (rating: Rating) => {
       if (!currentItem) return;
 
-      rateFlashcard(currentItem.card.id, rating);
+      const xpGain = rating === 'again' ? 0 : rating === 'hard' ? 5 : 10;
+      rateFlashcard(currentItem.card.id, rating, xpGain);
 
       if (rating === 'again') {
         setAgainCount((prev) => prev + 1);
@@ -380,8 +381,6 @@ export function FlashcardDeck({ items, title }: FlashcardDeckProps) {
           return head ? [...rest, head] : rest;
         });
       } else {
-        const xpGain = rating === 'hard' ? 5 : 10;
-        awardXp(xpGain);
         setSessionXp((prev) => prev + xpGain);
         setCombo((prev) => {
           const next = prev + 1;
@@ -396,7 +395,7 @@ export function FlashcardDeck({ items, title }: FlashcardDeckProps) {
 
       setIsFlipped(false);
     },
-    [awardXp, currentItem, rateFlashcard]
+    [currentItem, rateFlashcard]
   );
 
   if (items.length === 0) {

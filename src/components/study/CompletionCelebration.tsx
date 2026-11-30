@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowLeft, RotateCcw, Trophy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, RotateCcw, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LabMascot } from './LabMascot';
 
@@ -13,6 +13,7 @@ export interface CompletionCelebrationProps {
   subtitle: string;
   stats: CompletionStat[];
   onRestart?: () => void;
+  restartLabel?: string;
   backToDashboard?: boolean;
 }
 
@@ -24,6 +25,7 @@ export function CompletionCelebration({
   subtitle,
   stats,
   onRestart,
+  restartLabel,
   backToDashboard = true,
 }: CompletionCelebrationProps) {
   return (
@@ -74,8 +76,12 @@ export function CompletionCelebration({
             onClick={onRestart}
             className="btn-tactile-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            Practice Again
+            {restartLabel ? (
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            )}
+            {restartLabel ?? 'Practice Again'}
           </button>
         )}
         {backToDashboard && (

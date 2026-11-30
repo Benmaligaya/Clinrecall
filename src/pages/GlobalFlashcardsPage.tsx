@@ -3,17 +3,17 @@ import { ArrowLeft, Layers, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FlashcardDeck } from '../components/study/FlashcardDeck';
 import { LabMascot } from '../components/study/LabMascot';
-import { getAllFlashcards } from '../data/subjects';
+import { SUBJECTS, getAllFlashcards } from '../data/subjects';
 import { isFlashcardDue } from '../lib/srs';
 import { useStudy } from '../store/StudyContext';
 
 type GlobalDeckMode = 'due' | 'all';
 
 /**
- * Cross-subject SM-2 due flashcards queue with automatic fallback to study all 50 cards when 0 are due.
+ * Cross-subject SM-2 due flashcards queue with automatic fallback to study all cards when 0 are due.
  */
 export function GlobalFlashcardsPage() {
-  const { state } = useStudy();
+  const { state, stateVersion } = useStudy();
   const [deckMode, setDeckMode] = useState<GlobalDeckMode>('due');
   const [seedVersion, setSeedVersion] = useState<number>(0);
 
@@ -33,7 +33,7 @@ export function GlobalFlashcardsPage() {
   useEffect(() => {
     setSnapshotDueIds(liveDueIds);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deckMode, seedVersion]);
+  }, [deckMode, seedVersion, stateVersion]);
 
   const effectiveMode: GlobalDeckMode =
     deckMode === 'due' && snapshotDueIds.length === 0 ? 'all' : deckMode;
@@ -69,7 +69,7 @@ export function GlobalFlashcardsPage() {
             <p className="mt-1 text-sm text-[#5B5475] dark:text-[#A59EC4]">
               {deckMode === 'due' && snapshotDueIds.length === 0
                 ? `Zero cards currently due — practicing all ${allCards.length} cross-subject flashcards.`
-                : `${liveDueIds.length} of ${allCards.length} flashcards currently due across all 5 subjects.`}
+                : `${liveDueIds.length} of ${allCards.length} flashcards currently due across all ${SUBJECTS.length} subjects.`}
             </p>
           </div>
 

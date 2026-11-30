@@ -74,6 +74,7 @@ export function usePomodoro(onFocusComplete: () => void): UsePomodoroResult {
 
   const onFocusCompleteRef = useRef(onFocusComplete);
   const mutedRef = useRef(muted);
+  const endTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
     onFocusCompleteRef.current = onFocusComplete;
@@ -84,20 +85,40 @@ export function usePomodoro(onFocusComplete: () => void): UsePomodoroResult {
   }, [muted]);
 
   useEffect(() => {
-    if (!isRunning) return;
+    if (!isRunning) {
+      endTimeRef.current = null;
+      return;
+    }
 
-    const timerId = window.setInterval(() => {
-      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
+    if (endTimeRef.current === null) {
+      endTimeRef.current = Date.now() + secondsLeft * 1000;
+    }
+
+    const syncRemaining = () => {
+      if (endTimeRef.current === null) return;
+      const remaining = Math.max(0, Math.ceil((endTimeRef.current - Date.now()) / 1000));
+      setSecondsLeft((prev) => (prev === remaining ? prev : remaining));
+    };
+
+    const timerId = window.setInterval(syncRemaining, 250);
+    const handleVisibility = () => {
+      if (!document.hidden) {
+        syncRemaining();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
 
     return () => {
       window.clearInterval(timerId);
+      document.removeEventListener('visibilitychange', handleVisibility);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isRunning]);
 
   useEffect(() => {
     if (!isRunning || secondsLeft > 0) return;
 
+    endTimeRef.current = null;
     setIsRunning(false);
     if (!mutedRef.current) {
       playCompletionChime();
@@ -108,18 +129,32 @@ export function usePomodoro(onFocusComplete: () => void): UsePomodoroResult {
   }, [isRunning, secondsLeft, mode]);
 
   const toggleRun = useCallback(() => {
-    if (!isRunning && secondsLeft <= 0) {
-      setSecondsLeft(getDurationForMode(mode));
+    if (isRunning) {
+      if (endTimeRef.current !== null) {
+        const remaining = Math.max(0, Math.ceil((endTimeRef.current - Date.now()) / 1000));
+        setSecondsLeft(remaining);
+      }
+      endTimeRef.current = null;
+      setIsRunning(false);
+      return;
     }
-    setIsRunning((prev) => !prev);
+
+    const nextSeconds = secondsLeft <= 0 ? getDurationForMode(mode) : secondsLeft;
+    if (secondsLeft <= 0) {
+      setSecondsLeft(nextSeconds);
+    }
+    endTimeRef.current = Date.now() + nextSeconds * 1000;
+    setIsRunning(true);
   }, [isRunning, mode, secondsLeft]);
 
   const reset = useCallback(() => {
+    endTimeRef.current = null;
     setIsRunning(false);
     setSecondsLeft(getDurationForMode(mode));
   }, [mode]);
 
   const switchMode = useCallback((nextMode: PomodoroMode) => {
+    endTimeRef.current = null;
     setIsRunning(false);
     setMode(nextMode);
     setSecondsLeft(getDurationForMode(nextMode));

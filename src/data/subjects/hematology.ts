@@ -150,7 +150,7 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-01',
       lessonId: 'hema1-erythropoiesis-indices',
       vignette:
-        'A routine CBC on a 64-year-old man with Raynaud phenomenon shows an unusually high MCHC and markedly reduced RBC count. Examination of the EDTA tube shows visible fine clumping along the tube wall at room temperature.',
+        'A routine CBC on a 64-year-old man with Raynaud phenomenon shows a very low RBC count, a high MCV, and an impossibly high MCHC of 50.8 g/dL. Visible fine RBC clumping is noted along the EDTA tube wall at room temperature.',
       labValues: [
         { label: 'WBC', value: '7.4 × 10⁹/L', refRange: '4.5–11.0 × 10⁹/L', flag: 'N' },
         { label: 'RBC', value: '2.10 × 10¹²/L', refRange: '4.50–5.90 × 10¹²/L', flag: 'L' },
@@ -163,31 +163,31 @@ export const hematologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Warm the EDTA specimen at 37°C for 15–30 minutes and re-analyze immediately.',
+          text: 'Warm the EDTA tube at 37°C for 15–30 minutes and re-analyze immediately.',
           isCorrect: true,
           rationale:
-            'An MCHC > 36–38 g/dL with elevated MCV and low RBC count indicates a cold agglutinin. Warming the sample to 37°C dissociates IgM autoagglutinins so the analyzer counts individual erythrocytes accurately.',
+            'Clumped RBCs at room temperature with an MCHC > 38 g/dL and falsely low RBC count indicate a cold agglutinin. Warming to 37°C disperses the IgM clumps so cells count accurately.',
         },
         {
           id: 'B',
-          text: 'Dilute the sample 1:2 with saline and multiply all parameters by 2.',
+          text: 'Dilute the sample 1:2 with room-temperature saline and multiply all results by 2.',
           isCorrect: false,
           rationale:
-            'Saline dilution at room temperature will not dissociate temperature-dependent IgM cold agglutinins and is inappropriate for resolving MCHC agglutination artifacts.',
+            'Saline dilution at room temperature will not break up cold agglutinins.',
         },
         {
           id: 'C',
-          text: 'Reject the specimen as clotted and request a heparinized green-top tube.',
+          text: 'Reject the tube as a fibrin clot and redraw in a heparinized green-top tube.',
           isCorrect: false,
           rationale:
-            'Cold agglutinins are reversible antibody-mediated RBC agglutinates, not fibrin clots, and heparin is unsuitable for standard CBC morphology.',
+            'Cold agglutinins are reversible RBC clumps (not fibrin clots), and heparin is not used for routine CBCs.',
         },
         {
           id: 'D',
-          text: 'Release the results with a comment for megaloblastic anemia.',
+          text: 'Release the results as-is with a comment for megaloblastic anemia.',
           isCorrect: false,
           rationale:
-            'The MCV of 118.1 fL is a spurious result of doublets/triplets passing through the aperture, as proven by the physiologically impossible MCHC of 50.8 g/dL.',
+            'The elevated MCV is an artifact of clumped RBCs passing through the counter, as proved by the impossible MCHC of 50.8 g/dL.',
         },
       ],
     },
@@ -195,11 +195,11 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-02',
       lessonId: 'hema1-anemias-hemoglobinopathies',
       vignette:
-        'A 24-year-old woman of Mediterranean ancestry undergoes a pre-employment physical. She is asymptomatic, and her peripheral smear shows target cells and mild microcytosis with basophilic stippling.',
+        'An asymptomatic 24-year-old woman of Mediterranean ancestry has a routine CBC showing microcytosis (MCV 60 fL) alongside an elevated RBC count (Mentzer index MCV/RBC = 10.0), normal RDW, normal ferritin, and target cells on her smear.',
       labValues: [
-        { label: 'RBC', value: '5.85 × 10¹²/L', refRange: '4.00–5.20 × 10¹²/L', flag: 'H' },
+        { label: 'RBC', value: '6.00 × 10¹²/L', refRange: '4.00–5.20 × 10¹²/L', flag: 'H' },
         { label: 'Hemoglobin', value: '11.4 g/dL', refRange: '12.0–15.5 g/dL', flag: 'L' },
-        { label: 'MCV', value: '63.0 fL', refRange: '80.0–100.0 fL', flag: 'L' },
+        { label: 'MCV', value: '60.0 fL', refRange: '80.0–100.0 fL', flag: 'L' },
         { label: 'RDW', value: '13.2%', refRange: '11.5–14.5%', flag: 'N' },
         { label: 'Serum Ferritin', value: '95 ng/mL', refRange: '15–150 ng/mL', flag: 'N' },
       ],
@@ -207,31 +207,31 @@ export const hematologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Serum methylmalonic acid and homocysteine levels.',
+          text: 'Serum methylmalonic acid (MMA) and homocysteine levels.',
           isCorrect: false,
           rationale:
-            'MMA and homocysteine evaluate macrocytic (megaloblastic) B12/folate anemias, not microcytic anemias with MCV 63.0 fL.',
+            'MMA and homocysteine work up macrocytic (megaloblastic) anemias, not microcytic anemia (MCV 60 fL).',
         },
         {
           id: 'B',
-          text: 'Oral iron supplementation trial followed by reticulocyte count in 7 days.',
+          text: 'Oral iron therapy trial for suspected iron deficiency anemia.',
           isCorrect: false,
           rationale:
-            'Serum ferritin is normal (95 ng/mL), ruling out iron deficiency; empirical iron therapy can worsen iron overload in thalassemia patients.',
+            'Normal ferritin (95 ng/mL), high RBC count, and normal RDW rule out uncomplicated iron deficiency.',
         },
         {
           id: 'C',
-          text: 'Hemoglobin electrophoresis / HPLC demonstrating elevated HbA2 (>3.5%).',
+          text: 'Hemoglobin electrophoresis / HPLC showing elevated HbA2 (>3.5%).',
           isCorrect: true,
           rationale:
-            'Microcytosis with erythrocytosis (Mentzer index = 63 / 5.85 = 10.8 < 13), normal RDW, normal ferritin, and target cells strongly indicate β-thalassemia minor, confirmed by elevated HbA2.',
+            'Microcytosis with an elevated RBC count (Mentzer index < 13), normal RDW, normal ferritin, and target cells strongly point to β-thalassemia minor, confirmed by elevated HbA2.',
         },
         {
           id: 'D',
-          text: 'Direct antiglobulin test (DAT) with polyspecific anti-IgG and anti-C3d.',
+          text: 'Direct antiglobulin test (DAT) for immune hemolytic anemia.',
           isCorrect: false,
           rationale:
-            'DAT evaluates immune-mediated hemolytic anemias, which typically present with normocytic or macrocytic reticulocytosis rather than microcytic erythrocytosis.',
+            'DAT evaluates immune-mediated hemolysis, which typically shows normocytic or macrocytic anemia with high reticulocytes rather than microcytic erythrocytosis.',
         },
       ],
     },
@@ -239,7 +239,7 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-03',
       lessonId: 'hema1-anemias-hemoglobinopathies',
       vignette:
-        'A 68-year-old vegan man presents with progressive fatigue, paresthesias in both feet, and glossitis. His peripheral blood smear shows oval macrocytes and neutrophils with six or more nuclear lobes.',
+        'A 68-year-old vegan man presents with fatigue, numbness and tingling in both feet, and glossitis. His smear shows oval macrocytes and hypersegmented neutrophils (≥6 lobes), and his methylmalonic acid (MMA) is markedly elevated.',
       labValues: [
         { label: 'Hemoglobin', value: '8.2 g/dL', refRange: '13.5–17.5 g/dL', flag: 'L' },
         { label: 'MCV', value: '119.0 fL', refRange: '80.0–100.0 fL', flag: 'H' },
@@ -247,35 +247,35 @@ export const hematologySubject: SubjectModule = {
         { label: 'LD (Lactate Dehydrogenase)', value: '1,120 U/L', refRange: '120–246 U/L', flag: 'H' },
         { label: 'Methylmalonic Acid (MMA)', value: '1,450 nmol/L', refRange: '70–270 nmol/L', flag: 'H' },
       ],
-      question: 'Which deficiency explains both the hematologic picture and neurologic symptoms?',
+      question: 'Which deficiency explains both the megaloblastic anemia and the neurologic findings?',
       options: [
         {
           id: 'A',
           text: 'Folate (Vitamin B9) deficiency',
           isCorrect: false,
           rationale:
-            'Folate deficiency produces identical megaloblastic marrow and hypersegmented neutrophils, but MMA remains normal and neurologic paresthesias do not occur.',
+            'Folate deficiency causes the same megaloblastic smear, but MMA remains normal and it does not cause neurologic symptoms.',
         },
         {
           id: 'B',
           text: 'Vitamin B12 (Cobalamin) deficiency',
           isCorrect: true,
           rationale:
-            'Macrocytic anemia with hypersegmented neutrophils, ineffective erythropoiesis (high LD, low reticulocytes), neuropathy (subacute combined degeneration), and elevated MMA are classic for Vitamin B12 deficiency.',
+            'Macrocytic anemia with hypersegmented neutrophils, neurologic symptoms (numbness/tingling), and elevated MMA are classic for Vitamin B12 deficiency.',
         },
         {
           id: 'C',
           text: 'Sideroblastic anemia',
           isCorrect: false,
           rationale:
-            'Sideroblastic anemia typically presents as a microcytic or dimorphic anemia with ringed sideroblasts and elevated iron/ferritin, not elevated MMA.',
+            'Sideroblastic anemia is typically microcytic or dimorphic with ringed sideroblasts and iron overload, not macrocytic with high MMA.',
         },
         {
           id: 'D',
           text: 'Anemia of chronic inflammation',
           isCorrect: false,
           rationale:
-            'Anemia of chronic disease is normocytic-to-microcytic with low TIBC and normal/elevated ferritin, without megaloblastic changes or elevated MMA.',
+            'Anemia of chronic disease is normocytic to microcytic with normal MMA and no hypersegmented neutrophils.',
         },
       ],
     },
@@ -283,43 +283,43 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-04',
       lessonId: 'hema1-hemostasis-coagulation',
       vignette:
-        'A 9-year-old boy develops prolonged bleeding and a painful knee hemarthrosis after minor playground trauma. Coagulation workup includes a 1:1 mixing study with normal pooled plasma.',
+        'A 9-year-old boy develops prolonged bleeding and a swollen, painful knee (hemarthrosis) after minor trauma. His aPTT is markedly prolonged while PT, platelets, and Thrombin Time are normal, and a 1:1 mix with normal plasma corrects the aPTT.',
       labValues: [
         { label: 'Platelet Count', value: '265 × 10⁹/L', refRange: '150–400 × 10⁹/L', flag: 'N' },
         { label: 'PT', value: '11.4 s', refRange: '10.0–13.0 s', flag: 'N' },
         { label: 'aPTT (initial)', value: '68.5 s', refRange: '25.0–35.0 s', flag: 'H' },
-        { label: 'aPTT (1:1 Mix, immediate)', value: '31.2 s', refRange: '25.0–35.0 s', flag: 'N' },
+        { label: 'aPTT (1:1 Mix, immediate)', value: '31.2 s (Corrected)', refRange: '25.0–35.0 s', flag: 'N' },
         { label: 'Thrombin Time', value: '15.0 s', refRange: '13.0–18.0 s', flag: 'N' },
       ],
-      question: 'Which coagulation abnormality is most consistent with these results?',
+      question: 'Which coagulation disorder best matches these results?',
       options: [
         {
           id: 'A',
-          text: 'Unfractionated heparin contamination',
+          text: 'Heparin contamination',
           isCorrect: false,
           rationale:
-            'Heparin markedly prolongs Thrombin Time (and usually fails to correct in a 1:1 mix), whereas here Thrombin Time is normal and the mix corrects completely.',
+            'Heparin markedly prolongs Thrombin Time and fails to correct in a 1:1 mix, whereas here Thrombin Time is normal and the mix corrects.',
         },
         {
           id: 'B',
-          text: 'Factor VII deficiency',
+          text: 'Factor VII deficiency (extrinsic pathway)',
           isCorrect: false,
           rationale:
-            'Factor VII deficiency belongs to the extrinsic pathway and causes an isolated prolonged PT with a normal aPTT.',
+            'Factor VII deficiency prolongs PT while leaving aPTT normal.',
         },
         {
           id: 'C',
           text: 'Lupus anticoagulant inhibitor',
           isCorrect: false,
           rationale:
-            'Lupus anticoagulant causes a prolonged aPTT that fails to correct on a 1:1 mixing study and typically predisposes to thrombosis rather than hemarthrosis.',
+            'Lupus anticoagulant fails to correct in a 1:1 mixing study and predisposes to clots rather than joint bleeding.',
         },
         {
           id: 'D',
           text: 'Intrinsic pathway factor deficiency (e.g., Factor VIII or IX)',
           isCorrect: true,
           rationale:
-            'Isolated prolongation of aPTT with normal PT, normal platelets, and complete correction on 1:1 mixing with normal pooled plasma indicates an intrinsic factor deficiency (Hemophilia A [VIII] or B [IX] given the hemarthrosis).',
+            'An isolated prolonged aPTT that corrects in a 1:1 mix with normal plasma points to an intrinsic factor deficiency—classically Hemophilia A (VIII) or B (IX) with joint bleeding.',
         },
       ],
     },
@@ -327,7 +327,7 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-05',
       lessonId: 'hema1-hemostasis-coagulation',
       vignette:
-        'A postpartum patient in the ICU develops oozing from venipuncture sites and surgical incisions. A STAT coagulation panel and peripheral blood smear are evaluated.',
+        'A postpartum ICU patient develops diffuse oozing from IV and surgical sites. Her coagulation panel shows low platelets, prolonged PT and aPTT, low fibrinogen, and a markedly elevated D-dimer.',
       labValues: [
         { label: 'Platelet Count', value: '42 × 10⁹/L', refRange: '150–400 × 10⁹/L', flag: 'L' },
         { label: 'PT', value: '24.6 s', refRange: '10.0–13.0 s', flag: 'H' },
@@ -349,21 +349,21 @@ export const hematologySubject: SubjectModule = {
           text: 'Spherocytes; Immune Thrombocytopenic Purpura (ITP)',
           isCorrect: false,
           rationale:
-            'ITP causes isolated thrombocytopenia with normal PT, aPTT, fibrinogen, and D-dimer.',
+            'ITP causes isolated low platelets with normal PT, aPTT, fibrinogen, and D-dimer.',
         },
         {
           id: 'C',
           text: 'Schistocytes; Disseminated Intravascular Coagulation (DIC)',
           isCorrect: true,
           rationale:
-            'Thrombocytopenia, prolonged PT and aPTT, hypofibrinogenemia, and markedly elevated D-dimer reflect consumptive coagulopathy with secondary fibrinolysis (DIC). Microvascular fibrin strands shear RBCs into schistocytes.',
+            'Consumption of both platelets and clotting factors (↓ platelets, ↑ PT/aPTT, ↓ fibrinogen) with active fibrinolysis (↑↑ D-dimer) is classic for DIC; microvascular fibrin strands shear RBCs into schistocytes.',
         },
         {
           id: 'D',
           text: 'Target cells; von Willebrand disease',
           isCorrect: false,
           rationale:
-            'von Willebrand disease affects primary hemostasis and may mildly prolong aPTT (via low Factor VIII), without thrombocytopenia, low fibrinogen, or markedly elevated D-dimer.',
+            'von Willebrand disease affects platelet adhesion and Factor VIII stability, without causing low platelets, low fibrinogen, or markedly elevated D-dimer.',
         },
       ],
     },
@@ -371,41 +371,41 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-06',
       lessonId: 'hema1-erythropoiesis-indices',
       vignette:
-        'A 42-year-old woman is evaluated for progressive fatigue and pallor. Before releasing the manual verification of her CBC, the medical technologist calculates Wintrobe RBC indices from the primary measured parameters.',
+        'A 42-year-old woman is evaluated for fatigue and pallor. Using Wintrobe formulas—MCV = (Hct % × 10) / RBC (ref 80–100 fL) and MCHC = (Hb / Hct %) × 100 (ref 32–36 g/dL)—calculate her indices from the measured values below.',
       labValues: [
         { label: 'RBC', value: '3.00 × 10¹²/L', refRange: '4.00–5.20 × 10¹²/L', flag: 'L' },
-        { label: 'Hemoglobin', value: '7.2 g/dL', refRange: '12.0–15.5 g/dL', flag: 'L' },
-        { label: 'Hematocrit', value: '24.0%', refRange: '36.0–46.0%', flag: 'L' },
+        { label: 'Hemoglobin', value: '8.1 g/dL', refRange: '12.0–15.5 g/dL', flag: 'L' },
+        { label: 'Hematocrit', value: '27.0%', refRange: '36.0–46.0%', flag: 'L' },
       ],
-      question: 'What are the calculated MCV and MCHC, and how is this anemia morphologically classified?',
+      question: 'What are the calculated MCV and MCHC, and how is this anemia classified?',
       options: [
         {
           id: 'A',
           text: 'MCV 72.0 fL, MCHC 33.3 g/dL; microcytic, normochromic.',
           isCorrect: false,
           rationale:
-            'MCV = (24.0 × 10) / 3.00 = 80.0 fL (not 72.0 fL), and MCHC = (7.2 / 24.0) × 100 = 30.0 g/dL (not 33.3 g/dL).',
+            'MCV = (27.0 × 10) / 3.00 = 90.0 fL (not 72.0 fL), and MCHC = (8.1 / 27.0) × 100 = 30.0 g/dL.',
         },
         {
           id: 'B',
-          text: 'MCV 80.0 fL, MCHC 30.0 g/dL; normocytic, hypochromic.',
+          text: 'MCV 90.0 fL, MCHC 30.0 g/dL; normocytic, hypochromic.',
           isCorrect: true,
           rationale:
-            'Using Wintrobe formulas: MCV = (24.0 × 10) / 3.00 = 80.0 fL (within 80–100 fL normocytic range) and MCHC = (7.2 / 24.0) × 100 = 30.0 g/dL (below 32 g/dL, indicating hypochromia).',
+            'MCV = (27.0 × 10) / 3.00 = 90.0 fL (within 80–100 fL = normocytic) and MCHC = (8.1 / 27.0) × 100 = 30.0 g/dL (below 32 g/dL = hypochromic).',
         },
         {
           id: 'C',
-          text: 'MCV 80.0 fL, MCHC 36.0 g/dL; normocytic, normochromic.',
+          text: 'MCV 90.0 fL, MCHC 35.0 g/dL; normocytic, normochromic.',
           isCorrect: false,
           rationale:
-            'While MCV is 80.0 fL, MCHC is (7.2 / 24.0) × 100 = 30.0 g/dL rather than 36.0 g/dL.',
+            'MCV is 90.0 fL, but MCHC is (8.1 / 27.0) × 100 = 30.0 g/dL, which is hypochromic (<32 g/dL).',
         },
         {
           id: 'D',
-          text: 'MCV 125.0 fL, MCHC 30.0 g/dL; macrocytic, hypochromic.',
+          text: 'MCV 111.0 fL, MCHC 30.0 g/dL; macrocytic, hypochromic.',
           isCorrect: false,
           rationale:
-            'MCV divides Hct × 10 by RBC (240 / 3.00 = 80.0 fL); 125.0 fL erroneously reverses the ratio.',
+            'MCV divides (Hct × 10) by RBC (270 / 3.00 = 90.0 fL); 111.0 fL inverts the ratio.',
         },
       ],
     },
@@ -413,41 +413,41 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-07',
       lessonId: 'hema1-erythropoiesis-indices',
       vignette:
-        'A 34-year-old man is evaluated 5 days after an upper gastrointestinal bleed. A manual New Methylene Blue reticulocyte count is 6.0%. At his current hematocrit of 22.5%, the peripheral blood reticulocyte maturation factor is 2.0 days (normal reference Hct = 45.0%).',
+        'A 34-year-old man is evaluated 5 days after a GI bleed. His uncorrected reticulocyte count is 6.0% at a hematocrit of 22.5% (normal Hct = 45.0%; maturation factor = 2.0 days). Recall: CRC = Retic % × (Hct / 45), RPI = CRC / maturation factor, and RPI < 2.0 signals an inadequate marrow response.',
       labValues: [
         { label: 'Hemoglobin', value: '7.5 g/dL', refRange: '13.5–17.5 g/dL', flag: 'L' },
         { label: 'Hematocrit', value: '22.5%', refRange: '41.0–50.0%', flag: 'L' },
         { label: 'Uncorrected Reticulocytes', value: '6.0%', refRange: '0.5–2.0%', flag: 'H' },
       ],
-      question: 'What are the Corrected Reticulocyte Count (CRC) and Reticulocyte Production Index (RPI), and what do they indicate?',
+      question: 'What are the CRC and RPI, and what do they indicate about the bone marrow?',
       options: [
         {
           id: 'A',
-          text: 'CRC = 6.0%, RPI = 3.0; appropriate hyperproliferative bone marrow compensation.',
+          text: 'CRC = 6.0%, RPI = 3.0; appropriate marrow compensation.',
           isCorrect: false,
           rationale:
-            '6.0% is the uncorrected reticulocyte percentage and must first be adjusted by (Patient Hct / 45) before dividing by the maturation factor.',
+            '6.0% is the uncorrected count—you must first multiply by (22.5 / 45.0) = 0.5 to get the CRC before dividing by 2.0.',
         },
         {
           id: 'B',
-          text: 'CRC = 12.0%, RPI = 6.0; excessive marrow response consistent with polycythemia.',
+          text: 'CRC = 12.0%, RPI = 6.0; excessive marrow response.',
           isCorrect: false,
           rationale:
-            'CRC multiplies by (Patient Hct / 45), not (45 / Patient Hct); anemia lowers the proportion of mature RBCs, making the uncorrected percentage appear falsely high.',
+            'CRC multiplies by (Patient Hct / 45), not (45 / Patient Hct); anemia lowers total RBCs, making the uncorrected percentage look falsely high.',
         },
         {
           id: 'C',
-          text: 'CRC = 3.0%, RPI = 1.5; inadequate (hypoproliferative) marrow response for the severity of anemia.',
+          text: 'CRC = 3.0%, RPI = 1.5; inadequate (hypoproliferative) marrow response.',
           isCorrect: true,
           rationale:
-            'CRC = 6.0% × (22.5 / 45.0) = 3.0%, and RPI = 3.0 / 2.0 = 1.5. Because RPI < 2.0, erythropoietic output is inadequately low despite the superficially elevated 6.0% uncorrected count.',
+            'CRC = 6.0% × (22.5 / 45.0) = 3.0%, and RPI = 3.0 / 2.0 = 1.5. Because RPI < 2.0, bone marrow erythropoiesis is inadequately low for the degree of anemia.',
         },
         {
           id: 'D',
-          text: 'CRC = 1.5%, RPI = 3.0; robust marrow regeneration driven by premature shift reticulocytes.',
+          text: 'CRC = 1.5%, RPI = 3.0; strong marrow regeneration.',
           isCorrect: false,
           rationale:
-            'This swaps CRC (3.0%) and RPI (1.5); RPI is always smaller than CRC when the maturation factor exceeds 1.0.',
+            'This swaps CRC (3.0%) and RPI (1.5); dividing by a maturation factor > 1 always makes RPI smaller than CRC.',
         },
       ],
     },
@@ -455,7 +455,7 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-08',
       lessonId: 'hema1-erythropoiesis-indices',
       vignette:
-        'A 29-year-old man who underwent emergency splenectomy after abdominal trauma returns for routine follow-up. Wright-Giemsa peripheral blood smear review shows normocytic erythrocytes containing single, round, dense dark-purple eccentric inclusions alongside mild thrombocytosis.',
+        'A 29-year-old man who had an emergency splenectomy returns for follow-up. His Wright-Giemsa smear shows normocytic RBCs with single, round, dense dark-purple eccentric nuclear inclusions and mild thrombocytosis.',
       labValues: [
         { label: 'Hemoglobin', value: '13.8 g/dL', refRange: '13.5–17.5 g/dL', flag: 'N' },
         { label: 'MCV', value: '88.4 fL', refRange: '80.0–100.0 fL', flag: 'N' },
@@ -466,31 +466,31 @@ export const hematologySubject: SubjectModule = {
       options: [
         {
           id: 'A',
-          text: 'Basophilic stippling; precipitated ribosomal RNA granules diagnostic of lead poisoning.',
+          text: 'Basophilic stippling; precipitated RNA granules seen in lead poisoning.',
           isCorrect: false,
           rationale:
-            'Basophilic stippling presents as multiple fine or coarse dispersed blue granules throughout the erythrocyte rather than a single round eccentric dot.',
+            'Basophilic stippling appears as many scattered blue dots across the RBC rather than a single round eccentric nuclear dot.',
         },
         {
           id: 'B',
-          text: 'Pappenheimer bodies; aggregated ferritin clusters indicating severe sideroblastic anemia.',
+          text: 'Pappenheimer bodies; iron-containing clusters seen in sideroblastic anemia.',
           isCorrect: false,
           rationale:
-            'Pappenheimer bodies typically form multiple small irregular peripheral clusters requiring Prussian blue confirmation, whereas single round dense nuclear dots post-splenectomy are Howell-Jolly bodies.',
+            'Pappenheimer bodies are small irregular clusters of iron granules (Prussian blue positive), not solitary dense DNA nuclear dots.',
         },
         {
           id: 'C',
-          text: 'Heinz bodies; denatured hemoglobin precipitates uniquely visualized on Wright-Giemsa stain.',
+          text: 'Heinz bodies; denatured hemoglobin visible on routine Wright-Giemsa stain.',
           isCorrect: false,
           rationale:
-            'Heinz bodies are not visible on Wright-Giemsa smears and require supravital staining such as crystal violet or brilliant cresyl blue.',
+            'Heinz bodies cannot be seen on Wright-Giemsa stain and require a supravital stain like crystal violet.',
         },
         {
           id: 'D',
-          text: 'Howell-Jolly bodies; residual nuclear DNA fragments no longer pitted by a functioning spleen.',
+          text: 'Howell-Jolly bodies; nuclear DNA remnants no longer removed by a functioning spleen.',
           isCorrect: true,
           rationale:
-            'Howell-Jolly bodies are solitary round basophilic DNA nuclear remnants normally removed by splenic macrophage pitting; they are classic markers of splenectomy or functional asplenia (often with post-splenectomy thrombocytosis).',
+            'Howell-Jolly bodies are solitary round basophilic DNA fragments normally pitted out by splenic macrophages, making them a classic post-splenectomy finding.',
         },
       ],
     },
@@ -498,7 +498,7 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-09',
       lessonId: 'hema1-anemias-hemoglobinopathies',
       vignette:
-        'A 61-year-old woman with longstanding active rheumatoid arthritis is evaluated for worsening anemia. Her CBC shows mild microcytosis, and an iron panel is ordered to guide management.',
+        'A 61-year-old woman with longstanding active rheumatoid arthritis is evaluated for worsening mild microcytic anemia. Her iron studies show low serum iron, low TIBC, and elevated serum ferritin.',
       labValues: [
         { label: 'Hemoglobin', value: '9.8 g/dL', refRange: '12.0–15.5 g/dL', flag: 'L' },
         { label: 'MCV', value: '76.2 fL', refRange: '80.0–100.0 fL', flag: 'L' },
@@ -506,35 +506,35 @@ export const hematologySubject: SubjectModule = {
         { label: 'TIBC', value: '210 µg/dL', refRange: '250–450 µg/dL', flag: 'L' },
         { label: 'Serum Ferritin', value: '260 ng/mL', refRange: '15–150 ng/mL', flag: 'H' },
       ],
-      question: 'Which condition best matches this iron profile and underlying pathophysiology?',
+      question: 'Which condition best matches this iron panel and mechanism?',
       options: [
         {
           id: 'A',
-          text: 'Anemia of chronic disease (inflammation); hepcidin-mediated macrophage iron sequestration lowers serum iron and TIBC while raising ferritin.',
+          text: 'Anemia of chronic disease (inflammation); hepcidin traps iron in macrophages, lowering serum iron and TIBC while raising ferritin.',
           isCorrect: true,
           rationale:
-            'Chronic inflammation induces hepcidin, which degrades ferroportin and traps iron inside macrophages/hepatocytes—producing low serum iron, low TIBC, and normal-to-elevated ferritin.',
+            'Inflammation increases hepcidin, blocking iron release from storage cells—producing the classic pattern of low serum iron, low TIBC, and normal-to-high ferritin.',
         },
         {
           id: 'B',
-          text: 'Iron deficiency anemia; depleted total body iron stores decrease TIBC and raise ferritin.',
+          text: 'Iron deficiency anemia; depleted iron stores lower serum iron and raise ferritin.',
           isCorrect: false,
           rationale:
-            'Uncomplicated iron deficiency anemia shows low serum ferritin (<15 ng/mL) and elevated TIBC (>450 µg/dL).',
+            'Uncomplicated iron deficiency anemia shows LOW ferritin (<15 ng/mL) and HIGH TIBC (>450 µg/dL).',
         },
         {
           id: 'C',
-          text: 'β-Thalassemia minor; impaired β-globin synthesis markedly reduces TIBC and serum iron.',
+          text: 'β-Thalassemia minor; reduced globin synthesis markedly lowers serum iron and TIBC.',
           isCorrect: false,
           rationale:
-            'β-Thalassemia minor typically shows normal serum iron and normal TIBC alongside microcytic erythrocytosis (Mentzer index < 13) and elevated HbA2.',
+            'β-Thalassemia minor typically has normal serum iron and TIBC alongside an elevated RBC count and high HbA2.',
         },
         {
           id: 'D',
-          text: 'Sideroblastic anemia; defective heme synthesis depletes serum iron and serum ferritin.',
+          text: 'Sideroblastic anemia; impaired heme synthesis lowers serum iron and ferritin.',
           isCorrect: false,
           rationale:
-            'Sideroblastic anemia causes iron overload with elevated serum iron, elevated ferritin, and ringed sideroblasts in the marrow.',
+            'Sideroblastic anemia causes iron overload with HIGH serum iron and HIGH ferritin, plus ringed sideroblasts in the marrow.',
         },
       ],
     },
@@ -542,42 +542,42 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-10',
       lessonId: 'hema1-anemias-hemoglobinopathies',
       vignette:
-        'A 22-year-old asymptomatic pregnant woman undergoes hemoglobinopathy screening. Alkaline cellulose acetate electrophoresis (pH 8.6) demonstrates ~58% HbA and a second ~40% band at the "C" position near the cathode. Follow-up citrate agar electrophoresis (pH 6.2) reveals the second band migrating with HbA rather than at the distinct HbC position.',
+        'An asymptomatic 22-year-old woman undergoes hemoglobinopathy screening. Alkaline cellulose acetate electrophoresis (pH 8.6) shows 58% HbA and a 40% band in the "C" position. On confirmatory acid citrate agar (pH 6.2), that second band migrates with HbA rather than at the separate HbC position.',
       labValues: [
         { label: 'Hemoglobin', value: '12.1 g/dL', refRange: '12.0–15.5 g/dL', flag: 'N' },
         { label: 'MCV', value: '74.0 fL', refRange: '80.0–100.0 fL', flag: 'L' },
-        { label: 'Cellulose Acetate (pH 8.6)', value: '58% HbA / 40% "C" band', refRange: '95–98% HbA', flag: 'H' },
-        { label: 'Citrate Agar (pH 6.2)', value: 'Migrates with HbA', refRange: 'Separates HbC from HbE', flag: 'N' },
+        { label: 'Cellulose Acetate (pH 8.6)', value: '58% HbA / 40% "C" band', refRange: 'Anode → Cathode: A–F–S–C', flag: 'H' },
+        { label: 'Citrate Agar (pH 6.2)', value: 'Second band migrates with HbA', refRange: 'Separates HbC from comigrating variants', flag: 'N' },
       ],
-      question: 'Which hemoglobin variant is most likely present in this patient?',
+      question: 'Which hemoglobin variant is most likely present?',
       options: [
         {
           id: 'A',
-          text: 'Hemoglobin C trait (HbAC), because HbC comigrates with HbA on citrate agar at pH 6.2.',
+          text: 'Hemoglobin C trait (HbAC)',
           isCorrect: false,
           rationale:
-            'On citrate agar (pH 6.2), HbC separates distinctly toward the cathode/origin away from HbA; it does not migrate with HbA.',
+            'On acid citrate agar (pH 6.2), true HbC forms a distinct separate band away from HbA rather than migrating with HbA.',
         },
         {
           id: 'B',
-          text: 'Hemoglobin S trait (HbAS), because HbS migrates in the "C" position at alkaline pH 8.6.',
+          text: 'Hemoglobin S trait (HbAS)',
           isCorrect: false,
           rationale:
-            'At pH 8.6, HbS migrates in the S position (comigrating with HbD and HbG) between HbF and HbC, not at the C position.',
+            'At alkaline pH 8.6, HbS runs in the "S" position between HbF and HbC—not at the "C" position.',
         },
         {
           id: 'C',
-          text: 'Hereditary persistence of fetal hemoglobin (HbF), because HbF is slowest at pH 8.6.',
+          text: 'Hereditary persistence of fetal hemoglobin (HbF)',
           isCorrect: false,
           rationale:
-            'On alkaline cellulose acetate, HbF migrates faster than HbS and HbC (order anode-to-cathode: A–F–S–C), and on citrate agar HbF moves ahead of HbA toward the anode.',
+            'At pH 8.6, HbF migrates just behind HbA (order A–F–S–C), not in the slowest "C" position.',
         },
         {
           id: 'D',
-          text: 'Hemoglobin E trait (HbAE), which comigrates with HbC at pH 8.6 and migrates with HbA on citrate agar.',
+          text: 'Hemoglobin E trait (HbAE)',
           isCorrect: true,
           rationale:
-            'HbE, HbO-Arab, and HbA2 comigrate with HbC at pH 8.6. Citrate agar (pH 6.2) resolves them: HbC forms a distinct separate band while HbE migrates with HbA, typically presenting with mild microcytosis (~40% HbE in trait).',
+            'HbE comigrates with HbC at alkaline pH 8.6, then separates by migrating with HbA on citrate agar (pH 6.2)—typically presenting with mild microcytosis and ~30–40% variant.',
         },
       ],
     },
@@ -585,42 +585,42 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-11',
       lessonId: 'hema1-hemostasis-coagulation',
       vignette:
-        'A pre-operative coagulation screen on a healthy 26-year-old athlete returns with prolonged PT and aPTT. Prior to releasing the results or ordering factor assays, the technologist checks the light-blue 3.2% sodium citrate collection tube and finds it was filled to only 52% of its required fill mark.',
+        'A healthy 26-year-old athlete has prolonged PT and aPTT on a pre-op coagulation screen. Before releasing results, the technologist inspects the light-blue 3.2% sodium citrate tube and sees it was only half filled (52% of the required 9:1 blood-to-citrate fill mark).',
       labValues: [
         { label: 'PT', value: '17.8 s', refRange: '10.0–13.0 s', flag: 'H' },
         { label: 'aPTT', value: '49.5 s', refRange: '25.0–35.0 s', flag: 'H' },
         { label: 'Fibrinogen (Clauss)', value: '280 mg/dL', refRange: '200–400 mg/dL', flag: 'N' },
         { label: 'Citrate Tube Fill Volume', value: '52% of nominal', refRange: '90–100% (9:1 ratio)', flag: 'L' },
       ],
-      question: 'What caused the prolonged PT and aPTT, and what is the correct laboratory action?',
+      question: 'Why are PT and aPTT prolonged, and what is the proper laboratory action?',
       options: [
         {
           id: 'A',
-          text: 'Excess unbound sodium citrate chelated reagent calcium; reject the specimen and recollect to the 9:1 fill line.',
+          text: 'Excess unbound citrate bound reagent calcium; reject the tube and recollect to the 9:1 fill mark.',
           isCorrect: true,
           rationale:
-            'A light-blue tube requires a strict 9:1 blood-to-citrate ratio. Underfilling leaves excess unbound citrate in the plasma, which binds reagent Ca²⁺ during testing and spuriously prolongs both PT and aPTT; the sample must be rejected and redrawn.',
+            'Underfilling leaves excess sodium citrate relative to blood volume, chelating reagent calcium during testing and falsely prolonging PT and aPTT. The specimen must be rejected and redrawn.',
         },
         {
           id: 'B',
-          text: 'Excess blood volume depleted citrate and generated microclots; perform a 1:1 mixing study before reporting.',
+          text: 'Excess blood volume caused microclots; run a 1:1 mixing study on the same plasma.',
           isCorrect: false,
           rationale:
-            'Underfilling creates excess anticoagulant (citrate) relative to plasma rather than excess blood; a mixing study cannot salvage an improperly anticoagulated specimen.',
+            'An underfilled tube has too little blood (excess anticoagulant), and a mixing study cannot fix an invalid collection.',
         },
         {
           id: 'C',
-          text: 'Subclinical Vitamin K deficiency depleted Factors VII and XII; release results with a Vitamin K comment.',
+          text: 'Mild Vitamin K deficiency; release the results with a clinical note.',
           isCorrect: false,
           rationale:
-            'Factor XII is not Vitamin K-dependent, and results from an underfilled (<90%) citrate tube are preanalytically invalid and must not be reported.',
+            'Results from a short-draw (<90% filled) citrate tube are preanalytically invalid and should never be released.',
         },
         {
           id: 'D',
-          text: 'Common pathway Factor X deficiency; run a Thrombin Time on the same plasma to confirm.',
+          text: 'Common pathway Factor X deficiency; add a Thrombin Time on the same specimen.',
           isCorrect: false,
           rationale:
-            'Thrombin Time bypasses Factor X, and diagnostic testing should never proceed on an underfilled citrate specimen.',
+            'Thrombin Time does not test Factor X, and further testing should not be run on an underfilled citrate specimen.',
         },
       ],
     },
@@ -628,43 +628,43 @@ export const hematologySubject: SubjectModule = {
       id: 'hema1-q-12',
       lessonId: 'hema1-hemostasis-coagulation',
       vignette:
-        'A 36-year-old woman with systemic lupus erythematosus and an unprovoked deep vein thrombosis has an isolated prolonged aPTT before starting anticoagulation. A 1:1 mixing study with normal pooled plasma and a Dilute Russell Viper Venom Time (DRVVT) screen/confirm panel are performed.',
+        'A 36-year-old woman with systemic lupus erythematosus (SLE) and a deep vein thrombosis has an isolated prolonged aPTT. Her aPTT fails to correct in a 1:1 mix with normal plasma, and her DRVVT screen/confirm ratio is elevated (meaning excess phospholipid corrects the clotting time).',
       labValues: [
         { label: 'PT', value: '11.8 s', refRange: '10.0–13.0 s', flag: 'N' },
         { label: 'aPTT (initial)', value: '58.0 s', refRange: '25.0–35.0 s', flag: 'H' },
-        { label: 'aPTT (1:1 Mix, immediate)', value: '54.2 s', refRange: '25.0–35.0 s', flag: 'H' },
-        { label: 'aPTT (1:1 Mix, 2-hr 37°C)', value: '55.0 s', refRange: '25.0–35.0 s', flag: 'H' },
-        { label: 'DRVVT Screen/Confirm Ratio', value: '1.85', refRange: '<1.20', flag: 'H' },
+        { label: 'aPTT (1:1 Mix, immediate)', value: '54.2 s (No correction)', refRange: '25.0–35.0 s', flag: 'H' },
+        { label: 'aPTT (1:1 Mix, 2-hr 37°C)', value: '55.0 s (No correction)', refRange: '25.0–35.0 s', flag: 'H' },
+        { label: 'DRVVT Screen/Confirm Ratio', value: '1.85', refRange: '<1.20 (High = phospholipid correction)', flag: 'H' },
       ],
       question: 'Which diagnosis best explains these coagulation findings?',
       options: [
         {
           id: 'A',
-          text: 'Severe Factor VIII deficiency (Hemophilia A), because aPTT stays prolonged at 2 hours.',
+          text: 'Hemophilia A (Factor VIII deficiency)',
           isCorrect: false,
           rationale:
-            'Factor VIII deficiency corrects immediately into the reference range in a 1:1 mix because normal pooled plasma supplies ~50% Factor VIII activity.',
+            'Factor VIII deficiency corrects immediately in a 1:1 mix with normal plasma and causes bleeding rather than thrombosis.',
         },
         {
           id: 'B',
-          text: 'Lupus anticoagulant inhibitor, evidenced by failure to correct on 1:1 mixing and phospholipid neutralization on DRVVT.',
+          text: 'Lupus anticoagulant inhibitor',
           isCorrect: true,
           rationale:
-            'Failure of a prolonged aPTT to correct immediately or after 2-hour incubation indicates a circulating inhibitor. An elevated DRVVT screen/confirm ratio demonstrates correction by excess phospholipid, confirming lupus anticoagulant—which paradoxically increases thrombosis risk.',
+            'Failure to correct on 1:1 mixing indicates a circulating inhibitor, and correction with excess phospholipid (positive DRVVT ratio) confirms lupus anticoagulant—which paradoxically increases clotting risk (DVT).',
         },
         {
           id: 'C',
-          text: 'Factor XII deficiency, which causes venous thrombosis and resists correction on 1:1 mixing.',
+          text: 'Factor XII deficiency',
           isCorrect: false,
           rationale:
-            'Factor XII deficiency corrects completely in a 1:1 mixing study and does not produce a positive DRVVT screen/confirm ratio.',
+            'Factor XII deficiency is a factor deficiency, so it corrects completely on a 1:1 mix and does not give a positive DRVVT.',
         },
         {
           id: 'D',
-          text: 'Acquired Factor VIII autoantibody, which typically causes deep vein thrombosis and normalizes with excess phospholipid.',
+          text: 'Acquired Factor VIII autoantibody',
           isCorrect: false,
           rationale:
-            'Factor VIII autoantibodies typically exhibit time- and temperature-dependent inhibition (worsening after 1–2 h incubation at 37°C), cause severe bleeding rather than thrombosis, and do not show phospholipid-neutralizable DRVVT positivity.',
+            'Factor VIII autoantibodies typically cause severe bleeding (not DVT), worsen after 2-hour incubation, and are not neutralized by excess phospholipid on DRVVT.',
         },
       ],
     },

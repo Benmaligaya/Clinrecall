@@ -8,7 +8,9 @@ import {
 } from '../index';
 import { clinicalMicroscopySubject } from '../clinical-microscopy';
 import { immunologySerologySubject } from '../immunology-serology';
+import { LAB_SHIFT_CASES } from '../lab-shift-cases';
 import { microbiologySubject } from '../microbiology';
+import { RESERVE_CASES } from '../reserve-cases';
 import { uploadedPdfSubject } from '../uploaded-pdf';
 
 describe('Full 6-subject MedTech curriculum registry', () => {
@@ -33,16 +35,20 @@ describe('Full 6-subject MedTech curriculum registry', () => {
     }
   });
 
-  it('enforces globally unique IDs across all 18 lessons, 60 flashcards, and 72 MCQs', () => {
+  it('enforces globally unique IDs across all 18 lessons, 60 flashcards, and 90 MCQs (main, reserve, and lab shift)', () => {
     const lessonIds = SUBJECTS.flatMap((s) => s.lessons.map((l) => l.id));
     const flashcardIds = SUBJECTS.flatMap((s) => s.flashcards.map((c) => c.id));
-    const mcqIds = SUBJECTS.flatMap((s) => s.mcqs.map((q) => q.id));
+    const mainMcqIds = SUBJECTS.flatMap((s) => s.mcqs.map((q) => q.id));
+    const reserveMcqIds = Object.values(RESERVE_CASES).flat().map((q) => q.id);
+    const labShiftMcqIds = LAB_SHIFT_CASES.map(({ mcq }) => mcq.id);
 
     expect(lessonIds).toHaveLength(18);
     expect(flashcardIds).toHaveLength(60);
-    expect(mcqIds).toHaveLength(72);
+    expect(mainMcqIds).toHaveLength(72);
+    expect(reserveMcqIds).toHaveLength(12);
+    expect(labShiftMcqIds).toHaveLength(6);
 
-    const allIds = [...lessonIds, ...flashcardIds, ...mcqIds];
+    const allIds = [...lessonIds, ...flashcardIds, ...mainMcqIds, ...reserveMcqIds, ...labShiftMcqIds];
     expect(new Set(allIds).size).toBe(allIds.length);
   });
 

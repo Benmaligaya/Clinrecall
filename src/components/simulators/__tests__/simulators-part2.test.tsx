@@ -173,7 +173,7 @@ describe('BodyFluidsSim', () => {
 });
 
 describe('SimulatorRenderer', () => {
-  it('renders without error for all 6 VisualSimId values', () => {
+  it('renders without error for all 6 VisualSimId values', async () => {
     const simCases: Array<{ simId: VisualSimId; preset?: string; expectedText: RegExp }> = [
       { simId: 'spectrophotometry', preset: 'beer-lambert', expectedText: /Beer-Lambert/i },
       { simId: 'rbc-coagulation', preset: 'rbc-morphometry', expectedText: /RBC Morphometry/i },
@@ -187,7 +187,7 @@ describe('SimulatorRenderer', () => {
       const { unmount } = render(
         <SimulatorRenderer simId={testCase.simId} preset={testCase.preset} />,
       );
-      expect(screen.getAllByText(testCase.expectedText).length).toBeGreaterThan(0);
+      expect((await screen.findAllByText(testCase.expectedText)).length).toBeGreaterThan(0);
       unmount();
     }
   });

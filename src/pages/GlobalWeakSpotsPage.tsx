@@ -8,7 +8,7 @@ import { getWeakSpotItems } from '../lib/weakSpots';
 import { useStudy } from '../store/StudyContext';
 
 /**
- * Cross-subject Weak Spots remediation page unifying missed MCQs and flagged flashcards.
+ * Cross-subject Weak Spots remediation for missed MCQs.
  */
 export function GlobalWeakSpotsPage() {
   const { state } = useStudy();
@@ -38,7 +38,7 @@ export function GlobalWeakSpotsPage() {
               </h1>
             </div>
             <p className="mt-1 text-sm text-[#5B5475] dark:text-[#A59EC4]">
-              Graduate missed MCQs with 2 consecutive correct answers across rounds and clear flagged flashcards with Good or Easy.
+              Clear each missed case with 2 consecutive correct answers across rounds.
             </p>
           </div>
 

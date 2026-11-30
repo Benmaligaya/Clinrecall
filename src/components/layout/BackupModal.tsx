@@ -24,6 +24,7 @@ export function BackupModal({ isOpen, onClose }: BackupModalProps) {
   const titleId = useId();
   const textareaId = useId();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const [rawJson, setRawJson] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
@@ -31,12 +32,18 @@ export function BackupModal({ isOpen, onClose }: BackupModalProps) {
   const [exportNotice, setExportNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!isOpen) {
-      setRawJson('');
-      setError(null);
-      setPreviewState(null);
-      setExportNotice(null);
+    if (isOpen) {
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      return;
     }
+
+    setRawJson('');
+    setError(null);
+    setPreviewState(null);
+    setExportNotice(null);
+    previousFocusRef.current?.focus();
+    previousFocusRef.current = null;
   }, [isOpen]);
 
   useEffect(() => {
@@ -97,7 +104,7 @@ export function BackupModal({ isOpen, onClose }: BackupModalProps) {
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setExportNotice(`Downloaded ${filename}`);
   };
 

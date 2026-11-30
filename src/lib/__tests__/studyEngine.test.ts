@@ -1,44 +1,6 @@
 import { createElement, type ReactNode } from 'react';
 import { act, render, renderHook, screen } from '@testing-library/react';
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-
-function ensureLocalStorage(): Storage {
-  const existing = window.localStorage;
-  if (existing && typeof existing.getItem === 'function') {
-    return existing;
-  }
-  const store = new Map<string, string>();
-  const memoryStorage: Storage = {
-    get length() {
-      return store.size;
-    },
-    clear() {
-      store.clear();
-    },
-    getItem(key: string) {
-      return store.get(key) ?? null;
-    },
-    key(index: number) {
-      return Array.from(store.keys())[index] ?? null;
-    },
-    removeItem(key: string) {
-      store.delete(key);
-    },
-    setItem(key: string, value: string) {
-      store.set(key, String(value));
-    },
-  };
-  Object.defineProperty(window, 'localStorage', {
-    value: memoryStorage,
-    configurable: true,
-    writable: true,
-  });
-  return memoryStorage;
-}
-
-beforeAll(() => {
-  ensureLocalStorage();
-});
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SubjectModule } from '../../data/types';
 import { usePomodoro } from '../../hooks/usePomodoro';
 import { StudyProvider, useStudy } from '../../store/StudyContext';
@@ -230,18 +192,14 @@ describe('Weak spots lifecycle', () => {
     });
   });
 
-  it('collects weak MCQs and needsReview flashcards in getWeakSpotItems', () => {
+  it('collects missed cases without including optional flashcards', () => {
     const state = createDefaultState();
     state.mcqs['cc-mcq-1'] = recordMcqAttempt(undefined, false);
     state.flashcards['cc-fc-1'] = scheduleFlashcard(undefined, 'again', 1000);
     state.flashcards['cc-fc-2'] = scheduleFlashcard(undefined, 'good', 1000);
 
     const items = getWeakSpotItems(SAMPLE_SUBJECTS, state);
-    expect(items).toHaveLength(2);
-    expect(items.some((item) => item.kind === 'mcq' && item.mcq.id === 'cc-mcq-1')).toBe(true);
-    expect(
-      items.some((item) => item.kind === 'flashcard' && item.card.id === 'cc-fc-1')
-    ).toBe(true);
+    expect(items.map(({ mcq }) => mcq.id)).toEqual(['cc-mcq-1']);
   });
 });
 
@@ -296,6 +254,27 @@ describe('Storage & backup validation', () => {
 
     saveStudyState(validState);
     expect(loadStudyState()).toEqual(validState);
+  });
+
+  it('rejects fractional integer counters, prototype keys, and deduplicates completedLessons in backups', () => {
+    const fractionalXp = JSON.stringify({ ...createDefaultState(), xp: 12.5 });
+    expect(parseAndValidateBackup(fractionalXp).ok).toBe(false);
+
+    const rawProtoJson = `{"version":1,"theme":"light","flashcards":{},"mcqs":{"__proto__":{"attempts":1,"lastCorrect":true,"weakStreak":null,"mastered":true}},"completedLessons":[],"xp":0,"pomodoroSessionsCompleted":0,"updatedAt":1000}`;
+    expect(parseAndValidateBackup(rawProtoJson).ok).toBe(false);
+
+    const rawConstructorJson = `{"version":1,"theme":"light","flashcards":{"constructor":{"repetitions":1,"intervalDays":1,"easeFactor":2.5,"dueAt":1000,"needsReview":false}},"mcqs":{},"completedLessons":[],"xp":0,"pomodoroSessionsCompleted":0,"updatedAt":1000}`;
+    expect(parseAndValidateBackup(rawConstructorJson).ok).toBe(false);
+
+    const dupLessons = JSON.stringify({
+      ...createDefaultState(),
+      completedLessons: ['cc-l-1', 'cc-l-1', 'cc-l-2'],
+    });
+    const parsedDup = parseAndValidateBackup(dupLessons);
+    expect(parsedDup.ok).toBe(true);
+    if (parsedDup.ok) {
+      expect(parsedDup.state.completedLessons).toEqual(['cc-l-1', 'cc-l-2']);
+    }
   });
 });
 

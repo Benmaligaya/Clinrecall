@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -14,44 +14,6 @@ import { CaseMcqRunner } from '../CaseMcqRunner';
 import { WeakSpotsDrill } from '../WeakSpotsDrill';
 import { LessonView } from '../LessonView';
 
-function ensureLocalStorage(): Storage {
-  const existing = window.localStorage;
-  if (existing && typeof existing.getItem === 'function') {
-    return existing;
-  }
-  const store = new Map<string, string>();
-  const memoryStorage: Storage = {
-    get length() {
-      return store.size;
-    },
-    clear() {
-      store.clear();
-    },
-    getItem(key: string) {
-      return store.get(key) ?? null;
-    },
-    key(index: number) {
-      return Array.from(store.keys())[index] ?? null;
-    },
-    removeItem(key: string) {
-      store.delete(key);
-    },
-    setItem(key: string, value: string) {
-      store.set(key, String(value));
-    },
-  };
-  Object.defineProperty(window, 'localStorage', {
-    value: memoryStorage,
-    configurable: true,
-    writable: true,
-  });
-  return memoryStorage;
-}
-
-beforeAll(() => {
-  ensureLocalStorage();
-});
-
 beforeEach(() => {
   window.localStorage.clear();
   document.documentElement.classList.remove('dark');
@@ -59,7 +21,12 @@ beforeEach(() => {
 
 function renderWithProviders(ui: ReactNode) {
   return render(
-    <MemoryRouter>
+    <MemoryRouter
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <StudyProvider>{ui}</StudyProvider>
     </MemoryRouter>
   );
@@ -380,7 +347,7 @@ describe('CaseMcqRunner', () => {
 });
 
 describe('WeakSpotsDrill', () => {
-  it('displays missed MCQs (0/2) and again flashcards, runs single-pass rounds, updates to 1/2, offers Start Next Recovery Round, and celebrates at 0 remaining', async () => {
+  it('clears missed cases across two rounds without requiring flagged flashcards', async () => {
     const user = userEvent.setup();
     const initial = createDefaultState();
     const targetMcq = clinicalChemistrySubject.mcqs[0]!;
@@ -393,22 +360,16 @@ describe('WeakSpotsDrill', () => {
 
     renderWithProviders(<WeakSpotsDrill subjectId="clinical-chemistry" />);
 
-    // Displays both missed MCQ (0/2) and 'again' flashcard (Needs Review)
+    // Flagged flashcards remain outside the case recovery queue.
     expect(screen.getByText('0/2')).toBeInTheDocument();
-    expect(screen.getByText(/needs review/i)).toBeInTheDocument();
+    expect(screen.queryByText(targetCard.front)).not.toBeInTheDocument();
     expect(screen.getByText(targetMcq.question)).toBeInTheDocument();
 
     // Answer MCQ right once -> updates badge to 1/2
     await user.click(screen.getByRole('button', { name: new RegExp(correctOpt.text.slice(0, 24).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i') }));
     expect(screen.getByText('1/2')).toBeInTheDocument();
 
-    // Advance to the flashcard in the same single-pass round (MCQ is NOT repeated immediately back-to-back)
-    await user.click(screen.getByRole('button', { name: /next item/i }));
-    expect(screen.getByText(targetCard.front)).toBeInTheDocument();
-
-    // Flip and rate Good to clear the flashcard weak spot
-    await user.click(screen.getByRole('button', { name: /flip card/i }));
-    await user.click(screen.getByRole('button', { name: /good/i }));
+    await user.click(screen.getByRole('button', { name: /finish round/i }));
 
     // Round 1 ends -> 1/2 MCQ remains -> Start Next Recovery Round shown
     const nextRoundBtn = screen.getByRole('button', { name: /start next recovery round/i });
@@ -425,7 +386,7 @@ describe('WeakSpotsDrill', () => {
 
     expect(screen.getByText(/all weak spots cleared/i)).toBeInTheDocument();
     expect(loadStudyState().mcqs[targetMcq.id]?.weakStreak).toBeNull();
-    expect(loadStudyState().flashcards[targetCard.id]?.needsReview).toBe(false);
+    expect(loadStudyState().flashcards[targetCard.id]?.needsReview).toBe(true);
   });
 });
 

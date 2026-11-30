@@ -98,6 +98,7 @@ export interface MCQProgress {
   lastCorrect: boolean;
   weakStreak: number | null;
   mastered: boolean;
+  lastAttemptDay?: number;
 }
 
 export interface StudyState {
@@ -107,6 +108,10 @@ export interface StudyState {
   mcqs: Record<string, MCQProgress>;
   completedLessons: string[];
   xp: number;
+  dailyXp?: number;
+  dailyXpDay?: number;
+  streakDays?: number;
+  lastActiveDay?: number;
   pomodoroSessionsCompleted: number;
   updatedAt: number;
 }

@@ -7,12 +7,13 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import { CaseMcqRunner } from '../components/study/CaseMcqRunner';
+import { DailyCaseQuiz } from '../components/study/DailyCaseQuiz';
 import { FlashcardDeck } from '../components/study/FlashcardDeck';
 import { LabMascot } from '../components/study/LabMascot';
 import { LessonView } from '../components/study/LessonView';
 import { WeakSpotsDrill } from '../components/study/WeakSpotsDrill';
 import { getSubjectById } from '../data/subjects';
+import { getAvailableCases } from '../lib/dailyCases';
 import { isFlashcardDue } from '../lib/srs';
 import { SUBJECT_THEMES } from '../lib/theme';
 import { getWeakSpotItems } from '../lib/weakSpots';
@@ -26,12 +27,13 @@ type SubjectDeckMode = 'due' | 'all';
  */
 export function SubjectWorkspacePage() {
   const { subjectId } = useParams<{ subjectId: string }>();
-  const { state } = useStudy();
+  const { state, stateVersion } = useStudy();
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('mcqs');
   const [deckMode, setDeckMode] = useState<SubjectDeckMode>('due');
   const [queueSeedVersion, setQueueSeedVersion] = useState<number>(0);
 
   const subject = subjectId ? getSubjectById(subjectId) : undefined;
+  const subjectList = useMemo(() => (subject ? [subject] : []), [subject]);
 
   useEffect(() => {
     setActiveTab('mcqs');
@@ -46,17 +48,22 @@ export function SubjectWorkspacePage() {
       .map((card) => card.id);
   }, [state.flashcards, subject]);
 
-  // Snapshot the active deck queue per subject/mode/explicit refresh so rating cards does not reset deck progress mid-session.
+  // Snapshot the active deck queue per subject/mode/explicit refresh/backup restore so rating cards does not reset deck progress mid-session.
   const [snapshotDueIds, setSnapshotDueIds] = useState<string[]>(() => liveDueIds);
 
   useEffect(() => {
     setSnapshotDueIds(liveDueIds);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [subjectId, deckMode, queueSeedVersion]);
+  }, [subjectId, deckMode, queueSeedVersion, stateVersion]);
 
   const subjectWeakCount = useMemo(
-    () => (subject ? getWeakSpotItems([subject], state).length : 0),
-    [state, subject]
+    () => (subject ? getWeakSpotItems(subjectList, state).length : 0),
+    [state, subject, subjectList]
+  );
+
+  const availableCaseCount = useMemo(
+    () => (subject ? getAvailableCases(subjectList, state.mcqs).items.length : 0),
+    [state.mcqs, subject, subjectList]
   );
 
   if (!subject) {
@@ -99,11 +106,6 @@ export function SubjectWorkspacePage() {
           .map((card) => ({ card, subject: subject.meta }))
       : subject.flashcards.map((card) => ({ card, subject: subject.meta }));
 
-  const mcqItems = subject.mcqs.map((mcq) => ({
-    mcq,
-    subject: subject.meta,
-  }));
-
   const tabs: Array<{
     id: WorkspaceTab;
     label: string;
@@ -113,7 +115,7 @@ export function SubjectWorkspacePage() {
     {
       id: 'mcqs',
       label: 'Case MCQs',
-      badge: `${subject.mcqs.length}`,
+      badge: `${availableCaseCount}`,
       icon: ClipboardList,
     },
     {
@@ -124,7 +126,7 @@ export function SubjectWorkspacePage() {
     },
     {
       id: 'flashcards',
-      label: 'Flashcards',
+      label: 'Flashcards (optional)',
       badge: `${liveDueIds.length} due`,
       icon: Layers,
     },
@@ -269,9 +271,11 @@ export function SubjectWorkspacePage() {
       )}
 
       {activeTab === 'mcqs' && (
-        <CaseMcqRunner
-          items={mcqItems}
+        <DailyCaseQuiz
+          key={subject.meta.id}
+          subjects={subjectList}
           title={`${subject.meta.shortCode} Case MCQs`}
+          batchSize={4}
         />
       )}
 
