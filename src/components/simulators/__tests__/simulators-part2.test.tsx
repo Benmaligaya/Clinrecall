@@ -170,6 +170,24 @@ describe('BodyFluidsSim', () => {
     expect(sweatMarker).toHaveAttribute('cy');
     expect(sweatMarker.style.transform).not.toContain('translate');
   });
+
+  it('supports Synovial Fluid & Seminal Fluid tabs with crystal birefringence and Eosin-Nigrosin presets', async () => {
+    const user = userEvent.setup();
+    render(<BodyFluidsSim initialPreset="synovial-fluid" />);
+
+    expect(screen.getByTestId('synovial-microscopy').textContent).toMatch(/Monosodium Urate/i);
+    await user.click(screen.getByRole('button', { name: /perpendicular/i }));
+    expect(screen.getByText(/Compensated Field · Slow Ray Perpendicular/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('tab', { name: /seminal fluid/i }));
+    expect(screen.getByTestId('seminal-conc').textContent).toMatch(/20–160 million\/mL/i);
+
+    await user.click(screen.getByRole('button', { name: /necrospermia/i }));
+    expect(screen.getByTestId('seminal-viability').textContent).toMatch(/82% RED/i);
+
+    await user.click(screen.getByRole('button', { name: /medico-legal/i }));
+    expect(screen.getByTestId('seminal-barbiero-crystals')).toBeInTheDocument();
+  });
 });
 
 describe('SimulatorRenderer', () => {

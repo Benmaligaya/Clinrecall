@@ -344,6 +344,33 @@ describe('CaseMcqRunner', () => {
     expect(screen.getByText(TEST_MCQS[1]!.mcq.question)).toBeInTheDocument();
     expect(screen.queryByText(/quiz complete/i)).not.toBeInTheDocument();
   });
+
+  it('supports True/False (2-option) questions with T/F keyboard shortcuts and rationales for both options', async () => {
+    const user = userEvent.setup();
+    const tfQuiz: Array<{ mcq: CaseMCQ; subject: SubjectMeta }> = [
+      {
+        mcq: {
+          id: 'test-tf-1',
+          lessonId: 'cc1-spectrophotometry',
+          vignette: 'Synovial fluid contains high hyaluronic acid.',
+          question: 'True or False: 3% acetic acid should be avoided as a synovial WBC diluting fluid.',
+          options: [
+            { id: 'A', text: 'True', isCorrect: true, rationale: 'True: acetic acid causes mucin clot formation.' },
+            { id: 'B', text: 'False', isCorrect: false, rationale: 'False is wrong because acetic acid clots hyaluronate.' },
+          ],
+        },
+        subject: TEST_SUBJECT,
+      },
+    ];
+
+    renderWithProviders(<CaseMcqRunner items={tfQuiz} title="T/F Check" />);
+    expect(screen.getByText(/true or false · lab concept/i)).toBeInTheDocument();
+
+    await user.keyboard('t');
+    expect(screen.getByText('True: acetic acid causes mucin clot formation.')).toBeInTheDocument();
+    expect(screen.getByText('False is wrong because acetic acid clots hyaluronate.')).toBeInTheDocument();
+    expect(screen.getByText(/review both rationales above before advancing/i)).toBeInTheDocument();
+  });
 });
 
 describe('WeakSpotsDrill', () => {

@@ -18,7 +18,7 @@ describe('daily practice cases', () => {
     const seen = firstSet.map(({ mcq }) => mcq.id);
     const next = getAvailableCases(SUBJECTS, state.mcqs, after * 12);
     expect(after - before).toBe(1);
-    expect(next.items).toHaveLength(60);
+    expect(next.items).toHaveLength(68);
     expect(next.items.every(({ mcq }) => !seen.includes(mcq.id))).toBe(true);
     expect(getAvailableCases([clinicalChemistrySubject], state.mcqs).items).toHaveLength(10);
   });
@@ -34,7 +34,7 @@ describe('daily practice cases', () => {
         state.mcqs[mcq.id] = recordMcqAttempt(undefined, true);
       }
     }
-    expect(ids.size).toBe(84);
+    expect(ids.size).toBe(92);
     const reserve = getAvailableCases(SUBJECTS, state.mcqs);
     expect(reserve.reserve).toBe(true);
     expect(reserve.items).toHaveLength(12);

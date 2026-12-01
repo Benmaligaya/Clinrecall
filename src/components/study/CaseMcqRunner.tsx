@@ -110,6 +110,7 @@ export function McqQuestionCard({
 }: McqQuestionCardProps) {
   const theme = SUBJECT_THEMES[subject.accent];
   const isAnswered = selectedOptionId !== null;
+  const isTrueFalse = mcq.options.length === 2;
   const chosenOption = mcq.options.find((opt) => opt.id === selectedOptionId);
 
   useEffect(() => {
@@ -127,8 +128,14 @@ export function McqQuestionCard({
           c: 2,
           d: 3,
         };
-        const idx = keyMap[event.key.toLowerCase()];
-        const targetOption = idx !== undefined ? mcq.options[idx] : undefined;
+        const lowerKey = event.key.toLowerCase();
+        const idx =
+          isTrueFalse && lowerKey === 't'
+            ? mcq.options.findIndex((opt) => opt.text.trim().toLowerCase() === 'true')
+            : isTrueFalse && lowerKey === 'f'
+              ? mcq.options.findIndex((opt) => opt.text.trim().toLowerCase() === 'false')
+              : keyMap[lowerKey];
+        const targetOption = idx !== undefined && idx >= 0 ? mcq.options[idx] : undefined;
         if (targetOption) {
           event.preventDefault();
           onSelectOption(targetOption);
@@ -144,14 +151,14 @@ export function McqQuestionCard({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isAnswered, mcq.options, onAdvance, onSelectOption]);
+  }, [isAnswered, isTrueFalse, mcq.options, onAdvance, onSelectOption]);
 
   return (
     <div className="studio-card space-y-5 p-6 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7C3AED] dark:text-[#C4B5FD]">
           <ClipboardList className="h-4 w-4" aria-hidden="true" />
-          Clinical Case Vignette
+          {isTrueFalse ? 'True or False · Lab Concept' : 'Clinical Case Vignette'}
         </span>
         {statusBadge}
       </div>
@@ -168,10 +175,10 @@ export function McqQuestionCard({
         {mcq.question}
       </h3>
 
-      {!isAnswered && <HintButton hint={hint} clue={CASE_HINTS[mcq.id] ?? 'Identify the finding that most directly distinguishes two plausible choices.'} />}
+      {!isAnswered && <HintButton hint={hint} clue={CASE_HINTS[mcq.id] ?? 'Identify the finding that most directly distinguishes the choices.'} />}
 
-      {/* Options with immediate 4-option rationales after answering */}
-      <div className="space-y-3">
+      {/* Options with immediate rationales after answering */}
+      <div className={isTrueFalse ? 'grid gap-3 sm:grid-cols-2' : 'space-y-3'}>
         {mcq.options.map((option) => {
           const isSelected = option.id === selectedOptionId;
           let optionStyle =
@@ -293,7 +300,9 @@ export function McqQuestionCard({
                   : 'Added to Weak Spots for recovery • +5 XP'}
               </div>
               <div className="text-xs text-[#5B5475] dark:text-[#A59EC4]">
-                Review all four rationales above before advancing.
+                {isTrueFalse
+                  ? 'Review both rationales above before advancing.'
+                  : 'Review all four rationales above before advancing.'}
               </div>
             </div>
           </div>

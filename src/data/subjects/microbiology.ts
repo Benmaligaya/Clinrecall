@@ -150,35 +150,22 @@ export const microbiologySubject: SubjectModule = {
         { label: 'Squamous Epithelial Cells', value: '28 /LPF', refRange: '<10 /LPF (acceptable)', flag: 'H' },
         { label: 'Neutrophils (PMNs)', value: '3 /LPF', refRange: '>25 /LPF (acceptable)', flag: 'L' },
       ],
-      question: 'What is the proper laboratory action for this sputum specimen?',
+      question:
+        'True or False: Because this expectorated sputum Gram stain shows 28 squamous epithelial cells/LPF and 3 neutrophils (PMNs)/LPF, the specimen is acceptable for full bacterial identification and susceptibility testing.',
       options: [
         {
           id: 'A',
-          text: 'Perform full identification and susceptibility testing on all growing colonies',
+          text: 'True',
           isCorrect: false,
           rationale:
-            'Working up normal oral flora from a poor-quality sputum gives misleading results and can lead to unnecessary antibiotic treatment.',
+            'True is incorrect because >10 squamous epithelial cells/LPF with <25 PMNs/LPF indicates heavy saliva contamination rather than a lower-airway exudate; working up oral flora yields misleading results.',
         },
         {
           id: 'B',
-          text: 'Repeat the Gram stain using a longer acetone-alcohol decolorization step',
-          isCorrect: false,
-          rationale:
-            'High squamous epithelial cells and low PMNs reflect specimen collection quality, not a staining error.',
-        },
-        {
-          id: 'C',
-          text: 'Report "No pathogens isolated" without requesting a new sample',
-          isCorrect: false,
-          rationale:
-            'Because this sample is mostly saliva, a true lung infection cannot be ruled out—a fresh deep-cough specimen is needed.',
-        },
-        {
-          id: 'D',
-          text: 'Reject the specimen as saliva-contaminated and request a newly collected deep-cough sputum',
+          text: 'False',
           isCorrect: true,
           rationale:
-            'More than 10 squamous epithelial cells/LPF with very few PMNs shows heavy saliva contamination rather than a lower-airway exudate, so the sample should be rejected and recollected.',
+            'More than 10 squamous epithelial cells/LPF with very few PMNs shows heavy saliva contamination rather than lower-airway inflammation, so the specimen must be rejected and a fresh deep-cough sputum requested.',
         },
       ],
     },
@@ -487,35 +474,22 @@ export const microbiologySubject: SubjectModule = {
         { label: 'Erythromycin (15 µg) Zone', value: '6 mm (Resistant)', refRange: '≥23 mm (Susceptible)', flag: 'L' },
         { label: 'Clindamycin (2 µg) Zone', value: '22 mm with D-shaped flattening toward erythromycin', refRange: 'Circular ≥21 mm', flag: 'L' },
       ],
-      question: 'How should the laboratory interpret and report these susceptibility results?',
+      question:
+        'True or False: The flattened, D-shaped clindamycin zone facing the erythromycin disk indicates inducible clindamycin resistance (positive D-test), so clindamycin must be reported as resistant alongside cefoxitin-confirmed MRSA.',
       options: [
         {
           id: 'A',
-          text: 'MRSA with inducible clindamycin resistance (positive D-test); report clindamycin as RESISTANT',
+          text: 'True',
           isCorrect: true,
           rationale:
-            'Cefoxitin resistance (≤21 mm) confirms MRSA (mecA/PBP2a). The flattened D-zone shows inducible clindamycin resistance (erm gene), so clindamycin can fail clinically and must be reported resistant.',
+            'Cefoxitin resistance (≤21 mm) confirms MRSA (mecA/PBP2a), and the flattened D-zone toward erythromycin demonstrates inducible clindamycin resistance (erm gene), so clindamycin can fail clinically and must be reported resistant.',
         },
         {
           id: 'B',
-          text: 'MSSA with a negative D-test; report clindamycin as SUSCEPTIBLE',
+          text: 'False',
           isCorrect: false,
           rationale:
-            'A negative D-test shows a fully round clindamycin zone, and a 14 mm cefoxitin zone confirms MRSA rather than MSSA.',
-        },
-        {
-          id: 'C',
-          text: 'Vancomycin-resistant S. aureus (VRSA); repeat testing on MacConkey agar',
-          isCorrect: false,
-          rationale:
-            'Cefoxitin screens for methicillin resistance (MRSA), not vancomycin resistance, and S. aureus cannot grow on MacConkey agar.',
-        },
-        {
-          id: 'D',
-          text: 'Antibiotic synergy between erythromycin and clindamycin',
-          isCorrect: false,
-          rationale:
-            'Flattening of the clindamycin zone toward erythromycin represents antagonism/inducible resistance, not synergy.',
+            'False is incorrect because a flattened clindamycin zone facing erythromycin reflects antagonism/inducible resistance (not a round negative D-test), and the 14 mm cefoxitin zone confirms MRSA.',
         },
       ],
     },
@@ -573,35 +547,22 @@ export const microbiologySubject: SubjectModule = {
         { label: 'IMViC Profile', value: 'Indole (−), MR (−), VP (+), Citrate (+)', refRange: 'N/A', flag: 'N' },
         { label: 'Motility', value: 'Non-motile', refRange: 'N/A', flag: 'N' },
       ],
-      question: 'Which encapsulated Enterobacterales species matches this profile?',
+      question:
+        'True or False: Large mucoid pink colonies on MacConkey agar that are non-motile and indole-negative with an IMViC profile of (− − + +) identify Escherichia coli rather than Klebsiella pneumoniae.',
       options: [
         {
           id: 'A',
-          text: 'Escherichia coli',
+          text: 'True',
           isCorrect: false,
           rationale:
-            'E. coli also ferments lactose (pink on MacConkey, A/A on TSI), but its IMViC profile is (+ + − −) (Indole +, MR +) and it is usually motile.',
+            'True is incorrect because E. coli has an IMViC profile of (+ + − −) (indole-positive, MR-positive) and is typically motile without heavy mucoid encapsulation.',
         },
         {
           id: 'B',
-          text: 'Klebsiella pneumoniae',
+          text: 'False',
           isCorrect: true,
           rationale:
-            'Klebsiella pneumoniae forms mucoid pink colonies from its large polysaccharide capsule, gives TSI A/A with gas and IMViC (− − + +), and is strictly non-motile.',
-        },
-        {
-          id: 'C',
-          text: 'Enterobacter cloacae',
-          isCorrect: false,
-          rationale:
-            'Enterobacter shares the (− − + +) IMViC pattern, but unlike Klebsiella it is motile and lacks the heavy mucoid capsule.',
-        },
-        {
-          id: 'D',
-          text: 'Serratia marcescens',
-          isCorrect: false,
-          rationale:
-            'Serratia marcescens is a slow lactose fermenter (colorless at 24 h on MacConkey) and is motile.',
+            'These findings identify Klebsiella pneumoniae, which forms large mucoid pink colonies from its polysaccharide capsule, gives TSI A/A with gas and IMViC (− − + +), and is strictly non-motile.',
         },
       ],
     },

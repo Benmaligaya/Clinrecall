@@ -29,22 +29,28 @@ describe('Full 6-subject MedTech curriculum registry', () => {
   it('passes validateSubjectModule with zero errors and expected counts for every subject', () => {
     for (const subject of SUBJECTS) {
       expect(validateSubjectModule(subject)).toEqual([]);
-      expect(subject.lessons).toHaveLength(3);
-      expect(subject.flashcards).toHaveLength(10);
-      expect(subject.mcqs).toHaveLength(12);
+      if (subject.meta.id === 'uploaded-pdf') {
+        expect(subject.lessons).toHaveLength(5);
+        expect(subject.flashcards).toHaveLength(16);
+        expect(subject.mcqs).toHaveLength(20);
+      } else {
+        expect(subject.lessons).toHaveLength(3);
+        expect(subject.flashcards).toHaveLength(10);
+        expect(subject.mcqs).toHaveLength(12);
+      }
     }
   });
 
-  it('enforces globally unique IDs across all 18 lessons, 60 flashcards, and 90 MCQs (main, reserve, and lab shift)', () => {
+  it('enforces globally unique IDs across all 20 lessons, 66 flashcards, and 98 MCQs (main, reserve, and lab shift)', () => {
     const lessonIds = SUBJECTS.flatMap((s) => s.lessons.map((l) => l.id));
     const flashcardIds = SUBJECTS.flatMap((s) => s.flashcards.map((c) => c.id));
     const mainMcqIds = SUBJECTS.flatMap((s) => s.mcqs.map((q) => q.id));
     const reserveMcqIds = Object.values(RESERVE_CASES).flat().map((q) => q.id);
     const labShiftMcqIds = LAB_SHIFT_CASES.map(({ mcq }) => mcq.id);
 
-    expect(lessonIds).toHaveLength(18);
-    expect(flashcardIds).toHaveLength(60);
-    expect(mainMcqIds).toHaveLength(72);
+    expect(lessonIds).toHaveLength(20);
+    expect(flashcardIds).toHaveLength(66);
+    expect(mainMcqIds).toHaveLength(80);
     expect(reserveMcqIds).toHaveLength(12);
     expect(labShiftMcqIds).toHaveLength(6);
 
@@ -56,8 +62,8 @@ describe('Full 6-subject MedTech curriculum registry', () => {
     const allFlashcards = getAllFlashcards();
     const allMcqs = getAllMcqs();
 
-    expect(allFlashcards).toHaveLength(60);
-    expect(allMcqs).toHaveLength(72);
+    expect(allFlashcards).toHaveLength(66);
+    expect(allMcqs).toHaveLength(80);
     expect(allMcqs.length).toBeGreaterThan(allFlashcards.length);
     expect(allFlashcards[0]?.subject.id).toBe('clinical-chemistry');
     expect(allMcqs[0]?.subject.id).toBe('clinical-chemistry');
@@ -112,20 +118,26 @@ describe('Full 6-subject MedTech curriculum registry', () => {
       'body-fluids',
       'body-fluids',
       'body-fluids',
+      'body-fluids',
+      'body-fluids',
     ]);
     expect(uploadedPdfSubject.lessons.map((l) => l.visualPreset)).toEqual([
       'sputum-sweat',
       'amniotic-flm',
       'csf-meningitis',
+      'synovial-fluid',
+      'seminal-fluid',
     ]);
   });
 
-  it('distributes correct MCQ option letters across A-D in every subject', () => {
+  it('distributes correct MCQ option letters across A-D and includes True/False items in every subject', () => {
     for (const subject of SUBJECTS) {
       const correctIds = subject.mcqs.map(
         (mcq) => mcq.options.find((o) => o.isCorrect)?.id,
       );
       expect(new Set(correctIds)).toEqual(new Set(['A', 'B', 'C', 'D']));
+      expect(subject.mcqs.some((mcq) => mcq.options.length === 2)).toBe(true);
+      expect(subject.mcqs.some((mcq) => mcq.options.length === 4)).toBe(true);
     }
   });
 });

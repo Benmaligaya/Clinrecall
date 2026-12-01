@@ -195,35 +195,22 @@ export const immunologySerologySubject: SubjectModule = {
         { label: 'Serum β-hCG (undiluted)', value: '200 mIU/mL', refRange: '<5 mIU/mL (non-pregnant)', flag: 'H' },
         { label: 'Serum β-hCG (1:100 dilution)', value: '500,000 mIU/mL', refRange: 'Gestational reference', flag: 'H' },
       ],
-      question: 'What caused the falsely low undiluted β-hCG result?',
+      question:
+        'True or False: In this one-step sandwich immunoassay, extreme β-hCG excess saturated capture and detection antibodies separately so both could not bind the same molecule simultaneously, causing a falsely low undiluted result (high-dose hook effect).',
       options: [
         {
           id: 'A',
-          text: 'Prozone effect from excess endogenous anti-hCG antibodies',
-          isCorrect: false,
+          text: 'True',
+          isCorrect: true,
           rationale:
-            'Prozone involves excess patient antibody. Here, the patient has an overwhelming excess of β-hCG antigen.',
+            'In a one-step sandwich assay, extreme β-hCG excess binds capture and detection antibodies on separate molecules so few complete sandwiches form until the sample is diluted (high-dose hook effect).',
         },
         {
           id: 'B',
-          text: 'Heterophile antibody bridging between assay antibodies',
+          text: 'False',
           isCorrect: false,
           rationale:
-            'Heterophile antibodies bridge capture and detection antibodies without analyte, producing a falsely HIGH undiluted result rather than a falsely low one.',
-        },
-        {
-          id: 'C',
-          text: 'Cross-reactivity with luteinizing hormone (LH)',
-          isCorrect: false,
-          rationale:
-            'LH cross-reactivity would mildly increase an undiluted β-hCG reading, not suppress it to 200 mIU/mL.',
-        },
-        {
-          id: 'D',
-          text: 'High-dose hook effect from excess β-hCG saturating capture and detection antibodies separately',
-          isCorrect: true,
-          rationale:
-            'In a one-step sandwich assay, extreme β-hCG excess binds capture and detection antibodies on separate molecules so few complete sandwiches form until the sample is diluted.',
+            'False is incorrect because capture and detection antibodies cannot both bridge the same β-hCG molecule when analyte greatly outnumbers them, and the rise from 200 to 500,000 mIU/mL after 1:100 dilution confirms a high-dose hook effect.',
         },
       ],
     },
@@ -280,35 +267,22 @@ export const immunologySerologySubject: SubjectModule = {
         { label: 'EBV VCA-IgG', value: 'Positive', refRange: 'Negative', flag: 'H' },
         { label: 'EBV EBNA-IgG', value: 'Negative', refRange: 'Negative', flag: 'N' },
       ],
-      question: 'Which stage of EBV infection matches this serologic profile?',
+      question:
+        'True or False: Positive VCA-IgG alongside negative EBNA-IgG confirms that this student has a past resolved EBV infection rather than acute primary infectious mononucleosis.',
       options: [
         {
           id: 'A',
-          text: 'Acute primary EBV infectious mononucleosis',
-          isCorrect: true,
+          text: 'True',
+          isCorrect: false,
           rationale:
-            'Positive Monospot and VCA-IgM with negative EBNA-IgG is the classic acute primary EBV pattern. Anti-EBNA IgG appears weeks to months later during recovery.',
+            'Past resolved EBV infection requires positive EBNA-IgG and negative VCA-IgM/Monospot. Here, EBNA-IgG is still negative while Monospot and VCA-IgM are positive.',
         },
         {
           id: 'B',
-          text: 'Past resolved EBV infection',
-          isCorrect: false,
+          text: 'False',
+          isCorrect: true,
           rationale:
-            'Past resolved infection shows negative VCA-IgM with positive VCA-IgG and positive EBNA-IgG.',
-        },
-        {
-          id: 'C',
-          text: 'Cytomegalovirus (CMV) mononucleosis',
-          isCorrect: false,
-          rationale:
-            'CMV mononucleosis is heterophile-negative (Monospot negative) and would not generate positive EBV VCA-IgM.',
-        },
-        {
-          id: 'D',
-          text: 'EBV-naive (never infected)',
-          isCorrect: false,
-          rationale:
-            'An EBV-naive individual tests negative for all EBV antibodies (VCA-IgM, VCA-IgG, and EBNA-IgG).',
+            'Anti-EBNA IgG appears weeks to months later during recovery. Positive Monospot, VCA-IgM, and VCA-IgG with negative EBNA-IgG is the classic profile of acute primary EBV infectious mononucleosis.',
         },
       ],
     },
@@ -536,35 +510,22 @@ export const immunologySerologySubject: SubjectModule = {
         { label: 'Serum C3', value: '132 mg/dL', refRange: '88–201 mg/dL', flag: 'N' },
         { label: 'Serum C4', value: '28 mg/dL', refRange: '16–47 mg/dL', flag: 'N' },
       ],
-      question: 'Which complement defect explains undetectable CH50 and AH50 with normal C3 and C4?',
+      question:
+        'True or False: Undetectable CH50 and AH50 with normal C3 and C4 pinpoint a deficiency in the shared terminal Membrane Attack Complex (C5–C9), explaining this patient’s recurrent Neisseria meningitidis infections.',
       options: [
         {
           id: 'A',
-          text: 'Terminal Membrane Attack Complex (C5–C9) deficiency',
+          text: 'True',
           isCorrect: true,
           rationale:
             'Both CH50 and AH50 depend on the shared terminal pathway (C5–C9) to lyse target RBCs. Normal C3 and C4 rule out early-pathway defects and pinpoint a C5–C9 deficiency, which classically predisposes to recurrent Neisseria infections.',
         },
         {
           id: 'B',
-          text: 'Hereditary C2 deficiency',
+          text: 'False',
           isCorrect: false,
           rationale:
-            'C2 is exclusive to the classical pathway, so C2 deficiency causes CH50 = 0 while leaving AH50 completely normal.',
-        },
-        {
-          id: 'C',
-          text: 'C1-esterase inhibitor (C1-INH) deficiency',
-          isCorrect: false,
-          rationale:
-            'C1-INH deficiency (hereditary angioedema) leads to uncontrolled C1 activation and markedly LOW C4 levels, not normal C4 with recurrent Neisseria infections.',
-        },
-        {
-          id: 'D',
-          text: 'Immune-complex complement consumption in active SLE',
-          isCorrect: false,
-          rationale:
-            'Active immune-complex consumption lowers serum C3 and C4 levels alongside CH50.',
+            'False is incorrect because early classical-pathway defects (e.g., C2 deficiency) leave AH50 normal and immune-complex consumption lowers C3 and C4; only a shared terminal C5–C9 defect abolishes both CH50 and AH50 while sparing C3 and C4.',
         },
       ],
     },

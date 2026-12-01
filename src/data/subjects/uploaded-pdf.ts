@@ -5,9 +5,9 @@ export const uploadedPdfSubject: SubjectModule = {
     id: 'uploaded-pdf',
     name: 'Uploaded PDF: Body Fluids (AUBF)',
     shortCode: 'Uploaded PDF',
-    tagline: 'Sputum, BAL, Sweat Test, Amniotic Fluid, hCG & CSF (Lovendino AUBF Notes)',
+    tagline: 'Sputum, BAL, Sweat Test, Amniotic Fluid, CSF, Synovial & Seminal Fluid (Lovendino AUBF Notes)',
     accent: 'sky',
-    examFocus: '3-tube CSF differentiation, meningitis panels, FLM/Liley OD 450, sputum macroscopy & sweat Cl⁻',
+    examFocus: 'CSF 3-tube & meningitis, FLM/Liley OD 450, sputum & sweat Cl⁻, synovial crystals/groups, & semen analysis',
   },
   lessons: [
     {
@@ -65,6 +65,44 @@ export const uploadedPdfSubject: SubjectModule = {
         'Traumatic tap (1>2>3, clot+, clear supernatant) vs. ICH (1=2=3, clot−, xanthochromic supernatant, erythrophages); correct -1 WBC/700 RBCs and -8 mg/dL protein/10,000 RBCs (Henry) or -1 mg/dL/1,200 RBCs (Strasinger).',
         'CSF protein indices: Albumin Index <9 (intact BBB); IgG Index >0.77 + ≥2 CSF-only oligoclonal bands = MS (also ENeNG); Beta-2 transferrin ("tau") identifies CSF leak.',
         'Lactate is inversely proportional to CSF glucose (>35 mg/dL bacterial, >25 mg/dL TB/fungal); LDH flips from 1>2>3>4>5 to 5>4>3>2>1 in bacterial meningitis.',
+      ],
+    },
+    {
+      id: 'up-synovial-fluid',
+      title: 'Synovial Fluid, Joint Disorders & Crystals',
+      estimatedMinutes: 18,
+      feynmanSummary:
+        'Synovial fluid (from the Latin word for "egg") cushions movable diarthroses like egg white between cartilage surfaces. Because synoviocytes pack it with hyaluronic acid, healthy joint fluid stretches into a 4–6 cm string, carries almost no cells (<200 WBCs/µL), and never clots—so a watery, cloudy, blood-stained, or crystal-loaded joint aspirate immediately tells you which joint group you are dealing with.',
+      labPrinciple:
+        'Collected by arthrocentesis (normal ~3.5 mL vs. >25 mL in inflammation; normal synovial fluid does not clot, though diseased joints may). Distribute tubes carefully: Microbiology = sodium heparin; Hematology = sodium heparin or liquid EDTA (NEVER use powdered anticoagulants or lithium heparin because they interfere with crystal identification); Chemistry = nonanticoagulant; Glucose = sodium fluoride. Normal viscosity forms a 4–6 cm string; the Ropes/Mucin clot test (Hyaluronate Polymerization Test) uses 2–5% acetic acid (Strasinger 5th/6th ed: Good = solid clot, Fair = soft clot, Low = friable clot, Poor = no clot; 3rd ed: Poor = friable, Very Poor = no clot). For WBC counts (most frequent count; normal WBC <200/µL, RBC <2,000/µL; normal diff <65% monocytes/macrophages, <25% neutrophils [>25% suggests sepsis], <15% lymphocytes), use NSS with methylene blue, 0.3% hypotonic saline, or saline with saponin—NEVER use acetic acid as diluting fluid because it causes clot formation. Treat viscous specimens with a pinch of hyaluronidase per 0.5 mL fluid or 1 drop 0.05% hyaluronidase in phosphate buffer per mL (incubate at 37°C for 5 min). Chemistry: 8-hr fasting blood − SF glucose <10 mg/dL normal (difference widens in infection), lactate <250 mg/dL (↑ in infection), protein <3 g/dL (↑ in inflammatory/hemorrhagic), uric acid = blood (↑ in gout). Micro/Serology: Staphylococcus aureus (#1), Streptococcus, Haemophilus influenzae, Neisseria gonorrhoeae; SLE/RA autoantibodies and Borrelia burgdorferi (Lyme).',
+      clinicalCorrelation:
+        'Color/clarity clues: colorless to pale yellow = normal, deeper yellow = inflammation, greenish tinge = bacterial infection, red = traumatic tap/hemorrhagic arthritis, milky = crystals. Cells & inclusions: LE cell (neutrophil with ingested round body → SLE), Reiter cell (vacuolated macrophage with ingested neutrophils → Reiter syndrome/nonspecific inflammation), RA cell/ragocyte (neutrophil with dark cytoplasmic immune-complex granules → RA), Cartilage cells (large multinucleated → OA), Rice bodies (macroscopically resemble polished rice, collagen + fibrin → TB, septic & RA), Fat droplets (Sudan stain+ → trauma/chronic inflammation), and Hemosiderin inclusions (pigmented villonodular synovitis). Polarizing microscopy detects presence of birefringence; compensated polarizing microscopy (red compensator between crystals and analyzer) distinguishes crystal identity: Monosodium urate (MSU; gout) = needles, negative birefringence (yellow when aligned parallel to slow ray); Calcium pyrophosphate (CPPD; pseudogout) = rhombic squares/rods, positive birefringence (blue parallel to slow ray); Cholesterol = notched rhombic plates, negative; Corticosteroid = flat variable plates, + and −; Calcium oxalate = envelopes, negative (renal dialysis); Apatite (CaPO4) = small particles needing EM, no birefringence (OA). Joint disorder groups: I Non-inflammatory (OA: clear yellow, good viscosity, WBC <1,000/µL, PMNs <30%, normal glucose); IIa Inflammatory Immunologic (RA/SLE: cloudy yellow, poor viscosity, WBC 2,000–75,000/µL, PMNs >50%, ↓ glucose, +autoantibodies); IIb Crystal-induced (Gout/Pseudogout: cloudy/milky, low viscosity, WBC up to 100,000/µL, PMNs <70%, ↓ glucose, +crystals); III Septic (cloudy yellow-green, variable viscosity, WBC 50–100,000/µL, PMNs >75%, ↓ glucose, +culture/Gram stain); IV Hemorrhagic (cloudy red, low viscosity, WBC/PMNs = blood, normal glucose, +RBCs).',
+      visualSimId: 'body-fluids',
+      visualPreset: 'synovial-fluid',
+      highYieldPearls: [
+        'Tubes & diluents: NEVER use powdered anticoagulants or lithium heparin (interfere with crystals); NEVER use acetic acid as WBC diluting fluid (causes clotting—treat viscous fluid with hyaluronidase).',
+        'Ropes/Mucin clot (2–5% acetic acid) tests hyaluronic acid polymerization; normal string length is 4–6 cm.',
+        'Compensated polarized light: MSU = needles, negative birefringence (YELLOW parallel to slow ray, Gout); CPPD = rhombic/rods, positive birefringence (BLUE parallel to slow ray, Pseudogout).',
+        'Distinct joint cells: LE cell (SLE), Reiter cell (vacuolated macrophage w/ PMNs), RA cell/ragocyte (immune-complex granules), Rice bodies (collagen/fibrin in TB/septic/RA), Hemosiderin (PVNS).',
+      ],
+    },
+    {
+      id: 'up-seminal-fluid',
+      title: 'Seminal Fluid, Fertility & Medico-Legal Analysis',
+      estimatedMinutes: 20,
+      feynmanSummary:
+        'Semen is a timed relay race built by four glands: the testes/epididymis contribute just 5% as swimming sperm, while seminal vesicles supply 60–70% alkaline fructose fuel and the prostate adds acidic clotting-then-liquefying enzymes. Testing it within 1 hour of collection—only after 30–60 minutes of liquefaction—tracks fertility, post-vasectomy clearance, and forensic evidence.',
+      labPrinciple:
+        'Reasons for testing: fertility, post-vasectomy clearance, and forensic (alleged rape). Composition: 5% spermatozoa (seminiferous tubules spermatogenesis + Sertoli nurse cells; epididymis maturation/motility), 60–70% seminal fluid (seminal vesicles — major contributor, rich in fructose), 20–30% prostatic fluid (acidic; proteins, zinc, citric acid, enzymes for coagulation & liquefaction), 5% bulbourethral/Cowper’s gland (thick alkaline mucus neutralizing acidity). Collection: 2–3 days abstinence (≤5 days), entire ejaculate (masturbation, coitus interruptus, or nonlubricated rubber/silastic condom—never regular lubricated condoms/urine-contaminated), delivered ≤1 hour at RT, keep at 37°C, analyze after liquefaction (30–60 min). Normal values: gray-white translucent w/ musty/bleach odor, volume 2–5 mL, viscosity pours in droplets (0 watery to 4 gel-like; high lowers motility), pH 7.2–8.0 (high = infection, low = high prostatic fluid). Improved Neubauer count (1:20 w/ cold water [most common], formalin, or NaHCO3; shortcut 2 WBC sq × 100,000 or 5 RBC sq × 1,000,000; long `[count × dilution] / [squares × 0.2]`) or Makler chamber (undiluted, heat-immobilized): normal concentration 20–160 million/mL, total count ≥40 million/ejaculate (`concentration × volume`), motility >50% within 1 hr & quality ≥2.0 (WHO 4.0 a rapid straight-line to 0 d immotile). Morphology (Papanicolaou stain of choice; head 5×3 µm, acrosome 1/2 head / 2/3 nucleus): routine >30%, Kruger strict >14%.',
+      clinicalCorrelation:
+        'Abnormal colors: white turbidity = high WBCs/infection; red/brown = RBCs; yellow = prolonged abstinence/urine/meds. Varicocele (hardening of testicular veins) is the most common cause of male infertility and shows tapered sperm heads. Sperm viability (Modified Bloom’s test with Eosin & Nigrosin): live sperm stay unstained/bluish-white (normal ≥75%), dead sperm stain red. Test fructose within 2 hours or freeze to prevent fructolysis (Resorcinol = + orange-red color; normal ≥1.3 µmol/ejaculate, ↓ = low seminal fluid). Chemical markers: neutral α-glucosidase ≥20 mU (↓ = epididymis disorder); zinc ≥2.4 µmol, citric acid ≥52 µmol, ACP ≥200 U (↓ = low prostatic fluid). Antisperm antibodies: MAR detects IgG (normal <10% motile sperm attached); Immunobead detects IgG/IgM/IgA and localizes head/neck/tail. Round cells (WBCs + spermatids <1 M/mL): >1 M WBCs/mL = infection, >1 M spermatids/mL = disrupted spermatogenesis. Terminology (A-ANO): Aspermia (no ejaculate), Azoospermia (no sperm), Necrospermia (immotile/dead sperm), Oligospermia (decreased concentration). Sperm function tests: hamster egg penetration, cervical mucus penetration, hypo-osmotic swelling (membrane integrity/viability), in vitro acrosome reaction. Post-vasectomy check starts 2 months after surgery until 2 consecutive monthly samples show zero sperm. Medico-legal (alleged rape): microscopy, UV fluorescence, ACP, Glycoprotein p30 (more specific), Florence test (choline; iodine + KI → dark brown rhombic crystals, non-specific), Barbiero’s test (spermine; saturated picric acid + TCA → yellow leaf-like crystals, very specific), ABO, DNA.',
+      visualSimId: 'body-fluids',
+      visualPreset: 'seminal-fluid',
+      highYieldPearls: [
+        'Collect after 2–3 days abstinence (≤5 days), deliver ≤1 hour, incubate at 37°C, and test after 30–60 min liquefaction; normal concentration 20–160 M/mL, total ≥40 M/ejaculate.',
+        'Seminal vesicle = 60–70% fluid + fructose (Resorcinol+ orange-red); Prostate = 20–30% acidic fluid w/ zinc, citric acid, ACP, & liquefaction enzymes; Bulbourethral = 5% alkaline mucus.',
+        'Modified Bloom’s (Eosin-Nigrosin) viability: live = unstained/bluish-white (≥75%), dead = red; Papanicolaou is stain of choice for morphology (>30% routine, >14% Kruger strict); Varicocele → tapered head.',
+        'Forensic semen tests: p30 (more specific protein), Florence (choline, I₂ + KI → dark brown rhombic crystals), Barbiero’s (spermine, picric acid + TCA → yellow leaf-like crystals, very specific). Post-vasectomy: 2 mo after, until 2 consecutive monthly specimens have no sperm.',
       ],
     },
   ],
@@ -138,6 +176,48 @@ export const uploadedPdfSubject: SubjectModule = {
       front: 'Summarize CSF protein markers (Beta-2 transferrin, Albumin Index, IgG Index, OCBs) and meningitis lactate/LDH patterns.',
       back: 'Beta-2 transferrin ("tau") is unique to CSF; Albumin Index <9 = intact BBB; IgG Index >0.77 with ≥2 CSF-only oligoclonal bands = MS (also ENeNG). Lactate >35 mg/dL = bacterial (LDH 5>4>3>2>1); >25 mg/dL = TB (pellicle clot) or fungal (Cryptococcus India ink).',
       tags: ['csf', 'meningitis', 'oligoclonal-bands'],
+    },
+    {
+      id: 'up-fc-11',
+      lessonId: 'up-synovial-fluid',
+      front: 'Which anticoagulants and WBC diluting fluids are contraindicated in synovial fluid analysis, and how are viscous samples treated?',
+      back: 'Avoid powdered anticoagulants and lithium heparin (interfere with crystal identification); use Na heparin or liquid EDTA instead. NEVER use acetic acid as WBC diluting fluid (causes mucin clot formation); use NSS w/ methylene blue, 0.3% hypotonic saline, or saline w/ saponin, and treat viscous samples with hyaluronidase at 37°C for 5 min.',
+      tags: ['synovial-fluid', 'specimen-handling', 'cell-count'],
+    },
+    {
+      id: 'up-fc-12',
+      lessonId: 'up-synovial-fluid',
+      front: 'Differentiate MSU vs. CPPD crystals under compensated polarized light, plus key synovial inclusions (LE, Reiter, RA, Rice bodies).',
+      back: 'MSU (Gout): needle-shaped, negative birefringence (yellow parallel to slow ray). CPPD (Pseudogout): rhombic/rod-shaped, positive birefringence (blue parallel to slow ray). LE cell = neutrophil w/ ingested round body (SLE); Reiter cell = macrophage w/ ingested PMNs; RA cell (ragocyte) = PMN w/ dark immune-complex granules; Rice bodies = collagen/fibrin (TB, septic, RA).',
+      tags: ['synovial-fluid', 'crystals', 'birefringence'],
+    },
+    {
+      id: 'up-fc-13',
+      lessonId: 'up-synovial-fluid',
+      front: 'Compare Joint Disorder Groups I (Non-inflammatory), IIa (Immunologic), IIb (Crystal), III (Septic), and IV (Hemorrhagic).',
+      back: 'I OA: clear yellow, good viscosity, WBC <1,000, PMNs <30%, normal glucose. IIa RA/SLE: cloudy yellow, poor viscosity, WBC 2,000–75,000, PMNs >50%, ↓glucose. IIb Gout/CPPD: cloudy/milky, low viscosity, WBC ≤100,000, PMNs <70%, ↓glucose, +crystals. III Septic: yellow-green, WBC 50–100,000, PMNs >75%, ↓glucose, +culture (S. aureus #1). IV Hemorrhagic: red, low viscosity, WBC/PMNs = blood, normal glucose.',
+      tags: ['synovial-fluid', 'joint-disorders', 'arthritis'],
+    },
+    {
+      id: 'up-fc-14',
+      lessonId: 'up-seminal-fluid',
+      front: 'Give the 4 contributors to semen volume and the core normal semen cutoffs (volume, pH, concentration, total count, motility).',
+      back: 'Seminal vesicle 60–70% (fructose), Prostate 20–30% (acidic; zinc, citric acid, ACP, liquefaction), Spermatozoa 5% (testes/epididymis), Cowper’s 5% (alkaline mucus). Normal: Volume 2–5 mL, pH 7.2–8.0, Concentration 20–160 million/mL, Total count ≥40 million/ejaculate, Motility >50% within 1 hr.',
+      tags: ['seminal-fluid', 'composition', 'reference-values'],
+    },
+    {
+      id: 'up-fc-15',
+      lessonId: 'up-seminal-fluid',
+      front: 'Summarize Sperm Viability (Modified Bloom’s), Morphology criteria & stain of choice, and Seminal Fructose screening.',
+      back: 'Modified Bloom’s (Eosin-Nigrosin): live sperm stay unstained/bluish-white (≥75%); dead sperm stain red. Morphology: Papanicolaou stain of choice; Routine >30%, Kruger strict >14% normal (Varicocele → tapered heads). Fructose (test ≤2 hr or freeze; Resorcinol → orange-red) ≥1.3 µmol/ejaculate.',
+      tags: ['seminal-fluid', 'viability', 'morphology'],
+    },
+    {
+      id: 'up-fc-16',
+      lessonId: 'up-seminal-fluid',
+      front: 'Contrast Medico-legal semen crystal tests (Florence vs. Barbiero’s), p30, and Post-vasectomy clearance criteria.',
+      back: 'Florence test (not specific): detects choline w/ I₂ + KI → dark brown rhombic crystals. Barbiero’s test (very specific): detects spermine w/ saturated picric acid + TCA → yellow leaf-like crystals. Glycoprotein p30 is more specific than ACP. Post-vasectomy: tested 2 months post-op until 2 consecutive monthly specimens show zero sperm.',
+      tags: ['seminal-fluid', 'forensic', 'post-vasectomy'],
     },
   ],
   mcqs: [
@@ -313,41 +393,27 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-05',
       lessonId: 'up-amniotic-hcg',
       vignette:
-        'A 28-year-old woman at 32 weeks gestation has a sudden gush of clear vaginal fluid. The lab tests the fluid to distinguish amniotic fluid (premature rupture of membranes) from maternal urine.',
+        'Clear vaginal fluid from a 32-week pregnant patient has Urea = 18 mg/dL (amniotic fluid <30 vs. urine >300), Creatinine = 1.8 mg/dL (AF <3.5 vs. urine >10), and forms fern-like NaCl–protein crystals when air-dried.',
       labValues: [
         { label: 'Fluid Urea', value: '18 mg/dL', refRange: 'AF <30 vs. Urine >300 mg/dL', flag: 'N' },
         { label: 'Fluid Creatinine', value: '1.8 mg/dL', refRange: 'AF <3.5 vs. Urine >10 mg/dL', flag: 'N' },
-        { label: 'Air-Dried Slide Microscopy', value: 'Positive fern-like crystals', refRange: 'Negative in urine', flag: 'H' },
+        { label: 'Fern Test', value: 'Positive arborization', refRange: 'Negative in urine', flag: 'H' },
       ],
-      question: 'How should this clear fluid be classified?',
+      question: 'True or False: These results confirm that the fluid is amniotic fluid rather than maternal urine.',
       options: [
         {
           id: 'A',
-          text: 'Amniotic fluid (low urea/creatinine compared with urine plus positive Fern test)',
+          text: 'True',
           isCorrect: true,
           rationale:
-            'Amniotic fluid is much more dilute than maternal urine (urea <30 mg/dL, creatinine <3.5 mg/dL) and forms fern-like NaCl–protein crystals when air-dried on a slide.',
+            'True. Amniotic fluid has low urea (<30 mg/dL) and creatinine (<3.5 mg/dL) compared with maternal urine and gives a positive Fern test when air-dried.',
         },
         {
           id: 'B',
-          text: 'Maternal urine (characterized by urea <30 mg/dL and positive ferning)',
+          text: 'False',
           isCorrect: false,
           rationale:
-            'Maternal urine has high urea (>300 mg/dL) and creatinine (>10 mg/dL) and does not produce a positive Fern test.',
-        },
-        {
-          id: 'C',
-          text: 'Meconium-stained amniotic fluid indicating fetal death',
-          isCorrect: false,
-          rationale:
-            'Meconium turns amniotic fluid dark green (fetal distress) and fetal death produces dark red-brown fluid—neither matches clear fluid.',
-        },
-        {
-          id: 'D',
-          text: 'Normal maternal vaginal secretions (typically fern-negative with high urea)',
-          isCorrect: false,
-          rationale:
-            'Routine vaginal secretions do not form true amniotic arborization (ferning) with this classic clear gush and low urea/creatinine profile.',
+            'Maternal urine would instead show much higher urea (>300 mg/dL) and creatinine (>10 mg/dL) and a negative Fern test.',
         },
       ],
     },
@@ -482,41 +548,27 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-09',
       lessonId: 'up-csf-meningitis',
       vignette:
-        'A 54-year-old man presents with a sudden "thunderclap" headache and stiff neck. Lumbar puncture yields three tubes of uniformly bloody CSF that do not clot. After prompt centrifugation, the supernatant is pink-yellow (xanthochromic), and cytospin slides show macrophages containing ingested RBCs (erythrophages).',
+        'A lumbar puncture produces three uniformly bloody CSF tubes (Tube 1 = 48,000 RBC/µL, Tube 3 = 47,500 RBC/µL) that do not clot. After centrifugation, the supernatant is yellow (xanthochromic), and cytospin reveals macrophages containing ingested RBCs (erythrophages).',
       labValues: [
         { label: 'Tube 1 RBC Count', value: '48,000 /µL', refRange: '0 /µL', flag: 'H' },
         { label: 'Tube 3 RBC Count', value: '47,500 /µL', refRange: '0 /µL', flag: 'H' },
-        { label: 'Supernatant', value: 'Xanthochromic (pink-yellow)', refRange: 'Colorless/clear', flag: 'H' },
+        { label: 'Supernatant', value: 'Xanthochromic (yellow)', refRange: 'Colorless/clear', flag: 'H' },
       ],
-      question: 'Which condition best explains these CSF findings?',
+      question: 'True or False: This pattern indicates a traumatic lumbar puncture rather than intracranial hemorrhage (ICH).',
       options: [
         {
           id: 'A',
-          text: 'Intracranial/subarachnoid hemorrhage (uniform RBCs across tubes, xanthochromia, and erythrophages)',
-          isCorrect: true,
+          text: 'True',
+          isCorrect: false,
           rationale:
-            'Equal blood across all three tubes (1 = 2 = 3), absence of clots, xanthochromic supernatant, and erythrophages confirm true intracranial/subarachnoid hemorrhage rather than a needle-stick traumatic tap.',
+            'A traumatic tap clears from Tube 1 to Tube 3 (1 > 2 > 3), leaves a clear supernatant, may form clots, and has no erythrophages.',
         },
         {
           id: 'B',
-          text: 'Traumatic lumbar puncture (blood typically clears from Tube 1 to Tube 3)',
-          isCorrect: false,
+          text: 'False',
+          isCorrect: true,
           rationale:
-            'A traumatic tap clears progressively across tubes (1 > 2 > 3), often forms clots, leaves a clear supernatant, and lacks erythrophages.',
-        },
-        {
-          id: 'C',
-          text: 'Delayed centrifugation artifact from a traumatic tap',
-          isCorrect: false,
-          rationale:
-            'Delayed centrifugation can cause mild in vitro hemolysis, but it does not produce equal RBC counts across tubes or macrophages containing ingested RBCs (erythrophages).',
-        },
-        {
-          id: 'D',
-          text: 'Acute viral meningitis',
-          isCorrect: false,
-          rationale:
-            'Viral meningitis shows clear CSF with lymphocytic pleocytosis, not tens of thousands of RBCs, xanthochromia, and erythrophages.',
+            'False. Uniform blood across all 3 tubes (1 = 2 = 3), absence of clotting, xanthochromic supernatant, and erythrophages confirm intracranial/subarachnoid hemorrhage (ICH/SAH).',
         },
       ],
     },
@@ -645,6 +697,312 @@ export const uploadedPdfSubject: SubjectModule = {
           isCorrect: true,
           rationale:
             'High PMNs, markedly low glucose, elevated lactate (>35 mg/dL), and high protein confirm acute bacterial meningitis. The horseshoe crab Limulus Lysate test specifically clots in the presence of Gram-negative endotoxin (such as N. meningitidis).',
+        },
+      ],
+    },
+    {
+      id: 'up-q-13',
+      lessonId: 'up-synovial-fluid',
+      vignette:
+        'A technologist prepares a synovial fluid sample (liquid EDTA tube) for a manual Neubauer WBC count. When 3% acetic acid is added as the diluent, the sample forms a solid mucin clot.',
+      labValues: [
+        { label: 'Viscosity (String Test)', value: '6 cm string', refRange: '4–6 cm (Normal)', flag: 'N' },
+        { label: 'With 3% Acetic Acid', value: 'Mucin clot formed', refRange: 'Clot invalidates cell count', flag: 'H' },
+      ],
+      question: 'True or False: 3% acetic acid should NOT be used for synovial WBC counts; instead, use NSS with methylene blue (or 0.3% saline) and pretreat viscous samples with hyaluronidase.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Acetic acid precipitates hyaluronic acid into a mucin clot, trapping cells. Use isotonic/hypotonic saline (with methylene blue or saponin) for the WBC count and pretreat viscous fluid with hyaluronidase at 37°C for 5 min.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'Acetic acid only works cleanly as a WBC diluent for non-viscous fluids like CSF; in synovial fluid it polymerizes hyaluronate into a clot and must be avoided.',
+        },
+      ],
+    },
+    {
+      id: 'up-q-14',
+      lessonId: 'up-synovial-fluid',
+      vignette:
+        'A 58-year-old man presents with an acutely swollen, painful first metatarsophalangeal joint (big toe). Synovial fluid is examined under a compensated polarizing microscope with a red compensator.',
+      labValues: [
+        { label: 'Crystal Shape', value: 'Fine needles (intracellular)', refRange: 'None', flag: 'H' },
+        { label: 'Parallel to Slow Ray', value: 'Yellow', refRange: 'Negative birefringence', flag: 'H' },
+        { label: 'Synovial Uric Acid', value: '10.2 mg/dL (equal to blood)', refRange: 'Same as blood (3.5–7.2)', flag: 'H' },
+      ],
+      question: 'Which crystal and joint condition match this compensated polarized light finding?',
+      options: [
+        {
+          id: 'A',
+          text: 'Calcium pyrophosphate dihydrate (CPPD) — Pseudogout',
+          isCorrect: false,
+          rationale:
+            'CPPD crystals are rhombic squares or rods that exhibit POSITIVE birefringence (appearing blue when aligned parallel to the slow ray).',
+        },
+        {
+          id: 'B',
+          text: 'Monosodium urate (MSU) — Gout (negative birefringence)',
+          isCorrect: true,
+          rationale:
+            'MSU crystals are needle-shaped with strong negative birefringence—appearing yellow when parallel to the slow vibration axis—classic for gout.',
+        },
+        {
+          id: 'C',
+          text: 'Hydroxyapatite — Osteoarthritis',
+          isCorrect: false,
+          rationale:
+            'Apatite (calcium phosphate) crystals are tiny non-birefringent particles requiring electron microscopy.',
+        },
+        {
+          id: 'D',
+          text: 'Calcium oxalate — Renal dialysis artifact',
+          isCorrect: false,
+          rationale:
+            'Calcium oxalate crystals appear as envelope-shaped structures rather than needle crystals.',
+        },
+      ],
+    },
+    {
+      id: 'up-q-15',
+      lessonId: 'up-synovial-fluid',
+      vignette:
+        'A technologist inspects a wet prep and Wright-stained cytospin of synovial fluid from a patient with rheumatoid arthritis (RA). She spots neutrophils packed with dark cytoplasmic granules containing immune complexes, alongside macroscopic bodies resembling polished rice.',
+      labValues: [
+        { label: 'Synovial Appearance', value: 'Cloudy, yellow', refRange: 'Clear, pale yellow', flag: 'H' },
+        { label: 'Synovial WBCs', value: '28,000 /µL (68% PMNs)', refRange: '<200 /µL (<25% PMNs)', flag: 'H' },
+        { label: 'Serology', value: 'Autoantibodies positive', refRange: 'Negative', flag: 'H' },
+      ],
+      question: 'What are these immune-complex-filled neutrophils called, and what is the joint disorder group?',
+      options: [
+        {
+          id: 'A',
+          text: 'LE cells; Group I Non-inflammatory disorder',
+          isCorrect: false,
+          rationale:
+            'LE cells (neutrophils with an ingested round nuclear body) are seen in lupus (SLE), and Group I (osteoarthritis) has clear fluid with <1,000 WBCs/µL.',
+        },
+        {
+          id: 'B',
+          text: 'Reiter cells; Group IV Hemorrhagic disorder',
+          isCorrect: false,
+          rationale:
+            'Reiter cells are vacuolated macrophages containing ingested neutrophils, whereas hemorrhagic (Group IV) fluid is red with numerous RBCs.',
+        },
+        {
+          id: 'C',
+          text: 'RA cells (ragocytes) with rice bodies; Group IIa Inflammatory (Immunologic) disorder',
+          isCorrect: true,
+          rationale:
+            'Ragocytes (RA cells) are neutrophils containing dark immune-complex granules, often accompanied by collagen-and-fibrin rice bodies in Group IIa immunologic inflammatory arthritis (WBC 2,000–75,000/µL, >50% PMNs, poor viscosity).',
+        },
+        {
+          id: 'D',
+          text: 'Cartilage cells; Group III Septic arthritis',
+          isCorrect: false,
+          rationale:
+            'Large multinucleated cartilage cells point to osteoarthritis, while Group III septic arthritis requires microbial infection (typically >75% PMNs and positive Gram stain/culture).',
+        },
+      ],
+    },
+    {
+      id: 'up-q-16',
+      lessonId: 'up-synovial-fluid',
+      vignette:
+        'A patient arrives with an acutely warm, painful knee. Arthrocentesis yields cloudy, yellow-green fluid with markedly elevated WBCs, low synovial glucose compared with 8-hr fasting blood glucose, and Gram-positive cocci in clusters.',
+      labValues: [
+        { label: 'Appearance', value: 'Cloudy, yellow-green', refRange: 'Clear, pale yellow', flag: 'H' },
+        { label: 'WBC Count', value: '82,000 /µL (88% PMNs)', refRange: '<200 /µL (<25% PMNs)', flag: 'H' },
+        { label: 'Blood − SF Glucose Difference', value: '52 mg/dL', refRange: '<10 mg/dL (normal)', flag: 'H' },
+      ],
+      question: 'Which joint disorder group and predominant causative organism fit this presentation?',
+      options: [
+        {
+          id: 'A',
+          text: 'Group I Non-inflammatory; Osteoarthritis',
+          isCorrect: false,
+          rationale:
+            'Osteoarthritis gives clear yellow fluid with <1,000 WBCs/µL, <30% neutrophils, and normal glucose.',
+        },
+        {
+          id: 'B',
+          text: 'Group IIb Crystal-induced; Monosodium urate',
+          isCorrect: false,
+          rationale:
+            'Crystal arthritis typically yields milky/cloudy fluid with negative Gram stain and diagnostic crystals.',
+        },
+        {
+          id: 'C',
+          text: 'Group IV Hemorrhagic; Pigmented villonodular synovitis',
+          isCorrect: false,
+          rationale:
+            'Hemorrhagic joint fluid is cloudy red with RBCs and hemosiderin inclusions rather than yellow-green purulent fluid.',
+        },
+        {
+          id: 'D',
+          text: 'Group III Septic; Staphylococcus aureus (most predominant organism)',
+          isCorrect: true,
+          rationale:
+            'Greenish-yellow purulent fluid, WBC 50,000–100,000/µL with >75% neutrophils, widened blood-minus-SF glucose difference (>10 mg/dL), and clustered Gram-positive cocci identify Group III septic arthritis caused by Staphylococcus aureus (#1 overall).',
+        },
+      ],
+    },
+    {
+      id: 'up-q-17',
+      lessonId: 'up-seminal-fluid',
+      vignette:
+        'A fertility clinic performs a manual sperm concentration on an Improved Neubauer chamber using the shortcut formula for 2 WBC squares (Sperm concentration = # sperm counted in 2 WBC squares × 100,000). Thirty-five (35) sperm are counted in a 4.0 mL ejaculate (Total count = Concentration × Volume).',
+      labValues: [
+        { label: 'Dilution (Cold Water)', value: '1:20', refRange: '1:20 standard', flag: 'N' },
+        { label: 'Sperm Counted (2 WBC sq)', value: '35 sperm', refRange: 'Shortcut: × 100,000', flag: 'N' },
+        { label: 'Specimen Volume', value: '4.0 mL', refRange: '2–5 mL', flag: 'N' },
+      ],
+      question: 'What are the calculated sperm concentration and total sperm count per ejaculate?',
+      options: [
+        {
+          id: 'A',
+          text: '3.5 million/mL and 14 million/ejaculate (both low — oligospermia)',
+          isCorrect: true,
+          rationale:
+            'Using the 2-WBC-square shortcut: 35 × 100,000 = 3,500,000/mL (3.5 million/mL, well below the 20–160 million/mL normal range). Multiplying by 4.0 mL yields 14 million/ejaculate (below the ≥40 million threshold).',
+        },
+        {
+          id: 'B',
+          text: '35 million/mL and 140 million/ejaculate (both normal)',
+          isCorrect: false,
+          rationale:
+            '35 million/mL is what you would get using the 5-RBC-square shortcut (× 1,000,000), not the 2-WBC-square shortcut (× 100,000).',
+        },
+        {
+          id: 'C',
+          text: '3.5 million/mL and 3.5 million/ejaculate',
+          isCorrect: false,
+          rationale:
+            'Total sperm count per ejaculate must multiply concentration (3.5 million/mL) by the 4.0 mL specimen volume.',
+        },
+        {
+          id: 'D',
+          text: '17.5 million/mL and 70 million/ejaculate',
+          isCorrect: false,
+          rationale:
+            'Check the decimal place: 35 × 100,000 equals 3,500,000 (3.5 million/mL), not 17.5 million/mL.',
+        },
+      ],
+    },
+    {
+      id: 'up-q-18',
+      lessonId: 'up-seminal-fluid',
+      vignette:
+        'A patient with low semen volume has decreased seminal fructose (0.4 µmol/ejaculate; normal ≥1.3 µmol), while prostatic acid phosphatase (240 U) and neutral alpha-glucosidase (28 mU) remain normal.',
+      labValues: [
+        { label: 'Seminal Fructose', value: '0.4 µmol/ejaculate', refRange: '≥1.3 µmol/ejaculate', flag: 'L' },
+        { label: 'Neutral α-Glucosidase', value: '28 mU/ejaculate', refRange: '≥20 mU/ejaculate', flag: 'N' },
+        { label: 'Acid Phosphatase', value: '240 U/ejaculate', refRange: '≥200 U/ejaculate', flag: 'N' },
+      ],
+      question: 'True or False: The prostate gland contributes 60–70% of semen volume and is the source of seminal fructose.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'The prostate contributes only 20–30% of semen volume (rich in zinc, citric acid, and acid phosphatase—normal here), not fructose.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. The seminal vesicles contribute 60–70% of semen volume and supply seminal fructose (tested with Resorcinol), whereas the prostate contributes 20–30% as acidic fluid rich in zinc, citric acid, and ACP.',
+        },
+      ],
+    },
+    {
+      id: 'up-q-19',
+      lessonId: 'up-seminal-fluid',
+      vignette:
+        'A 30-year-old man has normal sperm concentration (55 million/mL) but markedly decreased sperm motility (18% motile). To test viability, the technologist performs a Modified Bloom’s Eosin-Nigrosin stain and observes 82% red-stained sperm heads.',
+      labValues: [
+        { label: 'Sperm Concentration', value: '55 million/mL', refRange: '20–160 million/mL', flag: 'N' },
+        { label: 'Motility (1 hr)', value: '18%', refRange: '>50% within 1 hr', flag: 'L' },
+        { label: 'Eosin-Nigrosin Stain', value: '82% Red / 18% Unstained', refRange: '≥75% Unstained (Live)', flag: 'L' },
+      ],
+      question: 'How should the Eosin-Nigrosin result be interpreted, and what term describes this abnormality?',
+      options: [
+        {
+          id: 'A',
+          text: '82% of sperm are viable; Aspermia',
+          isCorrect: false,
+          rationale:
+            'Eosin enters damaged membranes of DEAD sperm (turning them red); only live sperm stay unstained. Aspermia means no ejaculate.',
+        },
+        {
+          id: 'B',
+          text: '82% of sperm are motile because Nigrosin stains live flagella; Azoospermia',
+          isCorrect: false,
+          rationale:
+            'Azoospermia means complete absence of sperm cells, whereas 55 million/mL sperm are present here.',
+        },
+        {
+          id: 'C',
+          text: '82% of sperm are dead (red-stained); Necrospermia',
+          isCorrect: true,
+          rationale:
+            'In Modified Bloom’s Eosin-Nigrosin viability test, living sperm exclude eosin (appearing unstained/bluish-white, normal ≥75%), while dead sperm absorb eosin and stain red—indicating necrospermia (dead/immotile sperm).',
+        },
+        {
+          id: 'D',
+          text: 'Male antisperm antibodies confirmed; Varicocele',
+          isCorrect: false,
+          rationale:
+            'Antisperm antibodies require MAR or Immunobead testing (with sperm clumping), and varicocele is diagnosed with tapered heads on morphology.',
+        },
+      ],
+    },
+    {
+      id: 'up-q-20',
+      lessonId: 'up-seminal-fluid',
+      vignette:
+        'A forensic laboratory screens vaginal swab extract in an alleged sexual assault case. After obtaining positive acid phosphatase and glycoprotein p30 results, the technologist performs Barbiero’s crystal test using saturated picric acid + trichloroacetic acid (TCA).',
+      labValues: [
+        { label: 'Glycoprotein p30 (PSA)', value: 'Positive', refRange: 'Specific prostatic marker', flag: 'H' },
+        { label: 'Reagent Used', value: 'Saturated picric acid + TCA', refRange: 'Barbiero’s test', flag: 'N' },
+      ],
+      question: 'Which analyte does Barbiero’s test detect, and what crystal morphology confirms a positive reaction?',
+      options: [
+        {
+          id: 'A',
+          text: 'Choline; dark brown rhombic crystals (not specific)',
+          isCorrect: false,
+          rationale:
+            'Choline forming dark brown rhombic crystals with iodine + KI is the Florence test, which is not specific for semen.',
+        },
+        {
+          id: 'B',
+          text: 'Fructose; orange-red precipitate on boiling',
+          isCorrect: false,
+          rationale:
+            'An orange-red color with Resorcinol is the screening test for seminal fluid fructose (fertility testing), not Barbiero’s forensic crystal test.',
+        },
+        {
+          id: 'C',
+          text: 'Spermine; clear square envelope crystals',
+          isCorrect: false,
+          rationale:
+            'Barbiero’s test forms yellow leaf-like crystals with spermine—square envelopes describe calcium oxalate dihydrate.',
+        },
+        {
+          id: 'D',
+          text: 'Spermine; yellow leaf-like crystals (very specific for semen)',
+          isCorrect: true,
+          rationale:
+            'Barbiero’s test uses saturated picric acid + TCA to react with prostatic spermine, forming characteristic yellow leaf-like crystals that are very specific for semen.',
         },
       ],
     },

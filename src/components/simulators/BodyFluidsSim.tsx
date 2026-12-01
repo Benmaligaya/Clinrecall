@@ -6,7 +6,28 @@ export interface BodyFluidsSimProps {
   initialPreset?: string;
 }
 
-type BodyFluidsTab = 'csf-meningitis' | 'amniotic-flm' | 'sputum-sweat';
+type BodyFluidsTab =
+  | 'csf-meningitis'
+  | 'amniotic-flm'
+  | 'sputum-sweat'
+  | 'synovial-fluid'
+  | 'seminal-fluid';
+
+type SeminalPresetId =
+  | 'normal-semen'
+  | 'low-fructose'
+  | 'pyosemia'
+  | 'necrospermia'
+  | 'post-vasectomy'
+  | 'forensic';
+
+type SynovialPresetId =
+  | 'group-1-oa'
+  | 'group-2a-ra'
+  | 'group-2b-msu'
+  | 'group-2b-cppd'
+  | 'group-3-septic'
+  | 'group-4-hemorrhagic';
 
 type CsfPresetId =
   | 'normal'
@@ -549,9 +570,275 @@ const SPUTUM_PROFILES: readonly SputumProfile[] = [
   },
 ];
 
+interface SynovialPresetProfile {
+  id: SynovialPresetId;
+  label: string;
+  groupCode: string;
+  badge: string;
+  tone: 'mint' | 'coral' | 'violet';
+  fluidColor: string;
+  fluidOpacity: number;
+  appearance: string;
+  viscosity: string;
+  mucinClot: string;
+  wbcRange: string;
+  neutrophils: string;
+  glucose: string;
+  microscopy: string;
+  birefringence?: 'negative' | 'positive';
+  crystalShape?: 'needle' | 'rhombic';
+  clinicalNote: string;
+}
+
+const SYNOVIAL_PRESETS: readonly SynovialPresetProfile[] = [
+  {
+    id: 'group-1-oa',
+    label: 'Group I · Non-inflammatory (OA)',
+    groupCode: 'Group I',
+    badge: 'Clear Yellow · Good String (4–6 cm)',
+    tone: 'mint',
+    fluidColor: '#FEF08A',
+    fluidOpacity: 0.55,
+    appearance: 'Clear, pale yellow',
+    viscosity: 'Good (forms 4–6 cm string)',
+    mucinClot: 'Good (Solid clot)',
+    wbcRange: '<1,000 /µL (Normal <200 /µL)',
+    neutrophils: '<30%',
+    glucose: 'Normal (similar to blood; diff <10 mg/dL)',
+    microscopy: 'Synovial lining cells & cartilage cells; small apatite particles (EM only, no birefringence)',
+    clinicalNote:
+      'Normal or degenerative joint disease (osteoarthritis). Viscosity comes from hyaluronic acid; use liquid EDTA/Na-heparin for Hematology and NEVER acetic acid as WBC diluent (causes mucin clot).',
+  },
+  {
+    id: 'group-2a-ra',
+    label: 'Group IIa · Immunologic (RA / SLE)',
+    groupCode: 'Group IIa',
+    badge: 'Cloudy Yellow · (+) Autoantibodies',
+    tone: 'violet',
+    fluidColor: '#FDE047',
+    fluidOpacity: 0.8,
+    appearance: 'Cloudy, deeper yellow',
+    viscosity: 'Poor (short string)',
+    mucinClot: 'Fair to Low / Poor (Soft–Friable)',
+    wbcRange: '2,000–75,000 /µL',
+    neutrophils: '>50%',
+    glucose: 'Decreased',
+    microscopy: 'RA cells (ragocytes w/ immune complexes), LE cells (round body), Rice bodies (collagen + fibrin)',
+    clinicalNote:
+      'Immunologic inflammation (RA, SLE). Serology shows autoantibodies; rice bodies resemble polished rice in TB, septic, and rheumatoid arthritis.',
+  },
+  {
+    id: 'group-2b-msu',
+    label: 'Group IIb · Gout (MSU)',
+    groupCode: 'Group IIb',
+    badge: 'Milky · MSU Needles (Negative)',
+    tone: 'coral',
+    fluidColor: '#F8FAFC',
+    fluidOpacity: 0.92,
+    appearance: 'Cloudy or milky fluid',
+    viscosity: 'Low',
+    mucinClot: 'Low / Poor',
+    wbcRange: 'Up to 100,000 /µL',
+    neutrophils: '<70%',
+    glucose: 'Decreased',
+    microscopy: 'Needle-shaped Monosodium Urate (MSU) crystals · Negative birefringence',
+    birefringence: 'negative',
+    crystalShape: 'needle',
+    clinicalNote:
+      'Gout shows needle-shaped MSU crystals with strong NEGATIVE birefringence: Yellow when parallel ("with grain") to the slow ray and Blue when perpendicular ("against grain"). Uric acid is elevated.',
+  },
+  {
+    id: 'group-2b-cppd',
+    label: 'Group IIb · Pseudogout (CPPD)',
+    groupCode: 'Group IIb',
+    badge: 'Milky · CPPD Rhomboids (Positive)',
+    tone: 'violet',
+    fluidColor: '#E2E8F0',
+    fluidOpacity: 0.9,
+    appearance: 'Cloudy or milky fluid',
+    viscosity: 'Low',
+    mucinClot: 'Low / Poor',
+    wbcRange: 'Up to 100,000 /µL',
+    neutrophils: '<70%',
+    glucose: 'Decreased',
+    microscopy: 'Rhombic square/rod Calcium Pyrophosphate (CPPD) · Positive birefringence',
+    birefringence: 'positive',
+    crystalShape: 'rhombic',
+    clinicalNote:
+      'Pseudogout shows rhombic square/rod CPPD crystals with weak POSITIVE birefringence: Blue when parallel ("with grain") to the slow ray and Yellow when perpendicular.',
+  },
+  {
+    id: 'group-3-septic',
+    label: 'Group III · Septic Arthritis',
+    groupCode: 'Group III',
+    badge: 'Yellow-Green · >75% PMNs',
+    tone: 'coral',
+    fluidColor: '#A3E635',
+    fluidOpacity: 0.85,
+    appearance: 'Cloudy, yellow-green tinge',
+    viscosity: 'Variable (usually poor)',
+    mucinClot: 'Poor (No clot)',
+    wbcRange: '50,000–100,000 /µL',
+    neutrophils: '>75%',
+    glucose: 'Markedly decreased',
+    microscopy: 'Intracellular bacteria (+ culture & Gram stain); S. aureus most predominant',
+    clinicalNote:
+      'Collect Microbiology in Sodium Heparin. Common pathogens: Staphylococcus aureus (#1), Streptococcus, Haemophilus, and Neisseria gonorrhoeae. Lactate is increased.',
+  },
+  {
+    id: 'group-4-hemorrhagic',
+    label: 'Group IV · Hemorrhagic',
+    groupCode: 'Group IV',
+    badge: 'Cloudy Red · Traumatic / Coagulopathy',
+    tone: 'coral',
+    fluidColor: '#E11D48',
+    fluidOpacity: 0.88,
+    appearance: 'Cloudy, red fluid',
+    viscosity: 'Low',
+    mucinClot: 'Low / Variable',
+    wbcRange: 'Equal to peripheral blood',
+    neutrophils: 'Equal to peripheral blood',
+    glucose: 'Normal',
+    microscopy: 'Numerous RBCs; Hemosiderin inclusions in pigmented villonodular synovitis (PVNS)',
+    clinicalNote:
+      'Seen in traumatic arthrocentesis, traumatic injury, coagulation deficiencies, and PVNS (hemosiderin clusters). Fat droplets (Sudan stain+) also occur in trauma.',
+  },
+];
+
+interface SeminalPresetProfile {
+  id: SeminalPresetId;
+  label: string;
+  badge: string;
+  tone: 'mint' | 'coral' | 'violet';
+  fluidColor: string;
+  fluidOpacity: number;
+  concentration: string;
+  motility: string;
+  viability: string;
+  chemistry: string;
+  livePercent: number;
+  deadRedPercent: number;
+  hasSperm: boolean;
+  forensicMode: 'none' | 'barbiero';
+  clinicalNote: string;
+}
+
+const SEMINAL_PRESETS: readonly SeminalPresetProfile[] = [
+  {
+    id: 'normal-semen',
+    label: 'Normal Reference',
+    badge: '2–5 mL · pH 7.2–8.0 · ≥20M/mL',
+    tone: 'mint',
+    fluidColor: '#E2E8F0',
+    fluidOpacity: 0.85,
+    concentration: '20–160 million/mL (Total ≥40M/ejaculate)',
+    motility: '>50% within 1 hr (Quality ≥2.0)',
+    viability: '≥75% Unstained (Modified Bloom’s)',
+    chemistry: 'Fructose ≥1.3 µmol · Neutral α-glucosidase ≥20 mU',
+    livePercent: 85,
+    deadRedPercent: 15,
+    hasSperm: true,
+    forensicMode: 'none',
+    clinicalNote:
+      'Abstinence 2–3 days (≤5 days), deliver ≤1 hr at RT, keep at 37°C, and analyze after 30–60 min liquefaction. Morphology: >30% routine / >14% Kruger strict (Pap stain).',
+  },
+  {
+    id: 'low-fructose',
+    label: 'Low Fructose (Seminal Vesicle)',
+    badge: 'Resorcinol (−) · Low Volume & pH',
+    tone: 'violet',
+    fluidColor: '#CBD5E1',
+    fluidOpacity: 0.85,
+    concentration: 'Decreased (<20M/mL — Oligospermia)',
+    motility: 'Reduced (<50%)',
+    viability: 'Normal or mildly reduced',
+    chemistry: 'Fructose <1.3 µmol/ejaculate (Prostate ACP/Zn normal)',
+    livePercent: 75,
+    deadRedPercent: 25,
+    hasSperm: true,
+    forensicMode: 'none',
+    clinicalNote:
+      'Seminal vesicles provide 60–70% of semen volume and all fructose fuel. Test within 2 hr or freeze to prevent fructolysis; Resorcinol screening turns orange-red when positive.',
+  },
+  {
+    id: 'pyosemia',
+    label: 'Infection (>1M WBCs/mL)',
+    badge: 'White Turbidity · High pH (>8.0)',
+    tone: 'coral',
+    fluidColor: '#FEF3C7',
+    fluidOpacity: 0.9,
+    concentration: 'Round cells >1.0M/mL (>1M WBCs = Infection)',
+    motility: 'Reduced (<50%; high viscosity)',
+    viability: 'Mildly decreased',
+    chemistry: 'High pH (>8.0); screen Chlamydia, Mycoplasma, Ureaplasma',
+    livePercent: 68,
+    deadRedPercent: 32,
+    hasSperm: true,
+    forensicMode: 'none',
+    clinicalNote:
+      'Round cells include WBCs and spermatids (<1M/mL normal). Differentiate >1M WBCs/mL (infection) from >1M spermatids/mL (disrupted spermatogenesis).',
+  },
+  {
+    id: 'necrospermia',
+    label: 'Necrospermia (Eosin-Nigrosin)',
+    badge: '82% Red Dead Sperm · Low Motility',
+    tone: 'coral',
+    fluidColor: '#E2E8F0',
+    fluidOpacity: 0.88,
+    concentration: 'Normal (55 million/mL)',
+    motility: 'Markedly decreased (18% motile)',
+    viability: '18% Unstained / 82% RED (Dead)',
+    chemistry: 'MAR <10% (rules out IgG antisperm clumping)',
+    livePercent: 18,
+    deadRedPercent: 82,
+    hasSperm: true,
+    forensicMode: 'none',
+    clinicalNote:
+      'Modified Bloom’s test (Eosin & Nigrosin): living sperm exclude dye and stay unstained/bluish-white (normal ≥75%), whereas dead sperm absorb eosin and stain RED.',
+  },
+  {
+    id: 'post-vasectomy',
+    label: 'Post-Vasectomy Check',
+    badge: 'Azoospermia (Zero Sperm Confirmed)',
+    tone: 'mint',
+    fluidColor: '#E0F2FE',
+    fluidOpacity: 0.72,
+    concentration: '0 sperm seen (2 consecutive monthly specimens)',
+    motility: 'N/A (no sperm present)',
+    viability: 'N/A',
+    chemistry: 'Begins 2 months after vasectomy',
+    livePercent: 0,
+    deadRedPercent: 0,
+    hasSperm: false,
+    forensicMode: 'none',
+    clinicalNote:
+      'Vasectomy cuts the vas deferens so only accessory gland secretions remain. Begin checks 2 months post-op until 2 consecutive monthly specimens show zero sperm.',
+  },
+  {
+    id: 'forensic',
+    label: 'Medico-Legal (Barbiero / p30)',
+    badge: 'p30 (+) · Barbiero’s Yellow Leaf Crystals',
+    tone: 'violet',
+    fluidColor: '#FEF08A',
+    fluidOpacity: 0.85,
+    concentration: 'Microscopic sperm / Glycoprotein p30 (more specific)',
+    motility: 'Non-motile / DNA + ABO typing',
+    viability: 'N/A',
+    chemistry: 'Barbiero’s (Spermine, picric acid + TCA) vs Florence (Choline, I₂ + KI)',
+    livePercent: 40,
+    deadRedPercent: 60,
+    hasSperm: true,
+    forensicMode: 'barbiero',
+    clinicalNote:
+      'Barbiero’s test (very specific) detects SPERMINE → yellow leaf-like crystals. Florence test (not specific) detects CHOLINE → dark brown rhombic crystals.',
+  },
+];
+
 function getInitialTab(preset?: string): BodyFluidsTab {
   if (preset === 'amniotic-flm') return 'amniotic-flm';
   if (preset === 'sputum-sweat') return 'sputum-sweat';
+  if (preset === 'synovial-fluid') return 'synovial-fluid';
+  if (preset === 'seminal-fluid') return 'seminal-fluid';
   return 'csf-meningitis';
 }
 
@@ -561,10 +848,24 @@ export function BodyFluidsSim({ initialPreset = 'csf-meningitis' }: BodyFluidsSi
   const [amnioticId, setAmnioticId] = useState<AmnioticSpecimenId>('normal-365');
   const [sputumId, setSputumId] = useState<SputumId>('klebsiella');
   const [sweatChloride, setSweatChloride] = useState<number>(28);
+  const [synovialId, setSynovialId] = useState<SynovialPresetId>('group-2b-msu');
+  const [crystalAxisParallel, setCrystalAxisParallel] = useState<boolean>(true);
+  const [seminalId, setSeminalId] = useState<SeminalPresetId>('normal-semen');
 
   const activeCsf = CSF_PRESETS.find((c) => c.id === csfPresetId) ?? CSF_PRESETS[0]!;
   const activeAmniotic = AMNIOTIC_SPECIMENS.find((a) => a.id === amnioticId) ?? AMNIOTIC_SPECIMENS[0]!;
   const activeSputum = SPUTUM_PROFILES.find((s) => s.id === sputumId) ?? SPUTUM_PROFILES[0]!;
+  const activeSynovial = SYNOVIAL_PRESETS.find((s) => s.id === synovialId) ?? SYNOVIAL_PRESETS[0]!;
+  const activeSeminal = SEMINAL_PRESETS.find((sm) => sm.id === seminalId) ?? SEMINAL_PRESETS[0]!;
+
+  const synovialCrystalColor = useMemo(() => {
+    if (!activeSynovial.birefringence) return '#94A3B8';
+    const isYellow =
+      activeSynovial.birefringence === 'negative'
+        ? crystalAxisParallel
+        : !crystalAxisParallel;
+    return isYellow ? '#FACC15' : '#38BDF8';
+  }, [activeSynovial.birefringence, crystalAxisParallel]);
 
   // Spectrophotometric Liley OD 450 curve path (viewBox 0 0 280 155)
   const lileyCurvePath = useMemo(() => {
@@ -636,7 +937,11 @@ export function BodyFluidsSim({ initialPreset = 'csf-meningitis' }: BodyFluidsSi
               ? 'CSF 3-Tube Distribution & Meningitis Differential'
               : activeTab === 'amniotic-flm'
                 ? 'Amniotic Fluid FLM & Liley OD 450 Curve'
-                : 'Sputum Macroscopy & Sweat Chloride (CF)'}
+                : activeTab === 'sputum-sweat'
+                  ? 'Sputum Macroscopy & Sweat Chloride (CF)'
+                  : activeTab === 'seminal-fluid'
+                    ? 'Seminal Fluid Analysis, Viability & Forensic Crystals'
+                    : 'Synovial Fluid Joint Disorders & Crystal Polarization'}
           </h3>
         </div>
 
@@ -683,6 +988,32 @@ export function BodyFluidsSim({ initialPreset = 'csf-meningitis' }: BodyFluidsSi
             }`}
           >
             Sputum &amp; Sweat Cl⁻
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'synovial-fluid'}
+            onClick={() => setActiveTab('synovial-fluid')}
+            className={`rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+              activeTab === 'synovial-fluid'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
+                : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-white'
+            }`}
+          >
+            Synovial Fluid
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'seminal-fluid'}
+            onClick={() => setActiveTab('seminal-fluid')}
+            className={`rounded-xl px-3 py-2 text-xs font-bold transition-all ${
+              activeTab === 'seminal-fluid'
+                ? 'bg-[#7C3AED] text-white shadow-sm'
+                : 'text-[#5B5475] hover:text-[#1A152E] dark:text-[#A59EC4] dark:hover:text-white'
+            }`}
+          >
+            Seminal Fluid
           </button>
         </div>
       </div>
@@ -1377,6 +1708,370 @@ export function BodyFluidsSim({ initialPreset = 'csf-meningitis' }: BodyFluidsSi
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: Synovial Fluid & Joint Disorders */}
+      {activeTab === 'synovial-fluid' && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Synovial Fluid Joint Disorder Presets">
+            {SYNOVIAL_PRESETS.map((preset) => {
+              const selected = preset.id === activeSynovial.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => setSynovialId(preset.id)}
+                  className={`rounded-xl border-b-4 px-3.5 py-2 text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
+                    selected
+                      ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+                      : 'border-[#E5E0F5] bg-[#F7F6FB] text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#F8FAFC]'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-[1.05fr_1fr]">
+            {/* Arthrocentesis Sample + Compensated Polarizer Stage */}
+            <div className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+                  <Activity className="h-4 w-4 text-[#7C3AED]" />
+                  Arthrocentesis &amp; Compensated Polarizer
+                </span>
+                <span
+                  data-testid="synovial-badge"
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                    activeSynovial.tone === 'mint'
+                      ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
+                      : activeSynovial.tone === 'coral'
+                        ? 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FDA4AF]'
+                        : 'bg-[#7C3AED]/15 text-[#6D28D9] dark:text-[#C4B5FD]'
+                  }`}
+                >
+                  {activeSynovial.badge}
+                </span>
+              </div>
+
+              {activeSynovial.birefringence && (
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E0F5] bg-white px-3 py-2 dark:border-[#2E254B] dark:bg-[#1B162B]">
+                  <span className="text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+                    Slow Ray Axis:
+                  </span>
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setCrystalAxisParallel(true)}
+                      aria-pressed={crystalAxisParallel}
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                        crystalAxisParallel
+                          ? 'bg-[#7C3AED] text-white'
+                          : 'bg-[#F7F6FB] text-[#5B5475] dark:bg-[#110E1B] dark:text-[#A59EC4]'
+                      }`}
+                    >
+                      Parallel (&ldquo;With Grain&rdquo;)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCrystalAxisParallel(false)}
+                      aria-pressed={!crystalAxisParallel}
+                      className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                        !crystalAxisParallel
+                          ? 'bg-[#7C3AED] text-white'
+                          : 'bg-[#F7F6FB] text-[#5B5475] dark:bg-[#110E1B] dark:text-[#A59EC4]'
+                      }`}
+                    >
+                      Perpendicular (&ldquo;Against Grain&rdquo;)
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <motion.svg
+                viewBox="0 0 360 195"
+                role="img"
+                aria-label={`Synovial fluid appearance and compensated polarizing field for ${activeSynovial.label}`}
+                className="h-48 w-full rounded-xl bg-white/85 dark:bg-[#1B162B]"
+              >
+                {/* Arthrocentesis Tube */}
+                <rect x="26" y="24" width="66" height="132" rx="14" fill="none" stroke="#7C3AED" strokeWidth="2.5" />
+                <motion.rect
+                  data-testid="synovial-tube-liquid"
+                  x="30"
+                  y="44"
+                  width="58"
+                  height="108"
+                  rx="10"
+                  initial={false}
+                  animate={{ fill: activeSynovial.fluidColor, fillOpacity: activeSynovial.fluidOpacity }}
+                  transition={{ duration: 0.3 }}
+                />
+                <text x="59" y="176" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="9.5" fontWeight="800">
+                  {activeSynovial.groupCode}
+                </text>
+
+                {/* Red-Compensated Polarizing Eyepiece */}
+                <circle
+                  cx="232"
+                  cy="96"
+                  r="72"
+                  fill={activeSynovial.birefringence ? '#BE185D' : '#F1F5F9'}
+                  fillOpacity={activeSynovial.birefringence ? 0.28 : 0.8}
+                  stroke="#7C3AED"
+                  strokeWidth="2.5"
+                />
+                {/* Slow ray axis guide */}
+                <line
+                  x1={182}
+                  y1={crystalAxisParallel ? 146 : 46}
+                  x2={282}
+                  y2={crystalAxisParallel ? 46 : 146}
+                  stroke="#A855F7"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 3"
+                />
+                <text x="232" y="182" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="9.5" fontWeight="700">
+                  {activeSynovial.birefringence
+                    ? `Compensated Field · Slow Ray ${crystalAxisParallel ? 'Parallel' : 'Perpendicular'}`
+                    : activeSynovial.microscopy.slice(0, 42)}
+                </text>
+
+                {/* MSU Needles or CPPD Rhomboids */}
+                {activeSynovial.crystalShape === 'needle' && (
+                  <g transform="translate(232, 96) rotate(-45)">
+                    <motion.rect
+                      data-testid="synovial-crystal-shape"
+                      x="-32"
+                      y="-4"
+                      width="64"
+                      height="8"
+                      rx="3"
+                      initial={false}
+                      animate={{ fill: synovialCrystalColor }}
+                      stroke="#1E293B"
+                      strokeWidth="1.2"
+                    />
+                    <motion.rect
+                      x="-24"
+                      y="14"
+                      width="52"
+                      height="7"
+                      rx="3"
+                      initial={false}
+                      animate={{ fill: synovialCrystalColor }}
+                      stroke="#1E293B"
+                      strokeWidth="1.2"
+                    />
+                  </g>
+                )}
+
+                {activeSynovial.crystalShape === 'rhombic' && (
+                  <g transform="translate(232, 96) rotate(-45)">
+                    <motion.polygon
+                      data-testid="synovial-crystal-shape"
+                      points="-20,-10 14,-10 22,10 -12,10"
+                      initial={false}
+                      animate={{ fill: synovialCrystalColor }}
+                      stroke="#1E293B"
+                      strokeWidth="1.5"
+                    />
+                    <motion.rect
+                      x="-18"
+                      y="16"
+                      width="30"
+                      height="11"
+                      rx="2"
+                      initial={false}
+                      animate={{ fill: synovialCrystalColor }}
+                      stroke="#1E293B"
+                      strokeWidth="1.2"
+                    />
+                  </g>
+                )}
+
+                {!activeSynovial.birefringence && (
+                  <g>
+                    <circle cx="212" cy="86" r="11" fill="#DDD6FE" stroke="#6D28D9" strokeWidth="1.5" />
+                    <circle cx="248" cy="108" r="12" fill={activeSynovial.id === 'group-4-hemorrhagic' ? '#FB7185' : '#DDD6FE'} stroke="#6D28D9" strokeWidth="1.5" />
+                    <circle cx="242" cy="76" r="8" fill="#E2E8F0" stroke="#64748B" strokeWidth="1.2" />
+                  </g>
+                )}
+              </motion.svg>
+            </div>
+
+            {/* Structured Findings Card */}
+            <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
+              <div className="space-y-2 text-xs">
+                <div className="rounded-xl border border-[#E5E0F5] bg-white px-3.5 py-2 dark:border-[#2E254B] dark:bg-[#1B162B]">
+                  <span className="font-bold text-[#5B5475] dark:text-[#A59EC4]">Appearance &amp; Viscosity</span>
+                  <p data-testid="synovial-viscosity" className="font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">
+                    {activeSynovial.appearance} · {activeSynovial.viscosity} · Mucin: {activeSynovial.mucinClot}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[#E5E0F5] bg-white px-3.5 py-2 dark:border-[#2E254B] dark:bg-[#1B162B]">
+                  <span className="font-bold text-[#5B5475] dark:text-[#A59EC4]">WBC Count &amp; Differential</span>
+                  <p data-testid="synovial-wbc" className="font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">
+                    {activeSynovial.wbcRange} · Neutrophils: {activeSynovial.neutrophils} · Glucose: {activeSynovial.glucose}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[#E5E0F5] bg-white px-3.5 py-2 dark:border-[#2E254B] dark:bg-[#1B162B]">
+                  <span className="font-bold text-[#5B5475] dark:text-[#A59EC4]">Cells / Crystals / Microscopy</span>
+                  <p data-testid="synovial-microscopy" className="font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">
+                    {activeSynovial.microscopy}
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-[#8B5CF6]/30 bg-[#7C3AED]/10 p-3 text-xs leading-relaxed text-[#4C1D95] dark:border-[#8B5CF6]/40 dark:bg-[#8B5CF6]/15 dark:text-[#DDD6FE]">
+                <strong>AUBF Pearl:</strong> {activeSynovial.clinicalNote}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 5: Seminal Fluid & Forensic Bench */}
+      {activeTab === 'seminal-fluid' && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Seminal Fluid Presets">
+            {SEMINAL_PRESETS.map((preset) => {
+              const selected = preset.id === activeSeminal.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => setSeminalId(preset.id)}
+                  className={`rounded-xl border-b-4 px-3.5 py-2 text-xs font-bold transition-all active:translate-y-0.5 active:border-b-2 ${
+                    selected
+                      ? 'border-[#5B21B6] bg-[#7C3AED] text-white'
+                      : 'border-[#E5E0F5] bg-[#F7F6FB] text-[#1A152E] hover:border-[#8B5CF6] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#F8FAFC]'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-[1.05fr_1fr]">
+            {/* Visual Specimen Cup + Modified Bloom's Eosin-Nigrosin / Barbiero Field */}
+            <div className="rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A152E] dark:text-[#F8FAFC]">
+                  <Droplets className="h-4 w-4 text-[#7C3AED]" />
+                  Semen Macroscopy &amp; Viability Field
+                </span>
+                <span
+                  data-testid="seminal-badge"
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                    activeSeminal.tone === 'mint'
+                      ? 'bg-[#10B981]/15 text-[#047857] dark:text-[#6EE7B7]'
+                      : activeSeminal.tone === 'coral'
+                        ? 'bg-[#F43F5E]/15 text-[#BE123C] dark:text-[#FDA4AF]'
+                        : 'bg-[#7C3AED]/15 text-[#6D28D9] dark:text-[#C4B5FD]'
+                  }`}
+                >
+                  {activeSeminal.badge}
+                </span>
+              </div>
+
+              <motion.svg
+                viewBox="0 0 360 195"
+                role="img"
+                aria-label={`Seminal fluid and viability view for ${activeSeminal.label}`}
+                className="h-48 w-full rounded-xl bg-white/85 dark:bg-[#1B162B]"
+              >
+                <rect x="26" y="34" width="76" height="114" rx="10" fill="none" stroke="#7C3AED" strokeWidth="2.5" />
+                <motion.rect
+                  data-testid="seminal-liquid-rect"
+                  x="30"
+                  y="64"
+                  width="68"
+                  height="80"
+                  rx="6"
+                  initial={false}
+                  animate={{ fill: activeSeminal.fluidColor, fillOpacity: activeSeminal.fluidOpacity }}
+                  transition={{ duration: 0.3 }}
+                />
+                <text x="64" y="170" textAnchor="middle" className="fill-[#475569] dark:fill-[#94A3B8]" fontSize="9.5" fontWeight="700">
+                  37°C Liquefaction
+                </text>
+
+                <circle cx="238" cy="94" r="70" fill="#1E1B4B" fillOpacity="0.08" stroke="#7C3AED" strokeWidth="2.5" />
+                {activeSeminal.forensicMode === 'barbiero' ? (
+                  <g data-testid="seminal-barbiero-crystals">
+                    <polygon points="210,72 246,84 218,108 192,90" fill="#FACC15" stroke="#B45309" strokeWidth="1.5" />
+                    <polygon points="244,96 278,106 254,132 228,114" fill="#FACC15" stroke="#B45309" strokeWidth="1.5" />
+                    <text x="238" y="150" textAnchor="middle" className="fill-[#B45309] dark:fill-[#FDE047]" fontSize="9" fontWeight="800">
+                      Yellow Leaf Crystals (Spermine)
+                    </text>
+                  </g>
+                ) : activeSeminal.hasSperm ? (
+                  <g data-testid="seminal-viability-sperm">
+                    {[
+                      { cx: 208, cy: 76, dead: activeSeminal.deadRedPercent >= 50 },
+                      { cx: 242, cy: 74, dead: activeSeminal.deadRedPercent >= 30 },
+                      { cx: 224, cy: 112, dead: activeSeminal.deadRedPercent >= 70 },
+                      { cx: 262, cy: 108, dead: false },
+                    ].map((cell, i) => (
+                      <g key={i}>
+                        <ellipse
+                          cx={cell.cx}
+                          cy={cell.cy}
+                          rx="8"
+                          ry="5"
+                          fill={cell.dead ? '#F43F5E' : '#F8FAFC'}
+                          stroke={cell.dead ? '#BE123C' : '#64748B'}
+                          strokeWidth="1.5"
+                        />
+                        <path
+                          d={`M ${cell.cx + 8} ${cell.cy} Q ${cell.cx + 18} ${cell.cy - 6} ${cell.cx + 26} ${cell.cy + 2}`}
+                          fill="none"
+                          stroke={cell.dead ? '#F43F5E' : '#64748B'}
+                          strokeWidth="1.5"
+                        />
+                      </g>
+                    ))}
+                    <text x="238" y="150" textAnchor="middle" className="fill-[#475569] dark:fill-[#CBD5E1]" fontSize="9" fontWeight="800">
+                      {activeSeminal.livePercent}% Live (Unstained) · {activeSeminal.deadRedPercent}% Dead (Red)
+                    </text>
+                  </g>
+                ) : (
+                  <text x="238" y="98" textAnchor="middle" className="fill-[#047857] dark:fill-[#6EE7B7]" fontSize="11" fontWeight="800">
+                    Zero Sperm Seen (Cleared)
+                  </text>
+                )}
+              </motion.svg>
+            </div>
+
+            {/* Structured Findings Card */}
+            <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E5E0F5] bg-[#F7F6FB] p-4 dark:border-[#2E254B] dark:bg-[#110E1B]">
+              <div className="space-y-2 text-xs">
+                <div className="rounded-xl border border-[#E5E0F5] bg-white px-3.5 py-2 dark:border-[#2E254B] dark:bg-[#1B162B]">
+                  <span className="font-bold text-[#5B5475] dark:text-[#A59EC4]">Concentration &amp; Motility</span>
+                  <p data-testid="seminal-conc" className="font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">
+                    {activeSeminal.concentration} · {activeSeminal.motility}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[#E5E0F5] bg-white px-3.5 py-2 dark:border-[#2E254B] dark:bg-[#1B162B]">
+                  <span className="font-bold text-[#5B5475] dark:text-[#A59EC4]">Viability &amp; Chemistry</span>
+                  <p data-testid="seminal-viability" className="font-extrabold text-[#1A152E] dark:text-[#F8FAFC]">
+                    {activeSeminal.viability} · {activeSeminal.chemistry}
+                  </p>
+                </div>
+              </div>
+
+              <div
+                data-testid="seminal-note"
+                className="rounded-xl border border-[#8B5CF6]/30 bg-[#7C3AED]/10 p-3 text-xs leading-relaxed text-[#4C1D95] dark:border-[#8B5CF6]/40 dark:bg-[#8B5CF6]/15 dark:text-[#DDD6FE]"
+              >
+                <strong>AUBF Pearl:</strong> {activeSeminal.clinicalNote}
               </div>
             </div>
           </div>

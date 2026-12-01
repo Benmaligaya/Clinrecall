@@ -79,13 +79,17 @@ describe('validateSubjectModule', () => {
     expect(errors.some((e) => e.toLowerCase().includes('correct'))).toBe(true);
   });
 
-  it('detects an MCQ missing an option letter A-D', () => {
+  it('accepts valid 2-option True/False questions and still rejects 3-option questions', () => {
     const mod = buildValidModule();
     const mcq = mod.mcqs[0]!;
     mcq.options = mcq.options.slice(0, 3);
+    expect(validateSubjectModule(mod).length).toBeGreaterThan(0);
 
-    const errors = validateSubjectModule(mod);
-    expect(errors.length).toBeGreaterThan(0);
+    mcq.options = [
+      { id: 'A', text: 'True', isCorrect: true, rationale: 'A = 2 - log(10) = 1.00.' },
+      { id: 'B', text: 'False', isCorrect: false, rationale: 'A 10% transmittance equals 1.00 A.' },
+    ];
+    expect(validateSubjectModule(mod)).toEqual([]);
   });
 
   it('detects an MCQ option with an empty rationale', () => {

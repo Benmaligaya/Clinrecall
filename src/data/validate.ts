@@ -1,6 +1,7 @@
 import type { CaseMCQ, MCQOption, SubjectModule } from './types';
 
-const REQUIRED_OPTION_IDS: ReadonlyArray<MCQOption['id']> = ['A', 'B', 'C', 'D'];
+const MCQ_OPTION_IDS: ReadonlyArray<MCQOption['id']> = ['A', 'B', 'C', 'D'];
+const TF_OPTION_IDS: ReadonlyArray<MCQOption['id']> = ['A', 'B'];
 
 function isBlank(value: string | undefined): boolean {
   return !value || value.trim().length === 0;
@@ -23,8 +24,10 @@ function validateMcq(mcq: CaseMCQ, lessonIds: ReadonlySet<string>): string[] {
     errors.push(`${prefix} has an empty question.`);
   }
 
-  if (mcq.options.length !== 4) {
-    errors.push(`${prefix} must have exactly 4 options (found ${mcq.options.length}).`);
+  const isTrueFalse = mcq.options.length === 2;
+  const isFourChoice = mcq.options.length === 4;
+  if (!isTrueFalse && !isFourChoice) {
+    errors.push(`${prefix} must have either 2 (True/False) or 4 (A-D) options (found ${mcq.options.length}).`);
   }
 
   const seenLetters = new Set<string>();
@@ -43,7 +46,8 @@ function validateMcq(mcq: CaseMCQ, lessonIds: ReadonlySet<string>): string[] {
     }
   }
 
-  for (const letter of REQUIRED_OPTION_IDS) {
+  const requiredLetters = isTrueFalse ? TF_OPTION_IDS : MCQ_OPTION_IDS;
+  for (const letter of requiredLetters) {
     if (!seenLetters.has(letter)) {
       errors.push(`${prefix} is missing option "${letter}".`);
     }
