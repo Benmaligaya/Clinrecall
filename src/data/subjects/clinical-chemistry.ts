@@ -199,35 +199,21 @@ export const clinicalChemistrySubject: SubjectModule = {
         { label: 'Hemoglobin', value: '9.6 g/dL', refRange: '13.5–17.5 g/dL', flag: 'L' },
         { label: 'Reticulocytes', value: '7.8%', refRange: '0.5–2.0%', flag: 'H' },
       ],
-      question: 'Why is the patient’s HbA1c normal despite an elevated fasting plasma glucose?',
+      question: 'True or False: Shortened red blood cell lifespan in active hemolytic anemia falsely lowers HbA1c, even when fasting plasma glucose is elevated.',
       options: [
         {
           id: 'A',
-          text: 'The hexokinase method always reads falsely high when hemoglobin is low.',
-          isCorrect: false,
+          text: 'True',
+          isCorrect: true,
           rationale:
-            'Hexokinase is the reference method for plasma glucose and is not falsely elevated by anemia.',
+            'True. Because red blood cells are destroyed early, hemoglobin spends less time circulating in plasma to become glycated, causing HbA1c to appear falsely low despite true hyperglycemia.',
         },
         {
           id: 'B',
-          text: 'Shortened RBC lifespan in hemolytic anemia falsely lowers HbA1c.',
-          isCorrect: true,
-          rationale:
-            'Because red blood cells are destroyed early, hemoglobin spends less time circulating in plasma to become glycated, making HbA1c appear falsely low.',
-        },
-        {
-          id: 'C',
-          text: 'A fasting glucose of 148 mg/dL is still within the normal post-fasting range.',
+          text: 'False',
           isCorrect: false,
           rationale:
-            'A fasting plasma glucose ≥ 126 mg/dL meets the ADA diagnostic threshold for diabetes (with repeat confirmation), well above normal (<100 mg/dL).',
-        },
-        {
-          id: 'D',
-          text: 'Excess reticulocytes release glucose in vitro, falsely raising fasting glucose.',
-          isCorrect: false,
-          rationale:
-            'Blood cells consume—never release—glucose in vitro via glycolysis, which would lower glucose rather than raise it.',
+            'False is incorrect because shortened RBC survival reduces the time hemoglobin is exposed to plasma glucose, falsely lowering HbA1c while fasting plasma glucose (≥126 mg/dL) still reflects hyperglycemia.',
         },
       ],
     },
@@ -326,35 +312,21 @@ export const clinicalChemistrySubject: SubjectModule = {
         { label: 'AST (undiluted, flagged)', value: '18 U/L', refRange: '10–40 U/L', flag: 'N' },
         { label: 'ALT (1:10 dilution)', value: '2,400 U/L', refRange: '10–40 U/L', flag: 'H' },
       ],
-      question: 'Why did the undiluted AST read falsely normal, and what is the correct next step?',
+      question: 'True or False: When an undiluted kinetic AST assay flags "substrate depletion" and prints 18 U/L, incubating the same undiluted tube longer will restore zero-order kinetics.',
       options: [
         {
           id: 'A',
-          text: 'Report AST as 18 U/L because acute liver injury releases only ALT.',
+          text: 'True',
           isCorrect: false,
           rationale:
-            'Severe hepatocellular necrosis releases both AST and ALT in large amounts; 18 U/L is an analytical error.',
+            'True is incorrect because extremely high AST already consumed all NADH/substrate before the read window began; incubating longer cannot replenish exhausted substrate, so the sample must be diluted and re-run.',
         },
         {
           id: 'B',
-          text: 'Dilute the specimen and re-run; extremely high AST consumed all NADH/substrate early, violating zero-order kinetics.',
+          text: 'False',
           isCorrect: true,
           rationale:
-            'When enzyme activity is massive, substrate/NADH is used up before the read window begins, leaving a flat slope and a falsely low result. Diluting restores zero-order kinetics.',
-        },
-        {
-          id: 'C',
-          text: 'Incubate the same undiluted tube twice as long so more product can form.',
-          isCorrect: false,
-          rationale:
-            'Once substrate is exhausted, incubating longer cannot restore zero-order reaction rate.',
-        },
-        {
-          id: 'D',
-          text: 'Add pyridoxal-5′-phosphate (P5P) to inhibit the excess AST activity.',
-          isCorrect: false,
-          rationale:
-            'P5P is a cofactor (not an inhibitor) for aminotransferases; sample dilution is the standard fix for substrate depletion.',
+            'False. Extremely high AST activity depleted the substrate and NADH before the analyzer’s read window started, leaving a flat slope and a falsely low result (18 U/L). Only sample dilution restores zero-order kinetics.',
         },
       ],
     },
@@ -411,35 +383,21 @@ export const clinicalChemistrySubject: SubjectModule = {
         { label: '80 mg/dL Standard', value: '1.25 A', refRange: 'Expected 1.60 A', flag: 'L' },
         { label: '120 mg/dL Standard', value: '1.50 A', refRange: 'Expected 2.40 A', flag: 'L' },
       ],
-      question: 'Why did absorbance fall below the expected linear curve at high concentrations?',
+      question: 'True or False: Stray room light reaching the detector causes a positive deviation from Beer-Lambert Law, making concentrated samples read falsely high.',
       options: [
         {
           id: 'A',
-          text: 'High solute concentration shrank the cuvette path length.',
+          text: 'True',
           isCorrect: false,
           rationale:
-            'Cuvette path length is a fixed physical dimension (typically 1.0 cm) and does not change with concentration.',
+            'True is incorrect because extra stray light hitting the detector during a dark, concentrated measurement increases apparent transmittance and lowers calculated absorbance—a negative deviation (1.25 A vs. expected 1.60 A).',
         },
         {
           id: 'B',
-          text: 'Blanking with a reagent blank at 100% T reversed the absorbance curve.',
-          isCorrect: false,
-          rationale:
-            'Zeroing the instrument with a reagent blank at 100% T (0.00 A) is standard practice and preserves Beer-Lambert linearity.',
-        },
-        {
-          id: 'C',
-          text: 'Stray light reached the detector directly, causing a negative deviation from Beer-Lambert Law.',
+          text: 'False',
           isCorrect: true,
           rationale:
-            'When a dark, concentrated sample transmits very little light, extra stray light hitting the detector makes transmittance look higher—and absorbance falsely lower (negative deviation).',
-        },
-        {
-          id: 'D',
-          text: 'Increased molar absorptivity caused a positive deviation from Beer-Lambert Law.',
-          isCorrect: false,
-          rationale:
-            'The measured absorbances (1.25 A and 1.50 A) are lower than expected (1.60 A and 2.40 A), which is a negative deviation, not a positive one.',
+            'False. When a concentrated sample transmits very little light, stray light reaching the detector makes transmittance look higher and absorbance falsely lower, producing a negative deviation from Beer-Lambert Law.',
         },
       ],
     },

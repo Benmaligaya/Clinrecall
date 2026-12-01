@@ -247,35 +247,21 @@ export const hematologySubject: SubjectModule = {
         { label: 'LD (Lactate Dehydrogenase)', value: '1,120 U/L', refRange: '120–246 U/L', flag: 'H' },
         { label: 'Methylmalonic Acid (MMA)', value: '1,450 nmol/L', refRange: '70–270 nmol/L', flag: 'H' },
       ],
-      question: 'Which deficiency explains both the megaloblastic anemia and the neurologic findings?',
+      question: 'True or False: Because folate deficiency and vitamin B12 deficiency produce identical megaloblastic smears, this patient’s elevated methylmalonic acid (MMA) and foot numbness point equally to folate deficiency.',
       options: [
         {
           id: 'A',
-          text: 'Folate (Vitamin B9) deficiency',
+          text: 'True',
           isCorrect: false,
           rationale:
-            'Folate deficiency causes the same megaloblastic smear, but MMA remains normal and it does not cause neurologic symptoms.',
+            'True is incorrect because although both deficiencies cause oval macrocytes and hypersegmented neutrophils, MMA remains normal in folate deficiency and folate deficiency does not cause neurologic symptoms.',
         },
         {
           id: 'B',
-          text: 'Vitamin B12 (Cobalamin) deficiency',
+          text: 'False',
           isCorrect: true,
           rationale:
-            'Macrocytic anemia with hypersegmented neutrophils, neurologic symptoms (numbness/tingling), and elevated MMA are classic for Vitamin B12 deficiency.',
-        },
-        {
-          id: 'C',
-          text: 'Sideroblastic anemia',
-          isCorrect: false,
-          rationale:
-            'Sideroblastic anemia is typically microcytic or dimorphic with ringed sideroblasts and iron overload, not macrocytic with high MMA.',
-        },
-        {
-          id: 'D',
-          text: 'Anemia of chronic inflammation',
-          isCorrect: false,
-          rationale:
-            'Anemia of chronic disease is normocytic to microcytic with normal MMA and no hypersegmented neutrophils.',
+            'False. Elevated MMA and neurologic findings (foot numbness and tingling) specifically distinguish vitamin B12 (cobalamin) deficiency from folate deficiency, where MMA stays normal.',
         },
       ],
     },
@@ -462,35 +448,21 @@ export const hematologySubject: SubjectModule = {
         { label: 'Platelet Count', value: '520 × 10⁹/L', refRange: '150–400 × 10⁹/L', flag: 'H' },
         { label: 'Reticulocytes', value: '1.4%', refRange: '0.5–2.0%', flag: 'N' },
       ],
-      question: 'What are these erythrocyte inclusions, and why are they present?',
+      question: 'True or False: The solitary round eccentric dark-purple inclusions on this post-splenectomy smear are Howell-Jolly bodies, which persist because splenic macrophages are absent to pit out nuclear DNA remnants.',
       options: [
         {
           id: 'A',
-          text: 'Basophilic stippling; precipitated RNA granules seen in lead poisoning.',
-          isCorrect: false,
+          text: 'True',
+          isCorrect: true,
           rationale:
-            'Basophilic stippling appears as many scattered blue dots across the RBC rather than a single round eccentric nuclear dot.',
+            'True. Howell-Jolly bodies are solitary round nuclear DNA fragments normally pitted from circulating red cells by a functioning spleen, making them a classic post-splenectomy finding.',
         },
         {
           id: 'B',
-          text: 'Pappenheimer bodies; iron-containing clusters seen in sideroblastic anemia.',
+          text: 'False',
           isCorrect: false,
           rationale:
-            'Pappenheimer bodies are small irregular clusters of iron granules (Prussian blue positive), not solitary dense DNA nuclear dots.',
-        },
-        {
-          id: 'C',
-          text: 'Heinz bodies; denatured hemoglobin visible on routine Wright-Giemsa stain.',
-          isCorrect: false,
-          rationale:
-            'Heinz bodies cannot be seen on Wright-Giemsa stain and require a supravital stain like crystal violet.',
-        },
-        {
-          id: 'D',
-          text: 'Howell-Jolly bodies; nuclear DNA remnants no longer removed by a functioning spleen.',
-          isCorrect: true,
-          rationale:
-            'Howell-Jolly bodies are solitary round basophilic DNA fragments normally pitted out by splenic macrophages, making them a classic post-splenectomy finding.',
+            'False is incorrect because solitary dense dark-purple DNA inclusions after splenectomy are Howell-Jolly bodies, whereas basophilic stippling (RNA) and Pappenheimer bodies (iron) appear as multiple or clustered granules.',
         },
       ],
     },
@@ -592,35 +564,21 @@ export const hematologySubject: SubjectModule = {
         { label: 'Fibrinogen (Clauss)', value: '280 mg/dL', refRange: '200–400 mg/dL', flag: 'N' },
         { label: 'Citrate Tube Fill Volume', value: '52% of nominal', refRange: '90–100% (9:1 ratio)', flag: 'L' },
       ],
-      question: 'Why are PT and aPTT prolonged, and what is the proper laboratory action?',
+      question: 'True or False: Because this underfilled citrate tube has less blood than usual, the excess unbound citrate simply needs a clinical comment attached before releasing the prolonged PT and aPTT results.',
       options: [
         {
           id: 'A',
-          text: 'Excess unbound citrate bound reagent calcium; reject the tube and recollect to the 9:1 fill mark.',
-          isCorrect: true,
+          text: 'True',
+          isCorrect: false,
           rationale:
-            'Underfilling leaves excess sodium citrate relative to blood volume, chelating reagent calcium during testing and falsely prolonging PT and aPTT. The specimen must be rejected and redrawn.',
+            'True is incorrect because a short-draw (<90% filled) citrate tube leaves excess unbound anticoagulant that chelates reagent calcium and falsely prolongs PT and aPTT—the specimen is preanalytically invalid and must be rejected.',
         },
         {
           id: 'B',
-          text: 'Excess blood volume caused microclots; run a 1:1 mixing study on the same plasma.',
-          isCorrect: false,
+          text: 'False',
+          isCorrect: true,
           rationale:
-            'An underfilled tube has too little blood (excess anticoagulant), and a mixing study cannot fix an invalid collection.',
-        },
-        {
-          id: 'C',
-          text: 'Mild Vitamin K deficiency; release the results with a clinical note.',
-          isCorrect: false,
-          rationale:
-            'Results from a short-draw (<90% filled) citrate tube are preanalytically invalid and should never be released.',
-        },
-        {
-          id: 'D',
-          text: 'Common pathway Factor X deficiency; add a Thrombin Time on the same specimen.',
-          isCorrect: false,
-          rationale:
-            'Thrombin Time does not test Factor X, and further testing should not be run on an underfilled citrate specimen.',
+            'False. Less blood mixed with the fixed volume of sodium citrate leaves excess unbound citrate that binds reagent calcium during testing, falsely prolonging PT and aPTT. The tube must be rejected and redrawn to the 9:1 fill mark.',
         },
       ],
     },

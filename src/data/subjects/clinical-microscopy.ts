@@ -155,35 +155,21 @@ export const clinicalMicroscopySubject: SubjectModule = {
         { label: 'Dipstick Specific Gravity', value: '1.015', refRange: '1.005–1.030', flag: 'N' },
         { label: 'Serum Total Protein', value: '10.8 g/dL', refRange: '6.0–8.0 g/dL', flag: 'H' },
       ],
-      question: 'Which substance best explains the negative dipstick protein with a 3+ SSA result?',
+      question: 'True or False: The negative dipstick protein with a 3+ sulfosalicylic acid (SSA) precipitate is consistent with Bence Jones monoclonal light chains, because SSA precipitates all proteins while the dipstick pad primarily detects albumin.',
       options: [
         {
           id: 'A',
-          text: 'Radiopaque contrast dye',
-          isCorrect: false,
+          text: 'True',
+          isCorrect: true,
           rationale:
-            'The patient had no contrast imaging, and contrast dye would not explain bone pain, anemia, and elevated serum total protein.',
+            'True. The dipstick protein pad is mainly sensitive to albumin and misses immunoglobulin light chains, whereas 3% SSA precipitates all urinary proteins including Bence Jones protein in multiple myeloma.',
         },
         {
           id: 'B',
-          text: 'Bence Jones protein (monoclonal immunoglobulin light chains)',
-          isCorrect: true,
-          rationale:
-            'The dipstick protein pad mainly detects albumin and misses light chains, whereas SSA precipitates all proteins—including Bence Jones light chains seen in multiple myeloma.',
-        },
-        {
-          id: 'C',
-          text: 'Highly alkaline urine pH',
+          text: 'False',
           isCorrect: false,
           rationale:
-            'Highly alkaline urine overwhelms the dipstick buffer and causes a false-POSITIVE dipstick protein, not a false negative.',
-        },
-        {
-          id: 'D',
-          text: 'Normal Tamm-Horsfall mucoprotein',
-          isCorrect: false,
-          rationale:
-            'Tamm-Horsfall protein is secreted in small amounts in the renal tubules and does not cause heavy 3+ SSA precipitation or a serum protein of 10.8 g/dL.',
+            'False is incorrect because unlike the albumin-selective dipstick pad, acid precipitation with 3% SSA detects globulins and monoclonal light chains (Bence Jones protein), explaining the discrepancy.',
         },
       ],
     },
@@ -325,35 +311,21 @@ export const clinicalMicroscopySubject: SubjectModule = {
         { label: 'Dipstick Nitrite', value: 'Positive', refRange: 'Negative', flag: 'H' },
         { label: 'Dipstick Leukocyte Esterase', value: '3+', refRange: 'Negative', flag: 'H' },
       ],
-      question: 'Identify the crystals and the organism driving the high urine pH.',
+      question: 'True or False: A urease-producing organism such as Proteus mirabilis breaks down urea into ammonia, raising urine pH above 8.0 and promoting triple phosphate (struvite) "coffin-lid" crystal formation.',
       options: [
         {
           id: 'A',
-          text: 'Uric acid crystals driven by Escherichia coli',
-          isCorrect: false,
+          text: 'True',
+          isCorrect: true,
           rationale:
-            'Uric acid crystals form in acidic urine (pH < 5.5), and E. coli does not split urea to alkalinize urine.',
+            'True. Urease splits urea into ammonia, alkalinizing the urine (pH 8.5) and precipitating colorless "coffin-lid" triple phosphate (magnesium ammonium phosphate) crystals that form staghorn stones.',
         },
         {
           id: 'B',
-          text: 'Triple phosphate (struvite) crystals driven by urease-producing Proteus mirabilis',
-          isCorrect: true,
-          rationale:
-            'Urease-producing bacteria like Proteus mirabilis split urea into ammonia, raising urine pH above 8.0 and precipitating colorless "coffin-lid" triple phosphate crystals and staghorn stones.',
-        },
-        {
-          id: 'C',
-          text: 'Calcium carbonate crystals driven by Enterococcus faecalis',
+          text: 'False',
           isCorrect: false,
           rationale:
-            'Calcium carbonate forms small spheres/dumbbells (not coffin-lid prisms), and Enterococcus is nitrite-negative.',
-        },
-        {
-          id: 'D',
-          text: 'Leucine crystals driven by Pseudomonas aeruginosa',
-          isCorrect: false,
-          rationale:
-            'Leucine forms yellow-brown concentric spheres in acidic urine during severe liver failure.',
+            'False is incorrect because bacterial urease raises urine pH via ammonia production, which directly drives precipitation of alkaline "coffin-lid" triple phosphate crystals.',
         },
       ],
     },
@@ -454,35 +426,21 @@ export const clinicalMicroscopySubject: SubjectModule = {
         { label: 'Sediment WBCs', value: '45–60 /HPF (clumps)', refRange: '0–5 /HPF', flag: 'H' },
         { label: 'Sediment Casts', value: '4–6 WBC casts /LPF', refRange: 'None', flag: 'H' },
       ],
-      question: 'Which diagnosis is specifically localized to the kidney by the presence of WBC casts?',
+      question: 'True or False: Because WBC casts can form inside the bladder during uncomplicated cystitis, finding 4–6 WBC casts/LPF does not localize this infection to the kidney.',
       options: [
         {
           id: 'A',
-          text: 'Uncomplicated lower-tract cystitis (bladder infection)',
+          text: 'True',
           isCorrect: false,
           rationale:
-            'Cystitis causes pyuria and bacteriuria, but casts cannot form in the bladder—only inside renal tubules.',
+            'True is incorrect because casts cannot form in the bladder—their Tamm-Horsfall protein matrix is secreted exclusively by renal tubular cells in the kidney.',
         },
         {
           id: 'B',
-          text: 'Nephrotic syndrome',
-          isCorrect: false,
-          rationale:
-            'Nephrotic syndrome features heavy proteinuria, oval fat bodies, and fatty casts rather than WBC casts and bacteriuria.',
-        },
-        {
-          id: 'C',
-          text: 'Acute bacterial pyelonephritis',
+          text: 'False',
           isCorrect: true,
           rationale:
-            'WBC casts form only when neutrophils become trapped in Tamm-Horsfall protein inside the distal tubules and collecting ducts, proving upper urinary tract (renal) infection.',
-        },
-        {
-          id: 'D',
-          text: 'Vaginal contamination of the urine specimen',
-          isCorrect: false,
-          rationale:
-            'Vaginal contamination adds squamous epithelial cells and free WBCs, never true renal WBC casts.',
+            'False. Casts form only inside the renal tubules and collecting ducts using kidney-derived Tamm-Horsfall mucoprotein, so WBC casts specifically localize infection to the upper tract (acute pyelonephritis).',
         },
       ],
     },
@@ -652,6 +610,708 @@ export const clinicalMicroscopySubject: SubjectModule = {
           isCorrect: true,
           rationale:
             'Cystinuria produces flat, colorless hexagonal cystine plates in acidic urine. Unlike amber, strongly birefringent uric acid, cystine gives a positive cherry-red cyanide-nitroprusside test.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-13',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A hospitalized patient takes 3–5 deep breaths to submit the 3rd sputum sample. Gross examination of separate specimens shows: one thick currant jelly-like specimen, one bright green specimen, and one rusty specimen without pus.',
+      labValues: [
+        { label: 'Preferred Collection Timing', value: 'First morning', refRange: '3–5 deep breaths, 3rd sample', flag: 'N' },
+        { label: 'Specimen A Color', value: 'Currant jelly-like', refRange: 'Colorless/translucent', flag: 'H' },
+        { label: 'Specimen B Color', value: 'Bright green', refRange: 'Colorless/translucent', flag: 'H' },
+        { label: 'Specimen C Color', value: 'Rusty without pus', refRange: 'Colorless/translucent', flag: 'H' },
+      ],
+      question: 'Which set accurately matches each sputum appearance from the lecture notes?',
+      options: [
+        {
+          id: 'A',
+          text: 'Currant jelly = Pseudomonas aeruginosa; Bright green = Klebsiella pneumoniae; Rusty without pus = lobar pneumonia',
+          isCorrect: false,
+          rationale:
+            'This reverses Klebsiella pneumoniae (currant jelly-like) and Pseudomonas aeruginosa (bright green/greenish), and rusty without pus indicates congestive heart failure.',
+        },
+        {
+          id: 'B',
+          text: 'Currant jelly = Klebsiella pneumoniae; Bright green = Pseudomonas aeruginosa; Rusty without pus = congestive heart failure',
+          isCorrect: true,
+          rationale:
+            'According to the notes, currant jelly-like sputum indicates Klebsiella pneumoniae infection, bright green indicates bile/Pseudomonas aeruginosa/lung abscess, and rusty without pus indicates congestive heart failure.',
+        },
+        {
+          id: 'C',
+          text: 'Currant jelly = tuberculosis; Bright green = anthracosis; Rusty without pus = pneumonia',
+          isCorrect: false,
+          rationale:
+            'Anthracosis/smoking/charcoal causes black sputum, whereas currant jelly-like points to Klebsiella pneumoniae and rusty without pus points to congestive heart failure.',
+        },
+        {
+          id: 'D',
+          text: 'Currant jelly = chronic lung cancer; Bright green = lobar pneumonia; Rusty without pus = liver abscess',
+          isCorrect: false,
+          rationale:
+            'Prune juice sputum occurs in pneumonia/chronic lung cancer, olive/grass green occurs in cancer, and fecal odor (not currant jelly) is linked with liver abscess.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-14',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A patient with bronchial asthma submits mucoid sputum. Microscopic review reveals colorless, hexagonal, double-pyramid needle-like crystals alongside mucoid coiled threads and clusters of columnar epithelial cells.',
+      question: 'Identify the three asthma-associated microscopic structures and the unrelated harmless structure that mimics Blastomyces:',
+      options: [
+        {
+          id: 'A',
+          text: 'Asthma: Dittrich’s plugs, elastic fibers, heart failure cells; Blastomyces mimic: pneumoliths',
+          isCorrect: false,
+          rationale:
+            'Elastic fibers (double contour, curled ends) indicate tuberculosis, heart failure cells indicate congestive heart failure/heavy smokers, and lung stones/pneumoliths are calcified bronchial concretions.',
+        },
+        {
+          id: 'B',
+          text: 'Asthma: bronchial casts, carbon-laden cells, asbestos bodies; Blastomyces mimic: bronchial calculi',
+          isCorrect: false,
+          rationale:
+            'Asbestos bodies/silica relate to pneumoconiosis, bronchial casts occur in lobar pneumonia/bronchitis/diphtheria, and bronchial calculi contain calcium carbonate and phosphate.',
+        },
+        {
+          id: 'C',
+          text: 'Asthma: Charcot-Leyden crystals, Curschmann’s spirals, Creola bodies; Blastomyces mimic: myelin globules',
+          isCorrect: true,
+          rationale:
+            'Bronchial asthma features eosinophil-derived hexagonal needle-like Charcot-Leyden crystals, mucoid coiled Curschmann’s spirals, and columnar epithelial clusters (Creola bodies); myelin globules have no clinical significance and may be mistaken for Blastomyces.',
+        },
+        {
+          id: 'D',
+          text: 'Asthma: 3-layer sediment, hemosiderin cells, silica particles; Blastomyces mimic: Dittrich’s plugs',
+          isCorrect: false,
+          rationale:
+            'Three-layer formation (top frothy mucus, middle opaque watery, bottom pus/bacteria/tissues) appears in bronchiectasis, lung abscess, and gangrene.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-15',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A bronchoscope instills saline into distal bronchi to collect bronchoalveolar lavage (BAL) fluid from an immunocompromised patient.',
+      labValues: [
+        { label: 'Macrophages', value: '68%', refRange: '56–80% (Normal BAL)', flag: 'N' },
+        { label: 'Lymphocytes', value: '8%', refRange: '1–15% (Normal BAL)', flag: 'N' },
+        { label: 'Neutrophils', value: '1%', refRange: '<3% (Normal BAL)', flag: 'N' },
+        { label: 'Ciliated Columnar Epithelial', value: '10%', refRange: '4–17% (Normal BAL)', flag: 'N' },
+      ],
+      question:
+        'True or False: Macrophages (56–80%) are the most predominant normal BAL cells, normal neutrophils are <3%, and BAL is an important diagnostic test for Pneumocystis carinii (Pneumocystis jirovecii) in immunocompromised patients.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True: normal BAL contains 56–80% macrophages (most predominant), 1–15% lymphocytes, <3% neutrophils, <1–2% eosinophils, and 4–17% ciliated columnar epithelial cells, and BAL is an important diagnostic test for Pneumocystis jirovecii in immunocompromised patients.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'This statement is true based on the exact normal BAL cellular percentages and its clinical diagnostic utility for Pneumocystis carinii (P. jirovecii).',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-16',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'Reviewing sputum macroscopic and parasite notes: sputum volume is decreased in bronchial asthma and acute bronchitis, while increased in bronchiectasis, lung abscess, edema, gangrene, tuberculosis, and pulmonary hemorrhage.',
+      question:
+        'True or False: Fecal sputum odor is considered normal, whereas odorless sputum indicates lung gangrene or a liver abscess.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'Incorrect—this reverses normal and pathologic sputum odors. Normal sputum is odorless.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False: normal sputum is odorless. Fecal odor points to liver abscess or enteric Gram-negative bacterial infection, while foul/putrid odor occurs in lung gangrene and advanced necrotizing tumors.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-17',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'An infant with pancreatic insufficiency, respiratory distress, and intestinal obstruction undergoes sweat collection using pilocarpine plus a mild electrical current to screen for cystic fibrosis.',
+      labValues: [
+        { label: 'Sweat Na+ (Flame/ISE)', value: '82 mEq/L', refRange: '>70 Diagnostic; 40 Borderline', flag: 'H' },
+        { label: 'Sweat Cl- (Titration)', value: '86 mEq/L', refRange: '>70 Diagnostic; 40 Borderline', flag: 'H' },
+      ],
+      question: 'Which method name and inheritance pattern describe this test and disorder?',
+      options: [
+        {
+          id: 'A',
+          text: 'Foam Stability test; X-linked recessive disorder of connective tissue',
+          isCorrect: false,
+          rationale:
+            'Foam Stability (Shake test) assesses amniotic fluid fetal lung maturity, not sweat testing.',
+        },
+        {
+          id: 'B',
+          text: 'Galli-Mainini method; autosomal dominant disorder of alveolar epithelium',
+          isCorrect: false,
+          rationale:
+            'Galli-Mainini is a male frog/toad hCG bioassay, whereas cystic fibrosis is autosomal recessive.',
+        },
+        {
+          id: 'C',
+          text: 'Fern test; autosomal dominant disorder of serous membranes',
+          isCorrect: false,
+          rationale:
+            'The Fern test identifies amniotic fluid on an air-dried vaginal slide.',
+        },
+        {
+          id: 'D',
+          text: 'Gibson and Cooke Pilocarpine Iontophoresis; autosomal recessive metabolic disorder affecting mucous-secreting glands',
+          isCorrect: true,
+          rationale:
+            'Cystic fibrosis is an autosomal recessive metabolic disorder affecting mucous-secreting glands diagnosed via Gibson and Cooke Pilocarpine Iontophoresis measuring sweat Na+ and Cl- (>70 mEq/L diagnostic).',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-18',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A repeat sweat chloride and sodium result returns at 40 mEq/L on manual titration and ion-exchange electrode analysis.',
+      question:
+        'True or False: A sweat Na+ and Cl- value of 40 mEq/L is considered borderline for Cystic Fibrosis, whereas values >70 mEq/L are diagnostic of Cystic Fibrosis.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True: in both Sweat Na+ (flame photometry/ISE) and Sweat Cl- (manual/automated titration), 40 mEq/L is borderline for CF and >70 mEq/L is diagnostic of CF.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'Both cutoffs match the lecture notes exactly: 40 mEq/L is borderline and >70 mEq/L is diagnostic.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-19',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'Amniotic fluid volume after the first trimester is supplied mainly by fetal urine (plus lung fluid). Two obstetric patients present: Patient X has 1,450 mL with neural tube defect and decreased fetal urine swallowing; Patient Y has 650 mL with urinary tract deformity.',
+      labValues: [
+        { label: 'Patient X Volume', value: '1,450 mL', refRange: 'Polyhydramnios >1200 mL', flag: 'H' },
+        { label: 'Patient Y Volume', value: '650 mL', refRange: 'Oligohydramnios <800 mL', flag: 'L' },
+      ],
+      question: 'How are Patient X and Patient Y classified based on the exact volume cutoffs?',
+      options: [
+        {
+          id: 'A',
+          text: 'Patient X = Polyhydramnios (>1200 mL); Patient Y = Oligohydramnios (<800 mL)',
+          isCorrect: true,
+          rationale:
+            'Polyhydramnios is >1200 mL (associated with decreased fetal swallowing of urine and neural tube defects), while oligohydramnios is <800 mL (increased swallowing, membrane leakage, or urinary tract deformities).',
+        },
+        {
+          id: 'B',
+          text: 'Patient X = Oligohydramnios (>1200 mL); Patient Y = Polyhydramnios (<800 mL)',
+          isCorrect: false,
+          rationale:
+            'Poly- means excess fluid (>1200 mL) and oligo- means reduced fluid (<800 mL).',
+        },
+        {
+          id: 'C',
+          text: 'Both volumes fall within the normal 600–1500 mL range',
+          isCorrect: false,
+          rationale:
+            'Above 1200 mL defines polyhydramnios and below 800 mL defines oligohydramnios in the notes.',
+        },
+        {
+          id: 'D',
+          text: 'Patient X = Oligohydramnios due to membrane leakage; Patient Y = Polyhydramnios due to NTD',
+          isCorrect: false,
+          rationale:
+            'Membrane leakage and urinary tract deformities decrease amniotic volume (<800 mL, oligohydramnios), whereas NTDs and decreased fetal swallowing increase it (>1200 mL, polyhydramnios).',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-20',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A 32-week pregnant patient presents with vaginal fluid leakage. The lab tests urea, creatinine, and an air-dried vaginal slide while separately handling a 3rd-trimester dark-green fluid and a light-protected yellow HDN specimen.',
+      labValues: [
+        { label: 'Fluid Urea', value: '18 mg/dL', refRange: 'Amniotic <30 vs Urine >300 mg/dL', flag: 'N' },
+        { label: 'Fluid Creatinine', value: '1.9 mg/dL', refRange: 'Amniotic <3.5 vs Urine >10 mg/dL', flag: 'N' },
+        { label: 'Air-Dried Vaginal Slide', value: '(+) fern-like crystals', refRange: 'Negative in urine', flag: 'H' },
+      ],
+      question: 'Which statement accurately applies specimen handling, differentiation from urine, and amniotic color findings?',
+      options: [
+        {
+          id: 'A',
+          text: 'Urea <30 mg/dL and Cr <3.5 mg/dL indicate maternal urine; dark-green means fetal death',
+          isCorrect: false,
+          rationale:
+            'Maternal urine has urea >300 mg/dL and creatinine >10 mg/dL; dark-green amniotic fluid indicates meconium (dark red-brown indicates fetal death).',
+        },
+        {
+          id: 'B',
+          text: 'Fluid is amniotic fluid ((+) Fern test, low urea/Cr); FLM specimens use filtration instead of centrifugation; dark-green = meconium; HDN bilirubin uses amber tube/foil',
+          isCorrect: true,
+          rationale:
+            'Urea <30 mg/dL, creatinine <3.5 mg/dL, and (+) fern-like crystals reliably confirm amniotic fluid over maternal urine. Filtration prevents phospholipid loss (do not centrifuge FLM), amber/foil protects bilirubin (HDN/yellow), and dark-green reflects meconium.',
+        },
+        {
+          id: 'C',
+          text: 'FLM specimens must be centrifuged at high speed to concentrate phospholipids; cytogenetic studies require freezing at -20°C',
+          isCorrect: false,
+          rationale:
+            'Centrifugation removes phospholipids (use filtration for FLM instead), and cytogenetics stays at room/body temperature (though genetic/cytogenetic notes also list refrigerated/frozen vs RT/body temp for viable cytogenetics—FLM must NOT be centrifuged).',
+        },
+        {
+          id: 'D',
+          text: 'Protein (+) and glucose (+) in amniotic fluid are more reliable than urea and creatinine',
+          isCorrect: false,
+          rationale:
+            'Protein and glucose are explicitly listed as LESS reliable than urea (<30 vs >300 mg/dL) and creatinine (<3.5 vs >10 mg/dL).',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-21',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A second-trimester Quadruple Screening Test (AFP, hCG, uE3, Inhibin A) returns with elevated AFP (>2.0 MoM), raising concern for a neural tube defect (spina bifida or anencephaly).',
+      question:
+        'True or False: Acetylcholinesterase is the confirmatory test for Neural Tube Defects and should be performed especially on bloody amniotic fluid specimens.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'Incorrect: acetylcholinesterase confirms NTDs, but the notes explicitly state NOT to perform it on bloody specimens.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False: although Acetylcholinesterase is the confirmatory test for NTDs (with AFP as screening, increased in NTD >2.0 MoM and decreased in Down syndrome), you must NOT perform Acetylcholinesterase on bloody specimens.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-22',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A 36-week pregnant patient’s amniotic fluid arrives contaminated with trace maternal blood for fetal lung maturity (FLM) and fetal age assessment.',
+      labValues: [
+        { label: 'Amniostat-FLM (PG)', value: 'Positive', refRange: 'Positive = mature', flag: 'N' },
+        { label: 'Foam Stability Index', value: '50', refRange: '>47 = mature', flag: 'N' },
+        { label: 'Microviscosity (FLM-TDx)', value: '62 mg/g', refRange: '>55 mg/g = mature', flag: 'N' },
+        { label: 'Lamellar Body Count', value: '38,000 /µL', refRange: '>32,000 /µL = adequate FLM', flag: 'N' },
+        { label: 'Amniotic Creatinine', value: '2.2 mg/dL', refRange: '>2.0 mg/dL = ≥36 weeks', flag: 'N' },
+      ],
+      question: 'Which statement accurately interprets these FLM and fetal age findings?',
+      options: [
+        {
+          id: 'A',
+          text: 'L/S ratio is unaffected by blood or meconium, whereas Amniostat-FLM is invalidated by blood',
+          isCorrect: false,
+          rationale:
+            'It is the opposite: L/S ratio (>2.0 reference method; lecithin = alveolar stability, sphingomyelin = constant control) is invalidated by blood/meconium, while Amniostat-FLM (PG) is not affected by blood or meconium.',
+        },
+        {
+          id: 'B',
+          text: 'An OD 650 nm >0.150, Lamellar Body Count >32,000/µL, and Microviscosity >55 mg/g indicate immature fetal lungs',
+          isCorrect: false,
+          rationale:
+            'All three exceed their mature cutoffs (OD 650 nm >0.150, LBC >32,000/µL, Microviscosity >55 mg/g, Foam Stability Index >47).',
+        },
+        {
+          id: 'C',
+          text: 'These results indicate mature fetal lungs and fetal age ≥36 weeks (9 months); note that PG production is delayed in diabetic mothers',
+          isCorrect: true,
+          rationale:
+            'All four FLM assays exceed maturity thresholds (Amniostat-FLM positive, Foam Stability Index >47, Microviscosity >55 mg/g, LBC >32,000/µL), creatinine >2.0 mg/dL reflects ≥36 weeks gestation, and PG is delayed in diabetic mothers.',
+        },
+        {
+          id: 'D',
+          text: 'In the Foam/Shake test, shaking with ethanol for 15 minutes and standing for 15 seconds must show no foam',
+          isCorrect: false,
+          rationale:
+            'The Shake test mixes amniotic fluid + ethanol, shakes for 15 seconds, stands 15 minutes, and (+) foam/bubbles = mature.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-23',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A student reviews human chorionic gonadotropin (hCG) biology and the six classic animal bioassays using first morning urine.',
+      question: 'Which hCG biochemical property and classic bioassay pairing is completely accurate?',
+      options: [
+        {
+          id: 'A',
+          text: 'Alpha subunit is unique to hCG; Ascheim-Zondek uses mature virgin female rabbits intravenously',
+          isCorrect: false,
+          rationale:
+            'The alpha subunit is shared with LH, FSH, and TSH (beta is unique to hCG), and mature virgin female rabbit (marginal ear vein -> hyperemic uterus & corpora hemorrhagica) is the Friedman test.',
+        },
+        {
+          id: 'B',
+          text: 'hCG peaks in the 3rd trimester; Hogben injects urine intraperitoneally into female rats',
+          isCorrect: false,
+          rationale:
+            'hCG is produced by cytotrophoblast cells and peaks in the 1st trimester; female rats intraperitoneal -> ovarian hyperemia is the Kupperman test.',
+        },
+        {
+          id: 'C',
+          text: 'Galli-Mainini injects female toads (lymph sac -> oogenesis); Frank-Berman uses immature female mice',
+          isCorrect: false,
+          rationale:
+            'Female toad / South African clawed frog (lymph sac -> oogenesis) is the Hogben test; Galli-Mainini uses male frog / male toad (subcutaneous -> spermatogenesis); Frank-Berman uses immature female rats.',
+        },
+        {
+          id: 'D',
+          text: 'Beta subunit is unique to hCG; Ascheim-Zondek uses immature female mice, Friedman uses mature virgin female rabbits, Hogben uses female Xenopus/toads, and Galli-Mainini uses male frogs/toads',
+          isCorrect: true,
+          rationale:
+            'hCG (from cytotrophoblast, peaking 1st trimester) has a unique beta subunit (alpha is shared with LH, FSH, TSH). Ascheim-Zondek = immature female mice; Friedman = mature virgin female rabbit; Hogben = female toad/South African clawed frog; Galli-Mainini = male frog/toad; Frank-Berman & Kupperman = rats.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-24',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'In Rh incompatibility (HDN), amniotic fluid bilirubin absorbance is measured at O.D. 450 nm (whereas normal peaks at 365 nm and is low at 550 nm) and plotted on a Liley graph.',
+      question:
+        'True or False: On the Liley graph, Zone I represents a non-affected/mildly affected fetus, Zone II indicates moderate disease needing close monitoring, and Zone III indicates a severely affected fetus requiring intervention.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True: Liley graph Zone I = non-affected/mildly affected, Zone II = moderately affected (close monitoring), and Zone III = severely affected (requires intervention).',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'All three Liley graph zone descriptions match the notes accurately.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-25',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'Cerebrospinal fluid (CSF) flows in the subarachnoid space (meninges DAP: Dura, Arachnoid, Pia), produced by the choroid plexus at 20 mL/hr and reabsorbed by arachnoid villi at 20 mL/hr (adult volume 90–150 mL new Strasinger; neonates 10–60 mL). A lumbar puncture between L3–L4 collects Tubes 1, 2, and 3.',
+      question: 'Which 3-tube handling protocol (and 1-tube testing order) matches the lecture notes?',
+      options: [
+        {
+          id: 'A',
+          text: 'Tube 1 = Chemistry/Serology (frozen if not tested immediately); Tube 2 = Microbiology (room temperature); Tube 3 = Hematology (refrigerated); 1-tube order = Microbiology → Hematology → Chemistry/Serology',
+          isCorrect: true,
+          rationale:
+            'Tube 1 goes to Chemistry/Serology (frozen if delayed, least affected by blood), Tube 2 to Microbiology (room temp, avoids skin/blood contamination), and Tube 3 to Hematology (refrigerated, test immediately). If only 1 tube is drawn: Micro first, Hema second, Chem/Sero last.',
+        },
+        {
+          id: 'B',
+          text: 'Tube 1 = Hematology (refrigerated); Tube 2 = Chemistry/Serology (frozen); Tube 3 = Microbiology (room temperature)',
+          isCorrect: false,
+          rationale:
+            'Tube 1 goes to Chemistry/Serology, Tube 2 to Microbiology, and Tube 3 to Hematology (optional Tube 4 is reserved for Microbiology/Serology).',
+        },
+        {
+          id: 'C',
+          text: 'Tube 2 Microbiology should be refrigerated immediately, while Tube 3 Hematology must be kept at 37°C',
+          isCorrect: false,
+          rationale:
+            'Tube 2 (Microbiology) stays at room temperature so fastidious pathogens are not killed, while Tube 3 (Hematology) is refrigerated.',
+        },
+        {
+          id: 'D',
+          text: 'If only 1 tube is collected, test Chemistry/Serology first, followed by Hematology and Microbiology last',
+          isCorrect: false,
+          rationale:
+            'With a single tube, Microbiology must be tested first (to stay sterile), Hematology second, and Chemistry/Serology last.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-26',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A bloody CSF specimen is centrifuged promptly to evaluate a traumatic lumbar puncture versus true intracranial hemorrhage.',
+      question:
+        'True or False: Even blood distribution across tubes (Tube 1 = 2 = 3) with positive clot formation and a clear supernatant indicates intracranial hemorrhage.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'Incorrect: intracranial hemorrhage does NOT clot and shows a xanthochromic supernatant (with (+) erythrophages).',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False: Intracranial hemorrhage has even distribution (Tube 1 = 2 = 3), (-) clot formation, xanthochromic supernatant (RBCs lyse after 2 hrs), and (+) erythrophages. Traumatic tap has uneven distribution (1 > 2 > 3), (+) clot formation, clear supernatant, and (-) erythrophages.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-27',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A hazy neonatal CSF sample (normal neonatal WBC 0–30/µL; normal adult WBC 0–5/µL) shows RBC contamination on a traumatic tap. Perform counts immediately (40% of WBCs disintegrate within 2 hours) using 3% acetic acid with methylene blue.',
+      labValues: [
+        { label: 'Diluting Fluid (WBC)', value: '3% acetic acid + methylene blue', refRange: 'Hazy dilution: 1:20', flag: 'N' },
+        { label: 'CSF RBC Count', value: '14,000 /µL', refRange: 'Traumatic tap correction', flag: 'H' },
+        { label: 'Hemacytometer WBC Count', value: '120 /µL (uncorrected)', refRange: 'Subtract 1 WBC per 700 RBCs', flag: 'H' },
+      ],
+      question: 'Using the exact traumatic tap correction formulas from the notes, how much WBC and total protein (Henry) should be subtracted for blood contamination?',
+      options: [
+        {
+          id: 'A',
+          text: 'Subtract 2 WBCs/µL (1 per 7,000 RBCs) and 1.12 mg/dL total protein (Henry)',
+          isCorrect: false,
+          rationale:
+            'You subtract 1 WBC per 700 RBCs (14,000 ÷ 700 = 20 WBCs/µL), and Henry subtracts 8 mg/dL total protein per 10,000 RBCs/µL (1.4 × 8 = 11.2 mg/dL; or Strasinger: 1 mg/dL per 1,200 RBCs/µL).',
+        },
+        {
+          id: 'B',
+          text: 'Subtract 20 WBCs/µL (corrected WBC = 100/µL) and 11.2 mg/dL total protein (Henry: 8 mg/dL per 10,000 RBCs/µL)',
+          isCorrect: true,
+          rationale:
+            '14,000 RBCs ÷ 700 RBCs = 20 WBCs subtracted (leaving 100 WBCs/µL). Henry’s protein rule subtracts 8 mg/dL per 10,000 RBCs/µL (1.4 × 8 = 11.2 mg/dL; Strasinger subtracts 1 mg/dL per 1,200 RBCs/µL).',
+        },
+        {
+          id: 'C',
+          text: 'Subtract 14 WBCs/µL (1 per 1,000 RBCs) and 8 mg/dL protein per 1,000 RBCs/µL',
+          isCorrect: false,
+          rationale:
+            'Check the denominators: 1 WBC per 700 RBCs and 8 mg/dL protein per 10,000 RBCs/µL (Henry).',
+        },
+        {
+          id: 'D',
+          text: 'No correction is needed because 3% acetic acid with methylene blue lyses WBCs instead of RBCs',
+          isCorrect: false,
+          rationale:
+            '3% acetic acid with methylene blue lyses RBCs so WBCs can be counted, and traumatic tap corrections subtract peripheral blood WBCs and protein.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-28',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A young adult with suspected Multiple Sclerosis undergoes CSF protein electrophoresis (normal adult protein 15–45 mg/dL; infants up to 150 mg/dL; premature up to 500 mg/dL). Trichloroacetic acid (TCA) and Coomassie Brilliant Blue measure total protein, and serum + CSF indices are calculated.',
+      labValues: [
+        { label: 'CSF/Serum Albumin Index', value: '6.5', refRange: '<9 normal; 100 complete BBB damage', flag: 'N' },
+        { label: 'IgG Index', value: '1.15', refRange: '<0.77 normal; >0.77 CNS IgG / MS', flag: 'H' },
+        { label: 'CSF Electrophoresis', value: '≥2 oligoclonal bands (CSF only)', refRange: 'Absent in serum', flag: 'H' },
+      ],
+      question: 'Which interpretation of these CSF proteins and indices strictly matches the lecture notes?',
+      options: [
+        {
+          id: 'A',
+          text: 'Albumin Index <9 shows complete BBB damage; IgM and fibrinogen are major normal CSF fractions',
+          isCorrect: false,
+          rationale:
+            'Albumin Index <9 is normal (>9 = BBB damage, 100 = complete BBB damage). IgM, fibrinogen, and beta-lipoproteins are too large and NOT present in normal CSF.',
+        },
+        {
+          id: 'B',
+          text: 'Pre-albumin is the major CSF protein, and sulfosalicylic acid (SSA) is preferred over TCA because SSA precipitates all globulins directly',
+          isCorrect: false,
+          rationale:
+            'Albumin is major and pre-albumin is 2nd most prevalent. TCA is preferred because it precipitates both albumin and globulins (SSA precipitates albumin only unless sodium sulfate is added).',
+        },
+        {
+          id: 'C',
+          text: 'Intact BBB (Albumin Index <9) with CNS IgG synthesis (IgG Index >0.77) and ≥2 CSF-only oligoclonal bands supporting MS; Beta-2 transferrin ("tau") is the CSF-only beta-globulin',
+          isCorrect: true,
+          rationale:
+            'Albumin Index <9 rules out BBB disruption, while IgG Index >0.77 and ≥2 CSF-only oligoclonal bands support Multiple Sclerosis (with MBP monitoring myelin destruction). Beta-2 transferrin ("tau") is found in CSF but not serum.',
+        },
+        {
+          id: 'D',
+          text: 'Decreased CSF total protein indicates CNS IgG production and acute bacterial meningitis',
+          isCorrect: false,
+          rationale:
+            'CSF protein decreases in CSF leakage and increases in BBB damage (meningitis/hemorrhage) and CNS Ig production (MS).',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-29',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A patient with suspected Reye’s syndrome/hepatic coma and an infant with acute meningitis undergo CSF chemistry and LDH isoenzyme analysis (blood glucose drawn 2 hours prior to spinal tap).',
+      labValues: [
+        { label: 'CSF Glucose', value: '24 mg/dL', refRange: '60–70% of blood (50–80 mg/dL)', flag: 'L' },
+        { label: 'CSF Lactate', value: '42 mg/dL', refRange: '10–22 mg/dL (>35 bacterial)', flag: 'H' },
+        { label: 'CSF Glutamine', value: '32 mg/dL', refRange: '8–18 mg/dL', flag: 'H' },
+        { label: 'CSF LDH Isoenzymes', value: 'LD 5>4>3>2>1', refRange: 'Normal LD 1>2>3>4>5', flag: 'H' },
+      ],
+      question: 'Which statement accurately interprets these chemistry and LDH isoenzyme results?',
+      options: [
+        {
+          id: 'A',
+          text: 'Lactate is directly proportional to CSF glucose and is normal (<22 mg/dL) in bacterial meningitis',
+          isCorrect: false,
+          rationale:
+            'Lactate is INVERSELY proportional to glucose and rises above 35 mg/dL in bacterial meningitis (>25 mg/dL in TB/fungal; normal in viral).',
+        },
+        {
+          id: 'B',
+          text: 'LD4 & LD5 come from brain tissue, while LD1 & LD2 come from neutrophils',
+          isCorrect: false,
+          rationale:
+            'It is the reverse: LD1 & LD2 come from brain tissue (normal CSF LDH = LD 1>2>3>4>5), LD2 & LD3 from lymphocytes, and LD4 & LD5 from neutrophils.',
+        },
+        {
+          id: 'C',
+          text: 'Glutamine (8–18 mg/dL normal) decreases in coma and Reye’s syndrome',
+          isCorrect: false,
+          rationale:
+            'Glutamine (product of ammonia + alpha-ketoglutarate) INCREASES in coma/disturbance of consciousness and Reye’s syndrome.',
+        },
+        {
+          id: 'D',
+          text: 'Decreased glucose + lactate >35 mg/dL + neutrophil-driven LD 5>4>3>2>1 indicate bacterial meningitis, while elevated glutamine (>18 mg/dL) fits coma/Reye’s syndrome',
+          isCorrect: true,
+          rationale:
+            'Bacterial meningitis lowers CSF glucose (<60–70% of blood drawn 2 hr prior), elevates lactate >35 mg/dL, and shifts LDH from normal 1>2>3>4>5 (and neurological 2>1>3>4>5) to neutrophil-rich 5>4>3>2>1. High glutamine marks coma and Reye’s syndrome.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-30',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A patient presents with subacute meningitis. CSF demonstrates elevated lymphocytes and monocytes, elevated protein, decreased glucose, elevated lactate (>25 mg/dL), and a classic starburst Gram stain with an unstained capsule against a black background on India ink.',
+      labValues: [
+        { label: 'WBC Differential', value: '↑ Lymphocytes & Monocytes', refRange: 'Adult 70% Lymph : 30% Mono', flag: 'H' },
+        { label: 'CSF Protein / Glucose / Lactate', value: '↑ Protein / ↓ Glucose / >25 Lactate', refRange: 'Normal lactate 10–22 mg/dL', flag: 'H' },
+        { label: 'India Ink & Gram Stain', value: 'Unstained capsule; starburst pattern', refRange: 'Negative', flag: 'H' },
+      ],
+      question: 'Which meningitis profile matches these findings (vs. viral and tubercular meningitis)?',
+      options: [
+        {
+          id: 'A',
+          text: 'Fungal meningitis due to Cryptococcus neoformans (viral meningitis has normal glucose & normal lactate; tubercular shows (+) AFB and a pellicle clot after 12–24 hr refrigeration)',
+          isCorrect: true,
+          rationale:
+            'Cryptococcus neoformans causes fungal meningitis (↑ lymphs/monos, ↑ protein, ↓ glucose, ↑ lactate >25 mg/dL, classic starburst Gram stain, unstained capsule on India ink). Viral (Enteroviruses) keeps glucose & lactate normal, and TB produces (+) AFB + weblike pellicle clot on 12–24 hr refrigeration.',
+        },
+        {
+          id: 'B',
+          text: 'Viral meningitis due to Enteroviruses (Poliovirus, Echovirus, Coxsackievirus)',
+          isCorrect: false,
+          rationale:
+            'Viral meningitis elevates lymphocytes and protein while keeping CSF glucose and lactate NORMAL.',
+        },
+        {
+          id: 'C',
+          text: 'Tubercular meningitis due to Mycobacterium tuberculosis',
+          isCorrect: false,
+          rationale:
+            'TB meningitis shares ↑ lymphs/monos, ↑ protein, ↓ glucose, and ↑ lactate (>25 mg/dL), but is distinguished by (+) AFB and a weblike pellicle clot after 12–24 hr refrigeration—not India ink halo or starburst pattern.',
+        },
+        {
+          id: 'D',
+          text: 'Acute bacterial meningitis due to Streptococcus pneumoniae',
+          isCorrect: false,
+          rationale:
+            'Bacterial meningitis is neutrophil-predominant with lactate >35 mg/dL and does not show an unstained yeast capsule on India ink.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-31',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'A microbiology laboratory screens CSF for bacterial meningitis using the Limulus Lysate Test alongside syphilis serology.',
+      question:
+        'True or False: The Limulus Lysate Test uses horseshoe crab blood (hemocyanin/copper) amoebocyte lysate to detect Gram-negative bacterial endotoxin via clumping/clot formation, and VDRL is recommended by the CDC for neurosyphilis.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True: horseshoe crab amoebocytes release lysate causing (+) clumping/clot formation in the presence of Gram-negative endotoxin in body fluids/surgical instruments, and CDC recommends VDRL for neurosyphilis.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'Both statements match the serology and Limulus Lysate notes verbatim.',
+        },
+      ],
+    },
+    {
+      id: 'cm-q-32',
+      lessonId: 'cm-urine-crystals',
+      vignette:
+        'Match the primary bacterial meningitis pathogen by patient age group from the CSF lecture notes: Patient 1 is a 2-week-old neonate (Birth–1 mo), Patient 2 is a 3-year-old child (1 mo–5 yrs), Patient 3 is a 20-year-old adult (5–29 yrs), and Patient 4 is a 55-year-old adult (>29 yrs).',
+      question: 'Which age-to-organism sequence is completely accurate?',
+      options: [
+        {
+          id: 'A',
+          text: 'Birth–1 mo: Neisseria meningitidis; 1 mo–5 yrs: S. pneumoniae; 5–29 yrs: S. agalactiae; >29 yrs: H. influenzae',
+          isCorrect: false,
+          rationale:
+            'All four age groups are mismatched here.',
+        },
+        {
+          id: 'B',
+          text: 'Birth–1 mo: Streptococcus agalactiae & Gram (-) rods; 1 mo–5 yrs: Haemophilus influenzae; 5–29 yrs: Neisseria meningitidis; >29 yrs: Streptococcus pneumoniae (Listeria monocytogenes in infants/elderly/immunocompromised)',
+          isCorrect: true,
+          rationale:
+            'Exact age-specific agents: Birth–1 mo = Streptococcus agalactiae & Gram (-) rods; 1 mo–5 yrs = Haemophilus influenzae; 5–29 yrs = Neisseria meningitidis; >29 yrs = Streptococcus pneumoniae; Listeria monocytogenes affects infants, elderly, and immunocompromised hosts.',
+        },
+        {
+          id: 'C',
+          text: 'Birth–1 mo: Haemophilus influenzae; 1 mo–5 yrs: Listeria monocytogenes; 5–29 yrs: Streptococcus pneumoniae; >29 yrs: Neisseria meningitidis',
+          isCorrect: false,
+          rationale:
+            'H. influenzae predominates in 1 mo–5 yrs, N. meningitidis in 5–29 yrs, and S. pneumoniae in >29 yrs.',
+        },
+        {
+          id: 'D',
+          text: 'Birth–1 mo: Enteroviruses; 1 mo–5 yrs: Cryptococcus neoformans; 5–29 yrs: Streptococcus agalactiae; >29 yrs: Mycobacterium tuberculosis',
+          isCorrect: false,
+          rationale:
+            'Enteroviruses, Cryptococcus, and M. tuberculosis are viral, fungal, and tubercular agents rather than the age-specific bacterial meningitis table.',
         },
       ],
     },
