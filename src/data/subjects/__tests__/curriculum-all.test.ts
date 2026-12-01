@@ -4,6 +4,8 @@ import {
   SUBJECTS,
   getAllFlashcards,
   getAllMcqs,
+  getAllMultipleChoice,
+  getAllTrueFalse,
   getSubjectById,
 } from '../index';
 import { clinicalMicroscopySubject } from '../clinical-microscopy';
@@ -55,17 +57,53 @@ describe('Full 7-subject MedTech curriculum registry', () => {
     const lessonIds = SUBJECTS.flatMap((s) => s.lessons.map((l) => l.id));
     const flashcardIds = SUBJECTS.flatMap((s) => s.flashcards.map((c) => c.id));
     const mainMcqIds = SUBJECTS.flatMap((s) => s.mcqs.map((q) => q.id));
+    const tfIds = SUBJECTS.flatMap((s) => (s.trueFalse ?? []).map((q) => q.id));
+    const mcIds = SUBJECTS.flatMap((s) => (s.multipleChoice ?? []).map((q) => q.id));
     const reserveMcqIds = Object.values(RESERVE_CASES).flat().map((q) => q.id);
     const labShiftMcqIds = LAB_SHIFT_CASES.map(({ mcq }) => mcq.id);
 
     expect(lessonIds).toHaveLength(20);
     expect(flashcardIds).toHaveLength(66);
     expect(mainMcqIds).toHaveLength(104);
+    expect(tfIds).toHaveLength(40);
+    expect(mcIds).toHaveLength(40);
     expect(reserveMcqIds).toHaveLength(14);
     expect(labShiftMcqIds).toHaveLength(6);
 
-    const allIds = [...lessonIds, ...flashcardIds, ...mainMcqIds, ...reserveMcqIds, ...labShiftMcqIds];
+    const allIds = [
+      ...lessonIds,
+      ...flashcardIds,
+      ...mainMcqIds,
+      ...tfIds,
+      ...mcIds,
+      ...reserveMcqIds,
+      ...labShiftMcqIds,
+    ];
     expect(new Set(allIds).size).toBe(allIds.length);
+  });
+
+  it('keeps Case MCQs strictly 4-option clinical vignettes and covers every lesson with 2+ True/False and 2+ Multiple Choice', () => {
+    for (const subject of SUBJECTS) {
+      for (const mcq of subject.mcqs) {
+        expect(mcq.vignette.trim().length).toBeGreaterThan(0);
+        expect(mcq.options).toHaveLength(4);
+      }
+
+      const tf = subject.trueFalse ?? [];
+      const mc = subject.multipleChoice ?? [];
+      expect(tf).toHaveLength(subject.lessons.length * 2);
+      expect(mc).toHaveLength(subject.lessons.length * 2);
+
+      for (const lesson of subject.lessons) {
+        const lessonTf = tf.filter((q) => q.lessonId === lesson.id);
+        const lessonMc = mc.filter((q) => q.lessonId === lesson.id);
+        expect(lessonTf.length).toBeGreaterThanOrEqual(2);
+        expect(lessonMc.length).toBeGreaterThanOrEqual(2);
+      }
+    }
+
+    expect(getAllTrueFalse()).toHaveLength(40);
+    expect(getAllMultipleChoice()).toHaveLength(40);
   });
 
   it('exposes aggregate helpers getAllFlashcards, getAllMcqs, and getSubjectById', () => {
@@ -144,14 +182,22 @@ describe('Full 7-subject MedTech curriculum registry', () => {
     expect(uploadedPdfSynovialSubject.lessons.map((l) => l.visualPreset)).toEqual(['synovial-fluid']);
   });
 
-  it('distributes correct MCQ option letters across A-D and includes True/False items in every subject', () => {
+  it('distributes Case MCQ answers across A-D and balances separated True/False & Multiple Choice banks in every subject', () => {
     for (const subject of SUBJECTS) {
       const correctIds = subject.mcqs.map(
         (mcq) => mcq.options.find((o) => o.isCorrect)?.id,
       );
       expect(new Set(correctIds)).toEqual(new Set(['A', 'B', 'C', 'D']));
-      expect(subject.mcqs.some((mcq) => mcq.options.length === 2)).toBe(true);
-      expect(subject.mcqs.some((mcq) => mcq.options.length === 4)).toBe(true);
+      expect(subject.mcqs.every((mcq) => mcq.options.length === 4)).toBe(true);
+
+      const tf = subject.trueFalse ?? [];
+      expect(tf.every((q) => q.options.length === 2)).toBe(true);
+      expect(new Set(tf.map((q) => q.options.find((o) => o.isCorrect)?.id))).toEqual(
+        new Set(['A', 'B']),
+      );
+
+      const mc = subject.multipleChoice ?? [];
+      expect(mc.every((q) => q.options.length === 4)).toBe(true);
     }
   });
 });

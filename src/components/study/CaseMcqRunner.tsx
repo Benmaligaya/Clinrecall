@@ -4,6 +4,7 @@ import type {
   CaseMCQ,
   LabValueItem,
   MCQOption,
+  QuestionMode,
   SubjectMeta,
 } from '../../data/types';
 import { SUBJECT_THEMES } from '../../lib/theme';
@@ -25,6 +26,7 @@ export interface CaseMcqItem {
 export interface CaseMcqRunnerProps {
   items: CaseMcqItem[];
   title: string;
+  questionMode?: QuestionMode;
   completionAction?: { label: string; onClick: () => void } | null;
 }
 
@@ -85,6 +87,7 @@ export function LabValuesTable({ labValues }: { labValues: LabValueItem[] }) {
 export interface McqQuestionCardProps {
   mcq: CaseMCQ;
   subject: SubjectMeta;
+  questionMode?: QuestionMode;
   selectedOptionId: MCQOption['id'] | null;
   onSelectOption: (option: MCQOption) => void;
   actionLabel: string;
@@ -95,11 +98,12 @@ export interface McqQuestionCardProps {
 }
 
 /**
- * Interactive case vignette card that reveals rationales for all 4 options immediately upon selection.
+ * Interactive question card that reveals rationales for all options immediately upon selection.
  */
 export function McqQuestionCard({
   mcq,
   subject,
+  questionMode,
   selectedOptionId,
   onSelectOption,
   actionLabel,
@@ -110,7 +114,14 @@ export function McqQuestionCard({
 }: McqQuestionCardProps) {
   const theme = SUBJECT_THEMES[subject.accent];
   const isAnswered = selectedOptionId !== null;
-  const isTrueFalse = mcq.options.length === 2;
+  const isTrueFalse = questionMode === 'true-false' || mcq.options.length === 2;
+  const headerBadgeLabel =
+    questionMode === 'true-false' || (questionMode === undefined && isTrueFalse)
+      ? 'True or False · Lab Concept'
+      : questionMode === 'multiple-choice'
+        ? 'Multiple Choice · Concept Check'
+        : 'Clinical Case Vignette';
+  const hasVignette = mcq.vignette.trim().length > 0;
   const chosenOption = mcq.options.find((opt) => opt.id === selectedOptionId);
 
   useEffect(() => {
@@ -158,14 +169,16 @@ export function McqQuestionCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7C3AED] dark:text-[#C4B5FD]">
           <ClipboardList className="h-4 w-4" aria-hidden="true" />
-          {isTrueFalse ? 'True or False · Lab Concept' : 'Clinical Case Vignette'}
+          {headerBadgeLabel}
         </span>
         {statusBadge}
       </div>
 
-      <p className="text-sm leading-relaxed text-[#1A152E] dark:text-[#F8FAFC] sm:text-base">
-        {mcq.vignette}
-      </p>
+      {hasVignette && (
+        <p className="text-sm leading-relaxed text-[#1A152E] dark:text-[#F8FAFC] sm:text-base">
+          {mcq.vignette}
+        </p>
+      )}
 
       {mcq.labValues && mcq.labValues.length > 0 && (
         <LabValuesTable labValues={mcq.labValues} />
@@ -324,7 +337,12 @@ export function McqQuestionCard({
 /**
  * Clinical case MCQ runner with lab panels, immediate 4-option rationales, combo/XP tracking, and celebration.
  */
-export function CaseMcqRunner({ items, title, completionAction }: CaseMcqRunnerProps) {
+export function CaseMcqRunner({
+  items,
+  title,
+  questionMode,
+  completionAction,
+}: CaseMcqRunnerProps) {
   const { state, submitMcqAttempt } = useStudy();
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [selectedOptionId, setSelectedOptionId] = useState<MCQOption['id'] | null>(null);
@@ -398,15 +416,24 @@ export function CaseMcqRunner({ items, title, completionAction }: CaseMcqRunnerP
   }, [currentIndex, items.length]);
 
   if (items.length === 0) {
+    const emptyLabel =
+      questionMode === 'true-false'
+        ? 'No True or False questions available in this quiz.'
+        : questionMode === 'multiple-choice'
+          ? 'No Multiple Choice questions available in this quiz.'
+          : 'No clinical case MCQs available in this quiz.';
     return (
       <div className="studio-card mx-auto max-w-2xl p-8 text-center">
         <LabMascot mood="encourage" size="md" />
         <p className="mt-3 text-sm font-medium text-[#5B5475] dark:text-[#A59EC4]">
-          No clinical case MCQs available in this quiz.
+          {emptyLabel}
         </p>
       </div>
     );
   }
+
+  const activeMode = questionMode ?? (currentItem?.mcq.options.length === 2 ? 'true-false' : 'cases');
+  const itemNoun = activeMode === 'cases' ? 'Case' : 'Question';
 
   if (isFinished || !currentItem) {
     const accuracy = Math.round((correctCount / items.length) * 100);
@@ -414,8 +441,10 @@ export function CaseMcqRunner({ items, title, completionAction }: CaseMcqRunnerP
       <CompletionCelebration
         title="Quiz Complete!"
         subtitle={completionAction === null
-          ? `You scored ${accuracy}% and have answered every main and reserve case in this quiz.`
-          : `You completed ${title} with ${accuracy}% diagnostic accuracy.`}
+          ? activeMode === 'cases'
+            ? `You scored ${accuracy}% and have answered every main and reserve case in this quiz.`
+            : `You scored ${accuracy}% and completed all questions in this quiz.`
+          : `You completed ${title} with ${accuracy}% accuracy.`}
         stats={[
           { label: 'Score', value: `${correctCount}/${items.length}` },
           { label: 'Accuracy', value: `${accuracy}%` },
@@ -438,16 +467,17 @@ export function CaseMcqRunner({ items, title, completionAction }: CaseMcqRunnerP
         totalCount={items.length}
         combo={combo}
         xp={state.xp}
-        counterLabel={`Case ${currentIndex + 1} of ${items.length}`}
+        counterLabel={`${itemNoun} ${currentIndex + 1} of ${items.length}`}
       />
 
       <McqQuestionCard
         mcq={currentItem.mcq}
+        questionMode={questionMode}
         hint={forQuestion(currentItem.mcq.id)}
         subject={currentItem.subject}
         selectedOptionId={selectedOptionId}
         onSelectOption={handleSelectOption}
-        actionLabel={currentIndex + 1 >= items.length ? 'Finish Quiz' : 'Next Case'}
+        actionLabel={currentIndex + 1 >= items.length ? 'Finish Quiz' : `Next ${itemNoun}`}
         onAdvance={handleAdvance}
       />
     </div>

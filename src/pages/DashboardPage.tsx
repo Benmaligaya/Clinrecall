@@ -1,9 +1,23 @@
 import { useMemo } from 'react';
-import { ClipboardList, Flame, FlaskConical, Layers, ShieldAlert } from 'lucide-react';
+import {
+  CheckCircle2,
+  ClipboardList,
+  Flame,
+  FlaskConical,
+  Layers,
+  ListChecks,
+  ShieldAlert,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LabMascot } from '../components/study/LabMascot';
 import { SubjectIcon } from '../components/study/SubjectIcon';
-import { SUBJECTS, getAllFlashcards, getAllMcqs } from '../data/subjects';
+import {
+  SUBJECTS,
+  getAllFlashcards,
+  getAllMcqs,
+  getAllMultipleChoice,
+  getAllTrueFalse,
+} from '../data/subjects';
 import { getAvailableCases, getLocalStudyDay } from '../lib/dailyCases';
 import { isFlashcardDue } from '../lib/srs';
 import { SUBJECT_THEMES } from '../lib/theme';
@@ -28,6 +42,12 @@ export function DashboardPage() {
     const allMcqs = getAllMcqs();
     const totalMcqs = allMcqs.length;
     const availableCases = getAvailableCases(SUBJECTS, state.mcqs).items.length;
+
+    const totalTf = getAllTrueFalse().length;
+    const availableTf = getAvailableCases(SUBJECTS, state.mcqs, 0, 'true-false').items.length;
+
+    const totalMc = getAllMultipleChoice().length;
+    const availableMc = getAvailableCases(SUBJECTS, state.mcqs, 0, 'multiple-choice').items.length;
 
     const weakCount = getWeakSpotItems(SUBJECTS, state).length;
 
@@ -96,6 +116,10 @@ export function DashboardPage() {
       dueCount,
       totalMcqs,
       availableCases,
+      totalTf,
+      availableTf,
+      totalMc,
+      availableMc,
       weakCount,
       todayXp,
       streakCount,
@@ -173,6 +197,28 @@ export function DashboardPage() {
               <span>Practice Case Quiz ({quizButtonCount})</span>
             </Link>
 
+            <Link
+              to="/true-false"
+              data-testid="dashboard-tf-action"
+              className="btn-tactile-secondary px-3.5 py-2 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+            >
+              <CheckCircle2 className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+              <span>
+                True or False ({metrics.availableTf > 0 ? metrics.availableTf : metrics.totalTf})
+              </span>
+            </Link>
+
+            <Link
+              to="/multiple-choice"
+              data-testid="dashboard-mc-action"
+              className="btn-tactile-secondary px-3.5 py-2 text-sm tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]"
+            >
+              <ListChecks className="h-4 w-4 text-[#7C3AED] dark:text-[#C4B5FD]" aria-hidden="true" />
+              <span>
+                Multiple Choice ({metrics.availableMc > 0 ? metrics.availableMc : metrics.totalMc})
+              </span>
+            </Link>
+
             <Link to="/lab-shift" className="btn-tactile-secondary px-3.5 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">
               <FlaskConical className="h-4 w-4 text-violet-700 dark:text-violet-300" aria-hidden="true" />
               Lab Shift
@@ -210,7 +256,7 @@ export function DashboardPage() {
             Core MedTech Subjects
           </h1>
           <span className="text-xs font-bold tabular-nums text-[#5B5475] dark:text-[#A59EC4]">
-            {metrics.totalMcqs} case MCQs · {metrics.dueCount} due today · {metrics.weakCount} weak spot{metrics.weakCount === 1 ? '' : 's'}
+            {metrics.totalMcqs} case MCQs · {metrics.totalTf} T/F · {metrics.totalMc} MCQs · {metrics.dueCount} due today · {metrics.weakCount} weak spot{metrics.weakCount === 1 ? '' : 's'}
           </span>
         </div>
 
@@ -267,6 +313,9 @@ export function DashboardPage() {
                             ? `${remainingCases} reserve case${remainingCases === 1 ? '' : 's'} left`
                             : `${remainingCases} fresh case${remainingCases === 1 ? '' : 's'} left`
                           : 'All cases answered'}
+                      </span>
+                      <span className="inline-flex items-center rounded-full bg-[#10B981]/10 px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#059669] dark:bg-[#10B981]/20 dark:text-[#34D399]">
+                        {subject.trueFalse?.length ?? 0} T/F · {subject.multipleChoice?.length ?? 0} MCQs
                       </span>
                       <span className="inline-flex items-center rounded-full bg-[#F7F6FB] px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#5B5475] dark:bg-[#110E1B] dark:text-[#A59EC4]">
                         {dueInSubject} cards due

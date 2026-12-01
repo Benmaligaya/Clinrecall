@@ -195,22 +195,35 @@ export const immunologySerologySubject: SubjectModule = {
         { label: 'Serum β-hCG (undiluted)', value: '200 mIU/mL', refRange: '<5 mIU/mL (non-pregnant)', flag: 'H' },
         { label: 'Serum β-hCG (1:100 dilution)', value: '500,000 mIU/mL', refRange: 'Gestational reference', flag: 'H' },
       ],
-      question:
-        'True or False: In this one-step sandwich immunoassay, extreme β-hCG excess saturated capture and detection antibodies separately so both could not bind the same molecule simultaneously, causing a falsely low undiluted result (high-dose hook effect).',
+      question: 'What caused the falsely low undiluted β-hCG result?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: true,
+          text: 'Prozone effect from excess endogenous anti-hCG antibodies',
+          isCorrect: false,
           rationale:
-            'In a one-step sandwich assay, extreme β-hCG excess binds capture and detection antibodies on separate molecules so few complete sandwiches form until the sample is diluted (high-dose hook effect).',
+            'Prozone involves excess patient antibody. Here, the patient has an overwhelming excess of β-hCG antigen.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Heterophile antibody bridging between assay antibodies',
           isCorrect: false,
           rationale:
-            'False is incorrect because capture and detection antibodies cannot both bridge the same β-hCG molecule when analyte greatly outnumbers them, and the rise from 200 to 500,000 mIU/mL after 1:100 dilution confirms a high-dose hook effect.',
+            'Heterophile antibodies bridge capture and detection antibodies without analyte, producing a falsely HIGH undiluted result rather than a falsely low one.',
+        },
+        {
+          id: 'C',
+          text: 'Cross-reactivity with luteinizing hormone (LH)',
+          isCorrect: false,
+          rationale:
+            'LH cross-reactivity would mildly increase an undiluted β-hCG reading, not suppress it to 200 mIU/mL.',
+        },
+        {
+          id: 'D',
+          text: 'High-dose hook effect from excess β-hCG saturating capture and detection antibodies separately',
+          isCorrect: true,
+          rationale:
+            'In a one-step sandwich assay, extreme β-hCG excess binds capture and detection antibodies on separate molecules so few complete sandwiches form until the sample is diluted.',
         },
       ],
     },
@@ -267,22 +280,35 @@ export const immunologySerologySubject: SubjectModule = {
         { label: 'EBV VCA-IgG', value: 'Positive', refRange: 'Negative', flag: 'H' },
         { label: 'EBV EBNA-IgG', value: 'Negative', refRange: 'Negative', flag: 'N' },
       ],
-      question:
-        'True or False: Positive VCA-IgG alongside negative EBNA-IgG confirms that this student has a past resolved EBV infection rather than acute primary infectious mononucleosis.',
+      question: 'Which stage of EBV infection matches this serologic profile?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: false,
+          text: 'Acute primary EBV infectious mononucleosis',
+          isCorrect: true,
           rationale:
-            'Past resolved EBV infection requires positive EBNA-IgG and negative VCA-IgM/Monospot. Here, EBNA-IgG is still negative while Monospot and VCA-IgM are positive.',
+            'Positive Monospot and VCA-IgM with negative EBNA-IgG is the classic acute primary EBV pattern. Anti-EBNA IgG appears weeks to months later during recovery.',
         },
         {
           id: 'B',
-          text: 'False',
-          isCorrect: true,
+          text: 'Past resolved EBV infection',
+          isCorrect: false,
           rationale:
-            'Anti-EBNA IgG appears weeks to months later during recovery. Positive Monospot, VCA-IgM, and VCA-IgG with negative EBNA-IgG is the classic profile of acute primary EBV infectious mononucleosis.',
+            'Past resolved infection shows negative VCA-IgM with positive VCA-IgG and positive EBNA-IgG.',
+        },
+        {
+          id: 'C',
+          text: 'Cytomegalovirus (CMV) mononucleosis',
+          isCorrect: false,
+          rationale:
+            'CMV mononucleosis is heterophile-negative (Monospot negative) and would not generate positive EBV VCA-IgM.',
+        },
+        {
+          id: 'D',
+          text: 'EBV-naive (never infected)',
+          isCorrect: false,
+          rationale:
+            'An EBV-naive individual tests negative for all EBV antibodies (VCA-IgM, VCA-IgG, and EBNA-IgG).',
         },
       ],
     },
@@ -510,22 +536,35 @@ export const immunologySerologySubject: SubjectModule = {
         { label: 'Serum C3', value: '132 mg/dL', refRange: '88–201 mg/dL', flag: 'N' },
         { label: 'Serum C4', value: '28 mg/dL', refRange: '16–47 mg/dL', flag: 'N' },
       ],
-      question:
-        'True or False: Undetectable CH50 and AH50 with normal C3 and C4 pinpoint a deficiency in the shared terminal Membrane Attack Complex (C5–C9), explaining this patient’s recurrent Neisseria meningitidis infections.',
+      question: 'Which complement defect explains undetectable CH50 and AH50 with normal C3 and C4?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Terminal Membrane Attack Complex (C5–C9) deficiency',
           isCorrect: true,
           rationale:
             'Both CH50 and AH50 depend on the shared terminal pathway (C5–C9) to lyse target RBCs. Normal C3 and C4 rule out early-pathway defects and pinpoint a C5–C9 deficiency, which classically predisposes to recurrent Neisseria infections.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Hereditary C2 deficiency',
           isCorrect: false,
           rationale:
-            'False is incorrect because early classical-pathway defects (e.g., C2 deficiency) leave AH50 normal and immune-complex consumption lowers C3 and C4; only a shared terminal C5–C9 defect abolishes both CH50 and AH50 while sparing C3 and C4.',
+            'C2 is exclusive to the classical pathway, so C2 deficiency causes CH50 = 0 while leaving AH50 completely normal.',
+        },
+        {
+          id: 'C',
+          text: 'C1-esterase inhibitor (C1-INH) deficiency',
+          isCorrect: false,
+          rationale:
+            'C1-INH deficiency (hereditary angioedema) leads to uncontrolled C1 activation and markedly LOW C4 levels, not normal C4 with recurrent Neisseria infections.',
+        },
+        {
+          id: 'D',
+          text: 'Immune-complex complement consumption in active SLE',
+          isCorrect: false,
+          rationale:
+            'Active immune-complex consumption lowers serum C3 and C4 levels alongside CH50.',
         },
       ],
     },
@@ -610,6 +649,364 @@ export const immunologySerologySubject: SubjectModule = {
           isCorrect: true,
           rationale:
             'The PPD skin test is the classic Type IV cell-mediated reaction: sensitized CD4+ Th1 cells release cytokines that recruit macrophages over 48–72 hours without antibodies or complement.',
+        },
+      ],
+    },
+  ],
+  trueFalse: [
+    {
+      id: 'is-tf-01',
+      lessonId: 'is-zone-of-equivalence',
+      vignette: '',
+      question:
+        'True or False: According to Marrack’s Lattice Hypothesis, maximal precipitation or agglutination occurs in the zone of equivalence where antigen and antibody cross-link in balanced proportions.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. In the zone of equivalence, multivalent antigens and antibodies are present in optimal proportions to cross-link into large, visible insoluble lattices.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because excess antibody (prozone) or excess antigen (postzone) inhibits lattice cross-linking, whereas balanced proportions produce maximal lattice formation.',
+        },
+      ],
+    },
+    {
+      id: 'is-tf-02',
+      lessonId: 'is-zone-of-equivalence',
+      vignette: '',
+      question:
+        'True or False: Antibody affinity measures the cumulative functional strength of all multivalent binding sites, whereas avidity measures the strength of a single Fab-epitope bond.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because it reverses the definitions of affinity and avidity.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Affinity is the intrinsic binding strength of a single Fab site to one antigenic epitope, whereas avidity is the cumulative overall stability of multiple simultaneous binding interactions (e.g., pentameric IgM).',
+        },
+      ],
+    },
+    {
+      id: 'is-tf-03',
+      lessonId: 'is-elisa-principles',
+      vignette: '',
+      question:
+        'True or False: In a competitive ELISA, measured absorbance or light signal is directly proportional to patient analyte concentration.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because direct proportionality applies to non-competitive sandwich or indirect ELISAs, not competitive assays.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. In a competitive ELISA, unlabeled patient analyte displaces enzyme-labeled tracer from limited antibody binding sites, so signal is inversely proportional to analyte concentration.',
+        },
+      ],
+    },
+    {
+      id: 'is-tf-04',
+      lessonId: 'is-elisa-principles',
+      vignette: '',
+      question:
+        'True or False: Quantitative nontreponemal RPR or VDRL titers are used to monitor syphilis treatment response (≥4-fold decline), whereas treponemal assays such as FTA-ABS and TP-PA typically remain reactive for life.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Nontreponemal reagin titers fall at least 4-fold after successful therapy (or rise with reinfection), whereas specific treponemal antibodies usually stay lifelong positive.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because monitoring quantitative RPR/VDRL titers after therapy and recognizing lifelong treponemal reactivity are core principles of syphilis serology.',
+        },
+      ],
+    },
+    {
+      id: 'is-tf-05',
+      lessonId: 'is-complement-hypersensitivity',
+      vignette: '',
+      question:
+        'True or False: Both the classical and lectin complement pathways assemble the C3 convertase C4b2a, whereas the alternative pathway forms C3bBb.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Antibody-triggered classical activation and MBL-triggered lectin activation both cleave C4 and C2 to form C4b2a, whereas alternative pathway activation uses Factor B, Factor D, and properdin to form C3bBb.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because C4b2a is the shared classical/lectin C3 convertase and C3bBb is the alternative C3 convertase.',
+        },
+      ],
+    },
+    {
+      id: 'is-tf-06',
+      lessonId: 'is-complement-hypersensitivity',
+      vignette: '',
+      question:
+        'True or False: Heat-inactivating patient serum at 56°C for 30 minutes destroys IgG antibodies while leaving classical complement proteins intact.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because IgG antibodies tolerate 56°C for 30 minutes, whereas heat-labile complement proteins are inactivated.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Heating serum at 56°C for 30 minutes destroys complement activity (C1q/C2) without denaturing IgG antibodies, preventing complement interference in serologic assays.',
+        },
+      ],
+    },
+  ],
+  multipleChoice: [
+    {
+      id: 'is-mc-01',
+      lessonId: 'is-zone-of-equivalence',
+      vignette: '',
+      question: 'What corrective step resolves both a prozone false-negative RPR and a high-dose hook effect in a one-step sandwich immunoassay?',
+      options: [
+        {
+          id: 'A',
+          text: 'Heat-inactivate the serum at 56°C for 30 minutes',
+          isCorrect: false,
+          rationale:
+            'Heat inactivation destroys complement, which does not resolve antibody excess (prozone) or analyte excess (high-dose hook effect).',
+        },
+        {
+          id: 'B',
+          text: 'Perform serial dilutions of the patient serum and re-assay',
+          isCorrect: true,
+          rationale:
+            'Diluting the patient serum reduces excess antibody (prozone) or excess analyte (high-dose hook) back into the zone of equivalence where cross-linking and sandwich formation occur.',
+        },
+        {
+          id: 'C',
+          text: 'Incubate the reaction at 4°C overnight',
+          isCorrect: false,
+          rationale:
+            'Cold incubation enhances cold agglutinin IgM binding rather than resolving prozone or hook excess.',
+        },
+        {
+          id: 'D',
+          text: 'Add excess enzyme substrate without changing the sample concentration',
+          isCorrect: false,
+          rationale:
+            'Adding extra substrate does not restore immune complexes when capture and detection antibodies are saturated separately.',
+        },
+      ],
+    },
+    {
+      id: 'is-mc-02',
+      lessonId: 'is-zone-of-equivalence',
+      vignette: '',
+      question: 'How many antigen-binding sites does pentameric IgM possess, and which receptor transports maternal IgG across the placenta?',
+      options: [
+        {
+          id: 'A',
+          text: '2 binding sites; CD16',
+          isCorrect: false,
+          rationale:
+            'Monomeric IgG has 2 antigen-binding sites and CD16 is an FcγRIII receptor on NK cells, not the placental IgG transporter.',
+        },
+        {
+          id: 'B',
+          text: '4 binding sites; polymeric Ig receptor (pIgR)',
+          isCorrect: false,
+          rationale:
+            'Secretory IgA dimer has 4 binding sites and uses pIgR for mucosal transcytosis rather than placental transfer.',
+        },
+        {
+          id: 'C',
+          text: '6 binding sites; C3b receptor (CR1)',
+          isCorrect: false,
+          rationale:
+            'CR1 binds complement opsonins on RBCs and phagocytes; pentameric IgM has 10 Fab binding sites.',
+        },
+        {
+          id: 'D',
+          text: '10 binding sites; neonatal Fc receptor (FcRn)',
+          isCorrect: true,
+          rationale:
+            'Secreted pentameric IgM has 5 monomeric subunits providing 10 antigen-binding sites (high avidity), whereas maternal IgG crosses the placenta via the neonatal Fc receptor (FcRn).',
+        },
+      ],
+    },
+    {
+      id: 'is-mc-03',
+      lessonId: 'is-elisa-principles',
+      vignette: '',
+      question: 'On HEp-2 indirect immunofluorescence (ANA) testing, a homogeneous nuclear staining pattern is classically associated with which autoantibodies?',
+      options: [
+        {
+          id: 'A',
+          text: 'Anti-dsDNA and anti-histone antibodies',
+          isCorrect: true,
+          rationale:
+            'Homogeneous diffuse nuclear fluorescence (with uniform staining of metaphase chromatin) is characteristic of anti-dsDNA (SLE) and anti-histone (drug-induced lupus).',
+        },
+        {
+          id: 'B',
+          text: 'Anti-centromere antibodies',
+          isCorrect: false,
+          rationale:
+            'Anti-centromere antibodies produce discrete fluorescent dots aligned along metaphase chromosomes in limited scleroderma (CREST).',
+        },
+        {
+          id: 'C',
+          text: 'Anti-SSA/Ro and anti-SSB/La antibodies',
+          isCorrect: false,
+          rationale:
+            'Anti-SSA/Ro and anti-SSB/La antibodies produce a speckled interphase nuclear pattern.',
+        },
+        {
+          id: 'D',
+          text: 'Anti-Sm and anti-U1 RNP antibodies',
+          isCorrect: false,
+          rationale:
+            'Anti-Sm and anti-U1 RNP yield a coarse speckled nuclear pattern rather than homogeneous staining.',
+        },
+      ],
+    },
+    {
+      id: 'is-mc-04',
+      lessonId: 'is-elisa-principles',
+      vignette: '',
+      question: 'Which lipid antigen mixture is used in nontreponemal syphilis tests (RPR and VDRL) to detect reagin antibodies?',
+      options: [
+        {
+          id: 'A',
+          text: 'Recombinant Treponema pallidum TpN17 membrane antigen',
+          isCorrect: false,
+          rationale:
+            'Recombinant T. pallidum proteins are used in treponemal EIA/CIA and confirmatory assays, not nontreponemal RPR/VDRL.',
+        },
+        {
+          id: 'B',
+          text: 'Heat-killed Nichols strain Treponema pallidum spirochetes',
+          isCorrect: false,
+          rationale:
+            'Fixed Nichols strain spirochetes serve as the antigen substrate in the treponemal FTA-ABS test.',
+        },
+        {
+          id: 'C',
+          text: 'Cardiolipin, lecithin, and cholesterol',
+          isCorrect: true,
+          rationale:
+            'Nontreponemal RPR and VDRL assays detect anticardiolipin "reagin" antibodies using a standardized suspension of cardiolipin, lecithin, and cholesterol.',
+        },
+        {
+          id: 'D',
+          text: 'Horse and sheep erythrocyte Paul-Bunnell stroma',
+          isCorrect: false,
+          rationale:
+            'Horse/sheep RBC antigens detect heterophile antibodies in EBV infectious mononucleosis (Monospot), not syphilis.',
+        },
+      ],
+    },
+    {
+      id: 'is-mc-05',
+      lessonId: 'is-complement-hypersensitivity',
+      vignette: '',
+      question: 'Which complement fragment is the principal opsonin coating microbes for phagocytosis, and which assembly forms the Membrane Attack Complex (MAC)?',
+      options: [
+        {
+          id: 'A',
+          text: 'C3a is the opsonin; C4b2a forms the MAC',
+          isCorrect: false,
+          rationale:
+            'C3a is an anaphylatoxin (not the major opsonin), and C4b2a is the classical/lectin C3 convertase.',
+        },
+        {
+          id: 'B',
+          text: 'C3b is the opsonin; C5b–C9 forms the MAC',
+          isCorrect: true,
+          rationale:
+            'C3b covalently tags pathogens as the primary complement opsonin for phagocytes, while C5b–C9 assembles the lytic Membrane Attack Complex.',
+        },
+        {
+          id: 'C',
+          text: 'C5a is the opsonin; C3bBb forms the MAC',
+          isCorrect: false,
+          rationale:
+            'C5a is a potent anaphylatoxin and neutrophil chemoattractant, and C3bBb is the alternative C3 convertase.',
+        },
+        {
+          id: 'D',
+          text: 'C1q is the opsonin; C3b2b forms the MAC',
+          isCorrect: false,
+          rationale:
+            'C1q initiates classical complement binding to IgM/IgG Fc regions; C5b–C9 forms the terminal MAC pore.',
+        },
+      ],
+    },
+    {
+      id: 'is-mc-06',
+      lessonId: 'is-complement-hypersensitivity',
+      vignette: '',
+      question: 'Which Gell & Coombs hypersensitivity reaction is antibody-independent and mediated by sensitized T lymphocytes and macrophages?',
+      options: [
+        {
+          id: 'A',
+          text: 'Type I immediate hypersensitivity',
+          isCorrect: false,
+          rationale:
+            'Type I reactions are mediated by IgE bound to mast cells and basophils (anaphylaxis, atopy).',
+        },
+        {
+          id: 'B',
+          text: 'Type II cytotoxic hypersensitivity',
+          isCorrect: false,
+          rationale:
+            'Type II reactions are mediated by IgG or IgM antibodies directed against cell-surface or tissue antigens.',
+        },
+        {
+          id: 'C',
+          text: 'Type III immune-complex hypersensitivity',
+          isCorrect: false,
+          rationale:
+            'Type III reactions involve soluble antigen-antibody (IgG/IgM) immune complexes depositing in tissues and activating complement.',
+        },
+        {
+          id: 'D',
+          text: 'Type IV delayed-type hypersensitivity',
+          isCorrect: true,
+          rationale:
+            'Type IV hypersensitivity (e.g., tuberculin PPD skin test, poison ivy contact dermatitis) is antibody-independent and driven by sensitized T cells and macrophages.',
         },
       ],
     },

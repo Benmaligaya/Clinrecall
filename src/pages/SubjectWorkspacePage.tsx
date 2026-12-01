@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
+  CheckCircle2,
   ClipboardList,
   Layers,
+  ListChecks,
   ShieldAlert,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
@@ -19,7 +21,13 @@ import { SUBJECT_THEMES } from '../lib/theme';
 import { getWeakSpotItems } from '../lib/weakSpots';
 import { useStudy } from '../store/StudyContext';
 
-type WorkspaceTab = 'lessons' | 'flashcards' | 'mcqs' | 'weak-spots';
+type WorkspaceTab =
+  | 'lessons'
+  | 'flashcards'
+  | 'mcqs'
+  | 'true-false'
+  | 'multiple-choice'
+  | 'weak-spots';
 type SubjectDeckMode = 'due' | 'all';
 
 /**
@@ -65,7 +73,20 @@ export function SubjectWorkspacePage() {
   );
 
   const availableCaseCount = useMemo(
-    () => (subject ? getAvailableCases(subjectList, state.mcqs).items.length : 0),
+    () => (subject ? getAvailableCases(subjectList, state.mcqs, 0, 'cases').items.length : 0),
+    [state.mcqs, subject, subjectList]
+  );
+
+  const availableTfCount = useMemo(
+    () => (subject ? getAvailableCases(subjectList, state.mcqs, 0, 'true-false').items.length : 0),
+    [state.mcqs, subject, subjectList]
+  );
+
+  const availableMcCount = useMemo(
+    () =>
+      subject
+        ? getAvailableCases(subjectList, state.mcqs, 0, 'multiple-choice').items.length
+        : 0,
     [state.mcqs, subject, subjectList]
   );
 
@@ -120,6 +141,18 @@ export function SubjectWorkspacePage() {
       label: 'Case MCQs',
       badge: `${availableCaseCount}`,
       icon: ClipboardList,
+    },
+    {
+      id: 'true-false',
+      label: 'True or False',
+      badge: `${availableTfCount > 0 ? availableTfCount : (subject.trueFalse?.length ?? 0)}`,
+      icon: CheckCircle2,
+    },
+    {
+      id: 'multiple-choice',
+      label: 'Multiple Choice',
+      badge: `${availableMcCount > 0 ? availableMcCount : (subject.multipleChoice?.length ?? 0)}`,
+      icon: ListChecks,
     },
     {
       id: 'lessons',
@@ -275,10 +308,31 @@ export function SubjectWorkspacePage() {
 
       {activeTab === 'mcqs' && (
         <DailyCaseQuiz
-          key={subject.meta.id}
+          key={`${subject.meta.id}:cases`}
           subjects={subjectList}
           title={`${subject.meta.shortCode} Case MCQs`}
           batchSize={4}
+          mode="cases"
+        />
+      )}
+
+      {activeTab === 'true-false' && (
+        <DailyCaseQuiz
+          key={`${subject.meta.id}:tf`}
+          subjects={subjectList}
+          title={`${subject.meta.shortCode} True or False`}
+          batchSize={Math.max(4, subject.trueFalse?.length ?? 0)}
+          mode="true-false"
+        />
+      )}
+
+      {activeTab === 'multiple-choice' && (
+        <DailyCaseQuiz
+          key={`${subject.meta.id}:mc`}
+          subjects={subjectList}
+          title={`${subject.meta.shortCode} Multiple Choice`}
+          batchSize={Math.max(4, subject.multipleChoice?.length ?? 0)}
+          mode="multiple-choice"
         />
       )}
 

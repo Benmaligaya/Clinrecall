@@ -1,9 +1,53 @@
-import { ArrowLeft, ClipboardList } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ClipboardList, ListChecks } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { DailyCaseQuiz } from '../components/study/DailyCaseQuiz';
 import { SUBJECTS } from '../data/subjects';
+import type { QuestionMode } from '../data/types';
 
-export function GlobalQuizPage() {
+interface GlobalQuizPageProps {
+  mode?: QuestionMode;
+}
+
+const MODE_CONFIG: Record<
+  QuestionMode,
+  {
+    heading: string;
+    quizTitle: string;
+    subtitle: string;
+    batchSize: number;
+    icon: typeof ClipboardList;
+  }
+> = {
+  cases: {
+    heading: 'Global Case Quiz',
+    quizTitle: 'Daily Case Quiz',
+    subtitle:
+      'Fresh sets of up to 12 clinical case vignettes rotate at local midnight. Reserve questions open when you finish the main bank.',
+    batchSize: 12,
+    icon: ClipboardList,
+  },
+  'true-false': {
+    heading: 'Global True or False',
+    quizTitle: 'True or False Drill',
+    subtitle:
+      'Fast binary concept checks covering all 20 lessons across every MedTech subject and uploaded PDF module.',
+    batchSize: 12,
+    icon: CheckCircle2,
+  },
+  'multiple-choice': {
+    heading: 'Global Multiple Choice',
+    quizTitle: 'Multiple Choice Drill',
+    subtitle:
+      'Direct 4-option concept questions covering all 20 lessons across every MedTech subject and uploaded PDF module.',
+    batchSize: 12,
+    icon: ListChecks,
+  },
+};
+
+export function GlobalQuizPage({ mode = 'cases' }: GlobalQuizPageProps) {
+  const config = MODE_CONFIG[mode];
+  const Icon = config.icon;
+
   return (
     <div className="space-y-6">
       <section className="studio-card mx-auto max-w-4xl p-6">
@@ -16,15 +60,21 @@ export function GlobalQuizPage() {
         </Link>
         <div className="mt-2.5 flex items-center gap-2.5">
           <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#8B5CF6]/20 dark:text-[#C4B5FD]">
-            <ClipboardList className="h-5 w-5" aria-hidden="true" />
+            <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
-          <h1 className="text-2xl font-extrabold">Global Case Quiz</h1>
+          <h1 className="text-2xl font-extrabold">{config.heading}</h1>
         </div>
         <p className="mt-1 text-sm text-[#5B5475] dark:text-[#A59EC4]">
-          Fresh sets of up to 12 cases rotate at local midnight. Reserve questions open when you finish the main bank.
+          {config.subtitle}
         </p>
       </section>
-      <DailyCaseQuiz subjects={SUBJECTS} title="Daily Case Quiz" batchSize={12} />
+      <DailyCaseQuiz
+        key={mode}
+        subjects={SUBJECTS}
+        title={config.quizTitle}
+        batchSize={config.batchSize}
+        mode={mode}
+      />
     </div>
   );
 }

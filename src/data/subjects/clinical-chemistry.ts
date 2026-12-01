@@ -199,21 +199,35 @@ export const clinicalChemistrySubject: SubjectModule = {
         { label: 'Hemoglobin', value: '9.6 g/dL', refRange: '13.5–17.5 g/dL', flag: 'L' },
         { label: 'Reticulocytes', value: '7.8%', refRange: '0.5–2.0%', flag: 'H' },
       ],
-      question: 'True or False: Shortened red blood cell lifespan in active hemolytic anemia falsely lowers HbA1c, even when fasting plasma glucose is elevated.',
+      question: 'Why is the patient’s HbA1c normal despite an elevated fasting plasma glucose?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: true,
+          text: 'The hexokinase method always reads falsely high when hemoglobin is low.',
+          isCorrect: false,
           rationale:
-            'True. Because red blood cells are destroyed early, hemoglobin spends less time circulating in plasma to become glycated, causing HbA1c to appear falsely low despite true hyperglycemia.',
+            'Hexokinase is the reference method for plasma glucose and is not falsely elevated by anemia.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Shortened RBC lifespan in hemolytic anemia falsely lowers HbA1c.',
+          isCorrect: true,
+          rationale:
+            'Because red blood cells are destroyed early, hemoglobin spends less time circulating in plasma to become glycated, making HbA1c appear falsely low.',
+        },
+        {
+          id: 'C',
+          text: 'A fasting glucose of 148 mg/dL is still within the normal post-fasting range.',
           isCorrect: false,
           rationale:
-            'False is incorrect because shortened RBC survival reduces the time hemoglobin is exposed to plasma glucose, falsely lowering HbA1c while fasting plasma glucose (≥126 mg/dL) still reflects hyperglycemia.',
+            'A fasting plasma glucose ≥ 126 mg/dL meets the ADA diagnostic threshold for diabetes (with repeat confirmation), well above normal (<100 mg/dL).',
+        },
+        {
+          id: 'D',
+          text: 'Excess reticulocytes release glucose in vitro, falsely raising fasting glucose.',
+          isCorrect: false,
+          rationale:
+            'Blood cells consume—never release—glucose in vitro via glycolysis, which would lower glucose rather than raise it.',
         },
       ],
     },
@@ -312,21 +326,35 @@ export const clinicalChemistrySubject: SubjectModule = {
         { label: 'AST (undiluted, flagged)', value: '18 U/L', refRange: '10–40 U/L', flag: 'N' },
         { label: 'ALT (1:10 dilution)', value: '2,400 U/L', refRange: '10–40 U/L', flag: 'H' },
       ],
-      question: 'True or False: When an undiluted kinetic AST assay flags "substrate depletion" and prints 18 U/L, incubating the same undiluted tube longer will restore zero-order kinetics.',
+      question: 'Why did the undiluted AST read falsely normal, and what is the correct next step?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Report AST as 18 U/L because acute liver injury releases only ALT.',
           isCorrect: false,
           rationale:
-            'True is incorrect because extremely high AST already consumed all NADH/substrate before the read window began; incubating longer cannot replenish exhausted substrate, so the sample must be diluted and re-run.',
+            'Severe hepatocellular necrosis releases both AST and ALT in large amounts; 18 U/L is an analytical error.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Dilute the specimen and re-run; extremely high AST consumed all NADH/substrate early, violating zero-order kinetics.',
           isCorrect: true,
           rationale:
-            'False. Extremely high AST activity depleted the substrate and NADH before the analyzer’s read window started, leaving a flat slope and a falsely low result (18 U/L). Only sample dilution restores zero-order kinetics.',
+            'When enzyme activity is massive, substrate/NADH is used up before the read window begins, leaving a flat slope and a falsely low result. Diluting restores zero-order kinetics.',
+        },
+        {
+          id: 'C',
+          text: 'Incubate the same undiluted tube twice as long so more product can form.',
+          isCorrect: false,
+          rationale:
+            'Once substrate is exhausted, incubating longer cannot restore zero-order reaction rate.',
+        },
+        {
+          id: 'D',
+          text: 'Add pyridoxal-5′-phosphate (P5P) to inhibit the excess AST activity.',
+          isCorrect: false,
+          rationale:
+            'P5P is a cofactor (not an inhibitor) for aminotransferases; sample dilution is the standard fix for substrate depletion.',
         },
       ],
     },
@@ -383,21 +411,35 @@ export const clinicalChemistrySubject: SubjectModule = {
         { label: '80 mg/dL Standard', value: '1.25 A', refRange: 'Expected 1.60 A', flag: 'L' },
         { label: '120 mg/dL Standard', value: '1.50 A', refRange: 'Expected 2.40 A', flag: 'L' },
       ],
-      question: 'True or False: Stray room light reaching the detector causes a positive deviation from Beer-Lambert Law, making concentrated samples read falsely high.',
+      question: 'Why did absorbance fall below the expected linear curve at high concentrations?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'High solute concentration shrank the cuvette path length.',
           isCorrect: false,
           rationale:
-            'True is incorrect because extra stray light hitting the detector during a dark, concentrated measurement increases apparent transmittance and lowers calculated absorbance—a negative deviation (1.25 A vs. expected 1.60 A).',
+            'Cuvette path length is a fixed physical dimension (typically 1.0 cm) and does not change with concentration.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Blanking with a reagent blank at 100% T reversed the absorbance curve.',
+          isCorrect: false,
+          rationale:
+            'Zeroing the instrument with a reagent blank at 100% T (0.00 A) is standard practice and preserves Beer-Lambert linearity.',
+        },
+        {
+          id: 'C',
+          text: 'Stray light reached the detector directly, causing a negative deviation from Beer-Lambert Law.',
           isCorrect: true,
           rationale:
-            'False. When a concentrated sample transmits very little light, stray light reaching the detector makes transmittance look higher and absorbance falsely lower, producing a negative deviation from Beer-Lambert Law.',
+            'When a dark, concentrated sample transmits very little light, extra stray light hitting the detector makes transmittance look higher—and absorbance falsely lower (negative deviation).',
+        },
+        {
+          id: 'D',
+          text: 'Increased molar absorptivity caused a positive deviation from Beer-Lambert Law.',
+          isCorrect: false,
+          rationale:
+            'The measured absorbances (1.25 A and 1.50 A) are lower than expected (1.60 A and 2.40 A), which is a negative deviation, not a positive one.',
         },
       ],
     },
@@ -613,6 +655,369 @@ export const clinicalChemistrySubject: SubjectModule = {
           isCorrect: false,
           rationale:
             'Lactate dehydrogenase stays elevated for 7–10+ days after MI and clears far too slowly to detect a Day 4 reinfarction.',
+        },
+      ],
+    },
+  ],
+  trueFalse: [
+    {
+      id: 'cc1-tf-01',
+      lessonId: 'cc1-spectrophotometry',
+      vignette: '',
+      question:
+        'True or False: In spectrophotometry, selecting the wavelength of maximum absorbance (λmax) maximizes analytical sensitivity and minimizes spectral interference.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Measuring at λmax produces the largest absorbance change per unit concentration while reducing interference from neighboring chromogens.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because λmax is specifically chosen to achieve peak analytical sensitivity and minimize spectral interference.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-tf-02',
+      lessonId: 'cc1-spectrophotometry',
+      vignette: '',
+      question:
+        'True or False: Tungsten-halogen lamps are the primary UV light source below 340 nm, whereas deuterium lamps cover the visible spectrum above 400 nm.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because tungsten-halogen lamps emit visible and near-IR light (340–700+ nm), whereas deuterium or xenon lamps supply UV light below 340 nm.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Deuterium or xenon arc lamps supply ultraviolet light (<340 nm), while tungsten-halogen lamps provide visible and near-infrared light (340–700+ nm).',
+        },
+      ],
+    },
+    {
+      id: 'cc1-tf-03',
+      lessonId: 'cc1-carbohydrates',
+      vignette: '',
+      question:
+        'True or False: In a gray-top tube containing sodium fluoride and potassium oxalate, cellular glycolysis still lowers blood glucose during the first 1–2 hours unless the specimen is chilled or centrifuged promptly.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Sodium fluoride inhibits enolase, but its effect takes 1–2 hours to become complete unless the specimen is placed in an ice slurry or spun promptly.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because fluoride takes 1–2 hours to fully block enolase, so unchilled whole blood continues losing glucose initially.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-tf-04',
+      lessonId: 'cc1-carbohydrates',
+      vignette: '',
+      question:
+        'True or False: According to ADA diagnostic criteria, a fasting plasma glucose of 118 mg/dL or an HbA1c of 6.1% is sufficient to diagnose overt diabetes mellitus.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because overt diabetes requires FPG ≥ 126 mg/dL or HbA1c ≥ 6.5%, whereas 100–125 mg/dL and 5.7–6.4% fall in the prediabetes range.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Both FPG 118 mg/dL (100–125 mg/dL = IFG) and HbA1c 6.1% (5.7–6.4%) classify as prediabetes, below the diabetes thresholds of FPG ≥ 126 mg/dL and HbA1c ≥ 6.5%.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-tf-05',
+      lessonId: 'cc1-enzymology',
+      vignette: '',
+      question:
+        'True or False: Measuring serum GGT alongside an elevated ALP helps distinguish cholestatic hepatobiliary disease from isolated bone disorders such as Paget disease.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Both ALP and GGT rise together in cholestatic hepatobiliary disease, whereas GGT remains normal in isolated bone disorders.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because bone disorders elevate ALP alone without raising GGT, making GGT a reliable marker of hepatobiliary origin.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-tf-06',
+      lessonId: 'cc1-enzymology',
+      vignette: '',
+      question:
+        'True or False: Clinical enzyme activity assays are run under first-order kinetics ([S] < Km) so that reaction velocity depends directly on substrate concentration.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because clinical enzyme assays require zero-order kinetics ([S] >> Km) so reaction velocity reflects enzyme concentration rather than substrate concentration.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Enzyme activity assays must operate under zero-order kinetics ([S] >> Km, typically ≥10 × Km) so enzyme sites stay saturated and velocity depends strictly on enzyme activity.',
+        },
+      ],
+    },
+  ],
+  multipleChoice: [
+    {
+      id: 'cc1-mc-01',
+      lessonId: 'cc1-spectrophotometry',
+      vignette: '',
+      question:
+        'Which Beer-Lambert relationship correctly expresses absorbance (A) in terms of percent transmittance (%T), and what is the absorbance of a 1% T solution?',
+      options: [
+        {
+          id: 'A',
+          text: 'A = log(%T); 1% T equals 0.00 A.',
+          isCorrect: false,
+          rationale:
+            'Absorbance decreases as transmittance rises, following A = 2 − log(%T); 100% T equals 0.00 A.',
+        },
+        {
+          id: 'B',
+          text: 'A = 1 / %T; 1% T equals 1.00 A.',
+          isCorrect: false,
+          rationale:
+            'Absorbance is logarithmically—not inversely—related to transmittance, and 10% T equals 1.00 A.',
+        },
+        {
+          id: 'C',
+          text: 'A = 2 − log(%T); 1% T equals 2.00 A.',
+          isCorrect: true,
+          rationale:
+            'Using A = 2 − log(%T), log(1) = 0, so 1% T corresponds to A = 2 − 0 = 2.00.',
+        },
+        {
+          id: 'D',
+          text: 'A = 2 + log(%T); 1% T equals 2.00 A.',
+          isCorrect: false,
+          rationale:
+            'Adding log(%T) would increase absorbance as more light passes through; the correct formula subtracts log(%T).',
+        },
+      ],
+    },
+    {
+      id: 'cc1-mc-02',
+      lessonId: 'cc1-spectrophotometry',
+      vignette: '',
+      question:
+        'Which quality-control standard is specifically used to verify absorbance linearity (photometric accuracy) on a spectrophotometer?',
+      options: [
+        {
+          id: 'A',
+          text: 'Potassium dichromate solution',
+          isCorrect: true,
+          rationale:
+            'Potassium dichromate solutions have well-defined absorptivities at specific UV/visible wavelengths and are used to check absorbance linearity.',
+        },
+        {
+          id: 'B',
+          text: 'Holmium oxide glass filter',
+          isCorrect: false,
+          rationale:
+            'Holmium oxide filters exhibit sharp absorption peaks used to verify wavelength accuracy, not absorbance linearity.',
+        },
+        {
+          id: 'C',
+          text: 'Didymium glass filter',
+          isCorrect: false,
+          rationale:
+            'Didymium glass filters check wavelength calibration in the visible range rather than photometric linearity.',
+        },
+        {
+          id: 'D',
+          text: 'Deionized water blank',
+          isCorrect: false,
+          rationale:
+            'A blank zeroes the spectrophotometer at 100% T (0.00 A) rather than testing linearity across high absorbances.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-mc-03',
+      lessonId: 'cc1-carbohydrates',
+      vignette: '',
+      question:
+        'In the reference hexokinase method for plasma glucose, which reaction product is directly measured spectrophotometrically and at what wavelength?',
+      options: [
+        {
+          id: 'A',
+          text: 'Quinoneimine dye at 505 nm',
+          isCorrect: false,
+          rationale:
+            'Quinoneimine dye formation at ~505 nm is measured in the glucose oxidase/peroxidase Trinder method, not the hexokinase method.',
+        },
+        {
+          id: 'B',
+          text: 'Hydrogen peroxide at 240 nm',
+          isCorrect: false,
+          rationale:
+            'Hydrogen peroxide is an intermediate generated by glucose oxidase, whereas hexokinase couples glucose-6-phosphate to G6PD.',
+        },
+        {
+          id: 'C',
+          text: 'ATP consumption at 260 nm',
+          isCorrect: false,
+          rationale:
+            'Although hexokinase consumes ATP to phosphorylate glucose, the indicator reaction measures NADPH production at 340 nm.',
+        },
+        {
+          id: 'D',
+          text: 'NADPH formation at 340 nm',
+          isCorrect: true,
+          rationale:
+            'Hexokinase forms glucose-6-phosphate, which G6PD oxidizes while reducing NADP+ to NADPH, increasing absorbance at 340 nm.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-mc-04',
+      lessonId: 'cc1-carbohydrates',
+      vignette: '',
+      question:
+        'Which test provides a reliable 2- to 3-week assessment of glycemic control when hemolytic anemia or hemoglobin variants invalidate HbA1c?',
+      options: [
+        {
+          id: 'A',
+          text: '2-hour postprandial urine glucose',
+          isCorrect: false,
+          rationale:
+            'Urine glucose depends on the renal threshold (~160–180 mg/dL) and does not provide an integrated multi-week glycemic index.',
+        },
+        {
+          id: 'B',
+          text: 'Serum fructosamine (glycated albumin/protein)',
+          isCorrect: true,
+          rationale:
+            'Because albumin turns over faster than red blood cells, serum fructosamine reflects average glycemia over the preceding 2–3 weeks independent of RBC survival.',
+        },
+        {
+          id: 'C',
+          text: 'Fasting serum C-peptide',
+          isCorrect: false,
+          rationale:
+            'C-peptide assesses endogenous insulin secretion rather than multi-week average blood glucose.',
+        },
+        {
+          id: 'D',
+          text: 'Random plasma lactate',
+          isCorrect: false,
+          rationale:
+            'Plasma lactate reflects anaerobic metabolism or tissue hypoxia, not chronic glycemic control.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-mc-05',
+      lessonId: 'cc1-enzymology',
+      vignette: '',
+      question: 'How is one International Unit (IU/L) of enzyme activity defined?',
+      options: [
+        {
+          id: 'A',
+          text: 'The amount of enzyme that catalyzes the conversion of 1 µmol of substrate per minute under defined conditions',
+          isCorrect: true,
+          rationale:
+            'One International Unit (IU) equals 1 µmol of substrate converted per minute under specified temperature, pH, and substrate conditions.',
+        },
+        {
+          id: 'B',
+          text: 'The amount of enzyme that catalyzes the conversion of 1 mol of substrate per second (katal)',
+          isCorrect: false,
+          rationale:
+            'One mole of substrate converted per second defines the SI unit, the katal (kat), rather than the International Unit.',
+        },
+        {
+          id: 'C',
+          text: 'The mass concentration of enzyme protein in milligrams per deciliter of serum',
+          isCorrect: false,
+          rationale:
+            'Clinical enzymology typically reports catalytic activity (IU/L or U/L), not total enzyme protein mass.',
+        },
+        {
+          id: 'D',
+          text: 'The substrate concentration required to reach half of maximal reaction velocity (Km)',
+          isCorrect: false,
+          rationale:
+            'The substrate concentration at half Vmax is the Michaelis constant (Km), a measure of enzyme-substrate affinity.',
+        },
+      ],
+    },
+    {
+      id: 'cc1-mc-06',
+      lessonId: 'cc1-enzymology',
+      vignette: '',
+      question:
+        'Which combination of AST/ALT (De Ritis) ratio and erythrocyte index classically characterizes alcoholic hepatitis?',
+      options: [
+        {
+          id: 'A',
+          text: 'AST/ALT < 1.0 with microcytosis (MCV < 80 fL)',
+          isCorrect: false,
+          rationale:
+            'ALT exceeding AST (ratio < 1.0) characterizes acute viral or nonalcoholic hepatocellular injury rather than alcoholic hepatitis.',
+        },
+        {
+          id: 'B',
+          text: 'AST/ALT = 1.0 with normal GGT and normal MCV',
+          isCorrect: false,
+          rationale:
+            'Alcoholic liver injury classically elevates GGT and often increases MCV alongside a high AST/ALT ratio.',
+        },
+        {
+          id: 'C',
+          text: 'ALP > 4× upper limit with AST/ALT < 0.5',
+          isCorrect: false,
+          rationale:
+            'Predominant ALP elevation points toward cholestatic biliary obstruction rather than alcoholic hepatocellular injury.',
+        },
+        {
+          id: 'D',
+          text: 'AST/ALT > 2.0 with elevated GGT and macrocytosis (MCV > 100 fL)',
+          isCorrect: true,
+          rationale:
+            'Mitochondrial AST release, pyridoxal-5′-phosphate depletion lowering ALT, ethanol-induced GGT, and macrocytosis produce an AST/ALT ratio > 2.0.',
         },
       ],
     },

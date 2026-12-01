@@ -150,22 +150,35 @@ export const microbiologySubject: SubjectModule = {
         { label: 'Squamous Epithelial Cells', value: '28 /LPF', refRange: '<10 /LPF (acceptable)', flag: 'H' },
         { label: 'Neutrophils (PMNs)', value: '3 /LPF', refRange: '>25 /LPF (acceptable)', flag: 'L' },
       ],
-      question:
-        'True or False: Because this expectorated sputum Gram stain shows 28 squamous epithelial cells/LPF and 3 neutrophils (PMNs)/LPF, the specimen is acceptable for full bacterial identification and susceptibility testing.',
+      question: 'What is the proper laboratory action for this sputum specimen?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Perform full identification and susceptibility testing on all growing colonies',
           isCorrect: false,
           rationale:
-            'True is incorrect because >10 squamous epithelial cells/LPF with <25 PMNs/LPF indicates heavy saliva contamination rather than a lower-airway exudate; working up oral flora yields misleading results.',
+            'Working up normal oral flora from a poor-quality sputum gives misleading results and can lead to unnecessary antibiotic treatment.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Repeat the Gram stain using a longer acetone-alcohol decolorization step',
+          isCorrect: false,
+          rationale:
+            'High squamous epithelial cells and low PMNs reflect specimen collection quality, not a staining error.',
+        },
+        {
+          id: 'C',
+          text: 'Report "No pathogens isolated" without requesting a new sample',
+          isCorrect: false,
+          rationale:
+            'Because this sample is mostly saliva, a true lung infection cannot be ruled out—a fresh deep-cough specimen is needed.',
+        },
+        {
+          id: 'D',
+          text: 'Reject the specimen as saliva-contaminated and request a newly collected deep-cough sputum',
           isCorrect: true,
           rationale:
-            'More than 10 squamous epithelial cells/LPF with very few PMNs shows heavy saliva contamination rather than lower-airway inflammation, so the specimen must be rejected and a fresh deep-cough sputum requested.',
+            'More than 10 squamous epithelial cells/LPF with very few PMNs shows heavy saliva contamination rather than a lower-airway exudate, so the sample should be rejected and recollected.',
         },
       ],
     },
@@ -474,22 +487,35 @@ export const microbiologySubject: SubjectModule = {
         { label: 'Erythromycin (15 µg) Zone', value: '6 mm (Resistant)', refRange: '≥23 mm (Susceptible)', flag: 'L' },
         { label: 'Clindamycin (2 µg) Zone', value: '22 mm with D-shaped flattening toward erythromycin', refRange: 'Circular ≥21 mm', flag: 'L' },
       ],
-      question:
-        'True or False: The flattened, D-shaped clindamycin zone facing the erythromycin disk indicates inducible clindamycin resistance (positive D-test), so clindamycin must be reported as resistant alongside cefoxitin-confirmed MRSA.',
+      question: 'How should the laboratory interpret and report these susceptibility results?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'MRSA with inducible clindamycin resistance (positive D-test); report clindamycin as RESISTANT',
           isCorrect: true,
           rationale:
-            'Cefoxitin resistance (≤21 mm) confirms MRSA (mecA/PBP2a), and the flattened D-zone toward erythromycin demonstrates inducible clindamycin resistance (erm gene), so clindamycin can fail clinically and must be reported resistant.',
+            'Cefoxitin resistance (≤21 mm) confirms MRSA (mecA/PBP2a). The flattened D-zone shows inducible clindamycin resistance (erm gene), so clindamycin can fail clinically and must be reported resistant.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'MSSA with a negative D-test; report clindamycin as SUSCEPTIBLE',
           isCorrect: false,
           rationale:
-            'False is incorrect because a flattened clindamycin zone facing erythromycin reflects antagonism/inducible resistance (not a round negative D-test), and the 14 mm cefoxitin zone confirms MRSA.',
+            'A negative D-test shows a fully round clindamycin zone, and a 14 mm cefoxitin zone confirms MRSA rather than MSSA.',
+        },
+        {
+          id: 'C',
+          text: 'Vancomycin-resistant S. aureus (VRSA); repeat testing on MacConkey agar',
+          isCorrect: false,
+          rationale:
+            'Cefoxitin screens for methicillin resistance (MRSA), not vancomycin resistance, and S. aureus cannot grow on MacConkey agar.',
+        },
+        {
+          id: 'D',
+          text: 'Antibiotic synergy between erythromycin and clindamycin',
+          isCorrect: false,
+          rationale:
+            'Flattening of the clindamycin zone toward erythromycin represents antagonism/inducible resistance, not synergy.',
         },
       ],
     },
@@ -547,22 +573,35 @@ export const microbiologySubject: SubjectModule = {
         { label: 'IMViC Profile', value: 'Indole (−), MR (−), VP (+), Citrate (+)', refRange: 'N/A', flag: 'N' },
         { label: 'Motility', value: 'Non-motile', refRange: 'N/A', flag: 'N' },
       ],
-      question:
-        'True or False: Large mucoid pink colonies on MacConkey agar that are non-motile and indole-negative with an IMViC profile of (− − + +) identify Escherichia coli rather than Klebsiella pneumoniae.',
+      question: 'Which encapsulated Enterobacterales species matches this profile?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Escherichia coli',
           isCorrect: false,
           rationale:
-            'True is incorrect because E. coli has an IMViC profile of (+ + − −) (indole-positive, MR-positive) and is typically motile without heavy mucoid encapsulation.',
+            'E. coli also ferments lactose (pink on MacConkey, A/A on TSI), but its IMViC profile is (+ + − −) (Indole +, MR +) and it is usually motile.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Klebsiella pneumoniae',
           isCorrect: true,
           rationale:
-            'These findings identify Klebsiella pneumoniae, which forms large mucoid pink colonies from its polysaccharide capsule, gives TSI A/A with gas and IMViC (− − + +), and is strictly non-motile.',
+            'Klebsiella pneumoniae forms mucoid pink colonies from its large polysaccharide capsule, gives TSI A/A with gas and IMViC (− − + +), and is strictly non-motile.',
+        },
+        {
+          id: 'C',
+          text: 'Enterobacter cloacae',
+          isCorrect: false,
+          rationale:
+            'Enterobacter shares the (− − + +) IMViC pattern, but unlike Klebsiella it is motile and lacks the heavy mucoid capsule.',
+        },
+        {
+          id: 'D',
+          text: 'Serratia marcescens',
+          isCorrect: false,
+          rationale:
+            'Serratia marcescens is a slow lactose fermenter (colorless at 24 h on MacConkey) and is motile.',
         },
       ],
     },
@@ -606,6 +645,364 @@ export const microbiologySubject: SubjectModule = {
           isCorrect: false,
           rationale:
             'Morganella morganii does not produce H2S, is indole-positive, and does not swarm on blood agar.',
+        },
+      ],
+    },
+  ],
+  trueFalse: [
+    {
+      id: 'micro-tf-01',
+      lessonId: 'micro-gram-stain',
+      vignette: '',
+      question:
+        'True or False: In the Gram stain, Gram’s iodine acts as a mordant that complexes with crystal violet inside bacterial cell walls.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Gram’s iodine binds crystal violet to form a large insoluble CV-I complex that remains trapped inside thick Gram-positive peptidoglycan after brief acetone-alcohol decolorization.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because Gram’s iodine is the mordant step (following crystal violet and preceding acetone-alcohol decolorization).',
+        },
+      ],
+    },
+    {
+      id: 'micro-tf-02',
+      lessonId: 'micro-gram-stain',
+      vignette: '',
+      question:
+        'True or False: Under-decolorizing a smear with acetone-alcohol causes Gram-positive cocci to appear falsely pink (Gram-negative).',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because under-decolorizing fails to wash crystal violet–iodine out of Gram-negative organisms, leaving them falsely purple.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Over-decolorizing (not under-decolorizing) strips the crystal violet–iodine complex from Gram-positive cells so they pick up safranin and appear falsely pink.',
+        },
+      ],
+    },
+    {
+      id: 'micro-tf-03',
+      lessonId: 'micro-gram-pos-cocci',
+      vignette: '',
+      question:
+        'True or False: Picking colonies together with sheep blood agar erythrocytes for a 3% H2O2 catalase test is safe because red blood cells lack peroxidase or catalase activity.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because erythrocytes contain abundant endogenous catalase/peroxidase that breaks down hydrogen peroxide into oxygen bubbles.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Red blood cells in sheep blood agar contain catalase/peroxidase that produces false-positive bubbling with 3% H2O2, potentially misidentifying catalase-negative Streptococci as Staphylococci.',
+        },
+      ],
+    },
+    {
+      id: 'micro-tf-04',
+      lessonId: 'micro-gram-pos-cocci',
+      vignette: '',
+      question:
+        'True or False: Because roughly 10–15% of Staphylococcus aureus strains give a false-negative slide coagulase test, negative slide tests should be confirmed with a tube coagulase test.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. The slide test only detects bound clumping factor; strains lacking bound clumping factor still secrete free coagulase detected by the 4-hour/24-hour tube coagulase test.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because confirming a negative slide coagulase test with a tube coagulase test is standard practice to catch clumping-factor-negative S. aureus.',
+        },
+      ],
+    },
+    {
+      id: 'micro-tf-05',
+      lessonId: 'micro-enterobacterales-biochem',
+      vignette: '',
+      question:
+        'True or False: All members of the order Enterobacterales are oxidase-negative, ferment glucose, and reduce nitrate to nitrite.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Oxidase negativity, glucose fermentation, and nitrate-to-nitrite reduction are defining biochemical hallmarks of Enterobacterales (separating them from oxidase-positive non-fermenters like Pseudomonas).',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because those three properties—oxidase negative, glucose fermenting, nitrate reducing—define the order Enterobacterales.',
+        },
+      ],
+    },
+    {
+      id: 'micro-tf-06',
+      lessonId: 'micro-enterobacterales-biochem',
+      vignette: '',
+      question:
+        'True or False: On Triple Sugar Iron (TSI) agar, a K/A (red slant/yellow butt) reaction indicates fermentation of lactose and/or sucrose in addition to glucose.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because fermentation of glucose plus lactose and/or sucrose keeps both slant and butt acidic/yellow (A/A), not K/A.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. On TSI agar, K/A (alkaline red slant, acid yellow butt) indicates glucose-only fermentation (e.g., Salmonella, Shigella, Proteus), whereas A/A indicates fermentation of glucose plus lactose and/or sucrose.',
+        },
+      ],
+    },
+  ],
+  multipleChoice: [
+    {
+      id: 'micro-mc-01',
+      lessonId: 'micro-gram-stain',
+      vignette: '',
+      question: 'What is the correct sequential order of the four reagents in a standard Gram stain?',
+      options: [
+        {
+          id: 'A',
+          text: 'Safranin → Gram’s iodine → Acetone-alcohol → Crystal violet',
+          isCorrect: false,
+          rationale:
+            'Safranin is the final counterstain and crystal violet is the initial primary stain, not the reverse.',
+        },
+        {
+          id: 'B',
+          text: 'Crystal violet → Acetone-alcohol → Gram’s iodine → Safranin',
+          isCorrect: false,
+          rationale:
+            'Decolorizing with acetone-alcohol before applying Gram’s iodine prevents formation of the crystal violet–iodine mordant complex.',
+        },
+        {
+          id: 'C',
+          text: 'Crystal violet → Gram’s iodine → Acetone-alcohol → Safranin',
+          isCorrect: true,
+          rationale:
+            'The canonical Gram stain sequence ("Come In And Stain") is: 1) Crystal violet, 2) Gram’s iodine, 3) Acetone-alcohol, and 4) Safranin.',
+        },
+        {
+          id: 'D',
+          text: 'Gram’s iodine → Crystal violet → Safranin → Acetone-alcohol',
+          isCorrect: false,
+          rationale:
+            'Gram’s iodine must follow crystal violet as the mordant, and safranin must follow decolorization.',
+        },
+      ],
+    },
+    {
+      id: 'micro-mc-02',
+      lessonId: 'micro-gram-stain',
+      vignette: '',
+      question: 'Which selective agents in MacConkey agar inhibit Gram-positive bacteria while allowing Gram-negative bacilli to grow?',
+      options: [
+        {
+          id: 'A',
+          text: 'Bile salts and crystal violet',
+          isCorrect: true,
+          rationale:
+            'MacConkey agar uses bile salts and crystal violet to suppress Gram-positive organisms while neutral red and lactose differentiate lactose fermenters (pink) from non-fermenters (colorless).',
+        },
+        {
+          id: 'B',
+          text: 'Vancomycin, colistin, nystatin, and trimethoprim (VCNT)',
+          isCorrect: false,
+          rationale:
+            'VCNT is the antibiotic cocktail used in Modified Thayer-Martin agar to select pathogenic Neisseria.',
+        },
+        {
+          id: 'C',
+          text: 'Hemin (X factor) and NAD (V factor)',
+          isCorrect: false,
+          rationale:
+            'X and V factors are growth nutrients supplied by Chocolate agar for fastidious Haemophilus species, not inhibitors.',
+        },
+        {
+          id: 'D',
+          text: '6.5% sodium chloride and sodium azide',
+          isCorrect: false,
+          rationale:
+            '6.5% NaCl broth tests salt tolerance in Enterococcus, and sodium azide inhibits Gram-negative organisms on PEA/Columbia CNA-type media.',
+        },
+      ],
+    },
+    {
+      id: 'micro-mc-03',
+      lessonId: 'micro-gram-pos-cocci',
+      vignette: '',
+      question: 'Which antibiotic disk on Mueller-Hinton agar serves as the most reliable screen for mecA-mediated methicillin resistance (MRSA) in Staphylococcus aureus?',
+      options: [
+        {
+          id: 'A',
+          text: 'Novobiocin (5 µg) disk',
+          isCorrect: false,
+          rationale:
+            'Novobiocin separates coagulase-negative Staphylococcus epidermidis (susceptible) from S. saprophyticus (resistant), not MRSA from MSSA.',
+        },
+        {
+          id: 'B',
+          text: 'Bacitracin (0.04 U A-disk)',
+          isCorrect: false,
+          rationale:
+            'The Bacitracin A-disk presumptively identifies Group A β-hemolytic Streptococcus (S. pyogenes).',
+        },
+        {
+          id: 'C',
+          text: 'Optochin (5 µg P-disk)',
+          isCorrect: false,
+          rationale:
+            'The Optochin P-disk differentiates α-hemolytic Streptococcus pneumoniae (susceptible) from viridans streptococci (resistant).',
+        },
+        {
+          id: 'D',
+          text: 'Cefoxitin (30 µg) disk',
+          isCorrect: true,
+          rationale:
+            'Cefoxitin is a more potent inducer of mecA (PBP2a) expression than oxacillin, making the 30 µg cefoxitin disk the preferred phenotypic screen for MRSA.',
+        },
+      ],
+    },
+    {
+      id: 'micro-mc-04',
+      lessonId: 'micro-gram-pos-cocci',
+      vignette: '',
+      question: 'Which pair of biochemical tests confirms Enterococcus species and separates them from non-enterococcal α- or γ-hemolytic streptococci?',
+      options: [
+        {
+          id: 'A',
+          text: 'Optochin susceptibility and positive bile solubility',
+          isCorrect: false,
+          rationale:
+            'Optochin susceptibility and bile solubility identify Streptococcus pneumoniae, whereas Enterococcus is Optochin-resistant and bile-insoluble.',
+        },
+        {
+          id: 'B',
+          text: 'Positive bile esculin hydrolysis and growth in 6.5% NaCl broth',
+          isCorrect: true,
+          rationale:
+            'Enterococcus species are characteristically PYR-positive, hydrolyze esculin in the presence of bile (blackening), and tolerate 6.5% NaCl broth.',
+        },
+        {
+          id: 'C',
+          text: 'Bacitracin susceptibility and positive CAMP test',
+          isCorrect: false,
+          rationale:
+            'Bacitracin susceptibility marks Group A Strep (S. pyogenes) and a positive CAMP test marks Group B Strep (S. agalactiae).',
+        },
+        {
+          id: 'D',
+          text: 'Positive catalase and novobiocin resistance',
+          isCorrect: false,
+          rationale:
+            'Enterococci are catalase-negative; positive catalase with novobiocin resistance identifies Staphylococcus saprophyticus.',
+        },
+      ],
+    },
+    {
+      id: 'micro-mc-05',
+      lessonId: 'micro-enterobacterales-biochem',
+      vignette: '',
+      question: 'How do Salmonella and Shigella differ on Triple Sugar Iron (TSI) agar and motility testing?',
+      options: [
+        {
+          id: 'A',
+          text: 'Both produce A/A with gas on TSI and are non-motile',
+          isCorrect: false,
+          rationale:
+            'Neither Salmonella nor typical Shigella ferments lactose/sucrose to give an A/A TSI reaction.',
+        },
+        {
+          id: 'B',
+          text: 'Salmonella is H2S-negative and non-motile, whereas Shigella is H2S-positive and motile',
+          isCorrect: false,
+          rationale:
+            'This reverses the two genera: Salmonella produces H2S and is motile, whereas Shigella lacks both.',
+        },
+        {
+          id: 'C',
+          text: 'Salmonella is K/A with H2S (+) and motile, whereas Shigella is K/A, H2S (−), and non-motile',
+          isCorrect: true,
+          rationale:
+            'On TSI and motility media, Salmonella yields K/A with black H2S precipitate and positive motility, whereas Shigella yields K/A without H2S or gas and is non-motile.',
+        },
+        {
+          id: 'D',
+          text: 'Both are oxidase-positive and produce a K/NC non-fermenter slant',
+          isCorrect: false,
+          rationale:
+            'Both are oxidase-negative Enterobacterales that ferment glucose (K/A), unlike oxidase-positive non-fermenter Pseudomonas (K/NC).',
+        },
+      ],
+    },
+    {
+      id: 'micro-mc-06',
+      lessonId: 'micro-enterobacterales-biochem',
+      vignette: '',
+      question: 'Which curved or gull-wing Gram-negative rod is oxidase-positive, hippurate-positive, and grows microaerophilically at 42°C on Campy-BAP?',
+      options: [
+        {
+          id: 'A',
+          text: 'Campylobacter jejuni',
+          isCorrect: true,
+          rationale:
+            'Campylobacter jejuni forms curved/gull-wing Gram-negative rods, tests oxidase-positive and hippurate-positive, and grows best microaerophilically at 42°C on selective Campy-BAP.',
+        },
+        {
+          id: 'B',
+          text: 'Pseudomonas aeruginosa',
+          isCorrect: false,
+          rationale:
+            'Pseudomonas aeruginosa also grows at 42°C and is oxidase-positive, but it is a straight aerobic rod producing pyocyanin rather than a microaerophilic gull-wing hippurate-positive rod.',
+        },
+        {
+          id: 'C',
+          text: 'Proteus mirabilis',
+          isCorrect: false,
+          rationale:
+            'Proteus mirabilis is an oxidase-negative Enterobacterales that swarms on blood agar and is strongly urease-positive.',
+        },
+        {
+          id: 'D',
+          text: 'Citrobacter freundii',
+          isCorrect: false,
+          rationale:
+            'Citrobacter freundii is an oxidase-negative straight Enterobacterales rod, not a microaerophilic gull-wing organism.',
         },
       ],
     },

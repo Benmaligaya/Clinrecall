@@ -78,11 +78,15 @@ export interface CaseMCQ {
   options: MCQOption[];
 }
 
+export type QuestionMode = 'cases' | 'true-false' | 'multiple-choice';
+
 export interface SubjectModule {
   meta: SubjectMeta;
   lessons: LessonUnit[];
   flashcards: Flashcard[];
   mcqs: CaseMCQ[];
+  trueFalse?: CaseMCQ[];
+  multipleChoice?: CaseMCQ[];
 }
 
 export interface FlashcardProgress {

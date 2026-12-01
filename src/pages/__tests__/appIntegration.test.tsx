@@ -56,6 +56,8 @@ describe('MedTech Finals Studio Integration', () => {
     expect(screen.getByTestId('dashboard-streak')).toHaveTextContent('3 streak');
     expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (103)');
     expect(screen.getByTestId('dashboard-quiz-action')).toHaveClass('btn-tactile-primary');
+    expect(screen.getByTestId('dashboard-tf-action')).toHaveTextContent('True or False (40)');
+    expect(screen.getByTestId('dashboard-mc-action')).toHaveTextContent('Multiple Choice (40)');
     expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Optional Flashcards (65 due)');
     expect(screen.getByTestId('dashboard-weak-action')).toHaveTextContent('Weak Spots (1)');
     expect(screen.getByRole('link', { name: /clinical chemistry 1/i })).toHaveClass('studio-deck-card', 'border-b-amber-500');
@@ -112,6 +114,14 @@ describe('MedTech Finals Studio Integration', () => {
     expect(await screen.findByText(/global case quiz/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
+    await user.click(screen.getByTestId('dashboard-tf-action'));
+    expect(await screen.findByText(/global true or false/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
+    await user.click(screen.getByTestId('dashboard-mc-action'));
+    expect(await screen.findByText(/global multiple choice/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
     await user.click(screen.getByTestId('dashboard-due-action'));
     expect(await screen.findByText(/global due flashcards/i)).toBeInTheDocument();
     expect(screen.getByText(/across all 7 subjects/i)).toBeInTheDocument();
@@ -125,9 +135,21 @@ describe('MedTech Finals Studio Integration', () => {
 
     const mcqsTab = await screen.findByRole('tab', { name: /case mcqs/i });
     expect(mcqsTab).toHaveAttribute('aria-selected', 'true');
+    const tfTab = screen.getByRole('tab', { name: /true or false/i });
+    const mcTab = screen.getByRole('tab', { name: /multiple choice/i });
+    expect(tfTab).toBeInTheDocument();
+    expect(mcTab).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /lessons/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /flashcards/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /weak spots/i })).toBeInTheDocument();
+
+    await user.click(tfTab);
+    expect(tfTab).toHaveAttribute('aria-selected', 'true');
+    expect(await screen.findByText(/true or false · lab concept/i)).toBeInTheDocument();
+
+    await user.click(mcTab);
+    expect(mcTab).toHaveAttribute('aria-selected', 'true');
+    expect(await screen.findByText(/multiple choice · concept check/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
     await user.click(screen.getByRole('link', { name: /synovial fluid & joint disorders/i }));

@@ -353,27 +353,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-05',
       lessonId: 'up-amniotic-hcg',
       vignette:
-        'Clear vaginal fluid from a 32-week pregnant patient has Urea = 18 mg/dL (amniotic fluid <30 vs. urine >300), Creatinine = 1.8 mg/dL (AF <3.5 vs. urine >10), and forms fern-like NaCl–protein crystals when air-dried.',
+        'A 28-year-old woman at 32 weeks gestation has a sudden gush of clear vaginal fluid. The lab tests the fluid to distinguish amniotic fluid (premature rupture of membranes) from maternal urine.',
       labValues: [
         { label: 'Fluid Urea', value: '18 mg/dL', refRange: 'AF <30 vs. Urine >300 mg/dL', flag: 'N' },
         { label: 'Fluid Creatinine', value: '1.8 mg/dL', refRange: 'AF <3.5 vs. Urine >10 mg/dL', flag: 'N' },
-        { label: 'Fern Test', value: 'Positive arborization', refRange: 'Negative in urine', flag: 'H' },
+        { label: 'Air-Dried Slide Microscopy', value: 'Positive fern-like crystals', refRange: 'Negative in urine', flag: 'H' },
       ],
-      question: 'True or False: These results confirm that the fluid is amniotic fluid rather than maternal urine.',
+      question: 'How should this clear fluid be classified?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Amniotic fluid (low urea/creatinine compared with urine plus positive Fern test)',
           isCorrect: true,
           rationale:
-            'True. Amniotic fluid has low urea (<30 mg/dL) and creatinine (<3.5 mg/dL) compared with maternal urine and gives a positive Fern test when air-dried.',
+            'Amniotic fluid is much more dilute than maternal urine (urea <30 mg/dL, creatinine <3.5 mg/dL) and forms fern-like NaCl–protein crystals when air-dried on a slide.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Maternal urine (characterized by urea <30 mg/dL and positive ferning)',
           isCorrect: false,
           rationale:
-            'Maternal urine would instead show much higher urea (>300 mg/dL) and creatinine (>10 mg/dL) and a negative Fern test.',
+            'Maternal urine has high urea (>300 mg/dL) and creatinine (>10 mg/dL) and does not produce a positive Fern test.',
+        },
+        {
+          id: 'C',
+          text: 'Meconium-stained amniotic fluid indicating fetal death',
+          isCorrect: false,
+          rationale:
+            'Meconium turns amniotic fluid dark green (fetal distress) and fetal death produces dark red-brown fluid—neither matches clear fluid.',
+        },
+        {
+          id: 'D',
+          text: 'Normal maternal vaginal secretions (typically fern-negative with high urea)',
+          isCorrect: false,
+          rationale:
+            'Routine vaginal secretions do not form true amniotic arborization (ferning) with this classic clear gush and low urea/creatinine profile.',
         },
       ],
     },
@@ -508,27 +522,41 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-09',
       lessonId: 'up-csf-meningitis',
       vignette:
-        'A lumbar puncture produces three uniformly bloody CSF tubes (Tube 1 = 48,000 RBC/µL, Tube 3 = 47,500 RBC/µL) that do not clot. After centrifugation, the supernatant is yellow (xanthochromic), and cytospin reveals macrophages containing ingested RBCs (erythrophages).',
+        'A 54-year-old man presents with a sudden "thunderclap" headache and stiff neck. Lumbar puncture yields three tubes of uniformly bloody CSF that do not clot. After prompt centrifugation, the supernatant is pink-yellow (xanthochromic), and cytospin slides show macrophages containing ingested RBCs (erythrophages).',
       labValues: [
         { label: 'Tube 1 RBC Count', value: '48,000 /µL', refRange: '0 /µL', flag: 'H' },
         { label: 'Tube 3 RBC Count', value: '47,500 /µL', refRange: '0 /µL', flag: 'H' },
-        { label: 'Supernatant', value: 'Xanthochromic (yellow)', refRange: 'Colorless/clear', flag: 'H' },
+        { label: 'Supernatant', value: 'Xanthochromic (pink-yellow)', refRange: 'Colorless/clear', flag: 'H' },
       ],
-      question: 'True or False: This pattern indicates a traumatic lumbar puncture rather than intracranial hemorrhage (ICH).',
+      question: 'Which condition best explains these CSF findings?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: false,
+          text: 'Intracranial/subarachnoid hemorrhage (uniform RBCs across tubes, xanthochromia, and erythrophages)',
+          isCorrect: true,
           rationale:
-            'A traumatic tap clears from Tube 1 to Tube 3 (1 > 2 > 3), leaves a clear supernatant, may form clots, and has no erythrophages.',
+            'Equal blood across all three tubes (1 = 2 = 3), absence of clots, xanthochromic supernatant, and erythrophages confirm true intracranial/subarachnoid hemorrhage rather than a needle-stick traumatic tap.',
         },
         {
           id: 'B',
-          text: 'False',
-          isCorrect: true,
+          text: 'Traumatic lumbar puncture (blood typically clears from Tube 1 to Tube 3)',
+          isCorrect: false,
           rationale:
-            'False. Uniform blood across all 3 tubes (1 = 2 = 3), absence of clotting, xanthochromic supernatant, and erythrophages confirm intracranial/subarachnoid hemorrhage (ICH/SAH).',
+            'A traumatic tap clears progressively across tubes (1 > 2 > 3), often forms clots, leaves a clear supernatant, and lacks erythrophages.',
+        },
+        {
+          id: 'C',
+          text: 'Delayed centrifugation artifact from a traumatic tap',
+          isCorrect: false,
+          rationale:
+            'Delayed centrifugation can cause mild in vitro hemolysis, but it does not produce equal RBC counts across tubes or macrophages containing ingested RBCs (erythrophages).',
+        },
+        {
+          id: 'D',
+          text: 'Acute viral meningitis',
+          isCorrect: false,
+          rationale:
+            'Viral meningitis shows clear CSF with lymphocytic pleocytosis, not tens of thousands of RBCs, xanthochromia, and erythrophages.',
         },
       ],
     },
@@ -706,27 +734,42 @@ export const uploadedPdfSubject: SubjectModule = {
       id: 'up-q-18',
       lessonId: 'up-seminal-fluid',
       vignette:
-        'A patient with low semen volume has decreased seminal fructose (0.4 µmol/ejaculate; normal ≥1.3 µmol), while prostatic acid phosphatase (240 U) and neutral alpha-glucosidase (28 mU) remain normal.',
+        'A 32-year-old man evaluated for infertility has low semen volume (0.8 mL) and markedly decreased seminal fructose (0.4 µmol/ejaculate; normal ≥1.3 µmol), while prostatic acid phosphatase (240 U) and neutral alpha-glucosidase (28 mU) remain within normal limits.',
       labValues: [
+        { label: 'Semen Volume', value: '0.8 mL', refRange: '2–5 mL', flag: 'L' },
         { label: 'Seminal Fructose', value: '0.4 µmol/ejaculate', refRange: '≥1.3 µmol/ejaculate', flag: 'L' },
         { label: 'Neutral α-Glucosidase', value: '28 mU/ejaculate', refRange: '≥20 mU/ejaculate', flag: 'N' },
         { label: 'Acid Phosphatase', value: '240 U/ejaculate', refRange: '≥200 U/ejaculate', flag: 'N' },
       ],
-      question: 'True or False: The prostate gland contributes 60–70% of semen volume and is the source of seminal fructose.',
+      question: 'Which accessory structure is dysfunctional, and what proportion of normal semen volume does it supply?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Prostate gland; contributes 60–70% of semen volume and all seminal fructose',
           isCorrect: false,
           rationale:
-            'The prostate contributes only 20–30% of semen volume (rich in zinc, citric acid, and acid phosphatase—normal here), not fructose.',
+            'The prostate contributes 20–30% of semen volume (rich in zinc, citric acid, and acid phosphatase—which is normal here), not seminal fructose.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Seminal vesicles; contribute 60–70% of semen volume and supply seminal fructose',
           isCorrect: true,
           rationale:
-            'False. The seminal vesicles contribute 60–70% of semen volume and supply seminal fructose (tested with Resorcinol), whereas the prostate contributes 20–30% as acidic fluid rich in zinc, citric acid, and ACP.',
+            'The seminal vesicles are the major contributor to semen volume (60–70%) and supply seminal fructose (screened with Resorcinol for an orange-red color); low volume with low fructose and normal ACP/α-glucosidase localizes the defect to the seminal vesicles.',
+        },
+        {
+          id: 'C',
+          text: 'Bulbourethral (Cowper’s) glands; contribute 20–30% of semen volume as acidic fluid',
+          isCorrect: false,
+          rationale:
+            'Cowper’s glands contribute only 5% of semen volume as thick alkaline mucus that neutralizes residual urethral acidity.',
+        },
+        {
+          id: 'D',
+          text: 'Epididymis and testes; contribute 60–70% of semen volume along with neutral α-glucosidase',
+          isCorrect: false,
+          rationale:
+            'Spermatozoa from the testes/epididymis make up only 5% of semen volume, and normal neutral α-glucosidase (28 mU) rules out epididymal dysfunction.',
         },
       ],
     },
@@ -810,6 +853,490 @@ export const uploadedPdfSubject: SubjectModule = {
           isCorrect: true,
           rationale:
             'Barbiero’s test uses saturated picric acid + TCA to react with prostatic spermine, forming characteristic yellow leaf-like crystals that are very specific for semen.',
+        },
+      ],
+    },
+  ],
+  trueFalse: [
+    {
+      id: 'up-tf-01',
+      lessonId: 'up-sputum-bal-sweat',
+      vignette: '',
+      question:
+        'True or False: In congestive heart failure (CHF), rusty sputum lacks pus and contains Prussian blue-positive hemosiderin-laden macrophages ("heart failure cells"), whereas rusty sputum with pus indicates lobar pneumonia.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Rusty sputum without pus marks CHF (Prussian blue-positive heart failure cells), whereas rusty sputum with pus characterizes lobar pneumonia caused by Streptococcus pneumoniae.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'CHF produces non-purulent rusty sputum with hemosiderin-laden macrophages, distinguishing it clinically from purulent pneumococcal lobar pneumonia.',
+        },
+      ],
+    },
+    {
+      id: 'up-tf-02',
+      lessonId: 'up-sputum-bal-sweat',
+      vignette: '',
+      question:
+        'True or False: On the Gibson-Cooke pilocarpine iontophoresis sweat test, a sweat chloride value of 40 mEq/L is already diagnostic for cystic fibrosis without requiring repeat testing.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'A sweat chloride of 40 mEq/L is only borderline and must be repeated; >70 mEq/L is diagnostic for cystic fibrosis (<40 mEq/L is normal).',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. In the Gibson-Cooke sweat test, <40 mEq/L is normal, 40 mEq/L is borderline (repeat required), and >70 mEq/L is diagnostic for cystic fibrosis.',
+        },
+      ],
+    },
+    {
+      id: 'up-tf-03',
+      lessonId: 'up-amniotic-hcg',
+      vignette: '',
+      question:
+        'True or False: Amniotic fluid specimens for cytogenetic analysis must be kept at room or body temperature (never chilled on ice or frozen) to maintain fetal cell viability.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Cytogenetic specimens require living fetal cells and are held at room or body temperature (37°C), unlike FLM specimens (chilled on ice and filtered) and HDN bilirubin samples (protected from light).',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'Chilling or freezing kills the fetal cells needed for karyotyping; only FLM samples are placed on ice immediately.',
+        },
+      ],
+    },
+    {
+      id: 'up-tf-04',
+      lessonId: 'up-amniotic-hcg',
+      vignette: '',
+      question:
+        'True or False: In second-trimester maternal serum Quadruple screening for Down syndrome, alpha-fetoprotein (AFP) and unconjugated estriol (uE3) are both elevated while hCG and Inhibin A are decreased.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'Down syndrome shows the opposite pattern: decreased AFP and uE3 alongside elevated hCG and Inhibin A.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. The classic Down syndrome Quadruple screen pattern is ↓AFP, ↓uE3, ↑hCG, and ↑Inhibin A.',
+        },
+      ],
+    },
+    {
+      id: 'up-tf-05',
+      lessonId: 'up-csf-meningitis',
+      vignette: '',
+      question:
+        'True or False: When only a single tube of CSF is collected by lumbar puncture, the required testing priority order is Microbiology first, followed by Hematology, and then Chemistry/Serology.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. A single CSF tube must be processed Micro → Hema → Chem to prevent bacterial contamination from chemistry/hematology sampling before culture.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'Although Tube 1 of a 3-tube draw goes to Chemistry/Serology, a single-tube draw must go to Microbiology first (Micro → Hema → Chem).',
+        },
+      ],
+    },
+    {
+      id: 'up-tf-06',
+      lessonId: 'up-csf-meningitis',
+      vignette: '',
+      question:
+        'True or False: In acute bacterial meningitis, CSF lactate typically stays below 25 mg/dL and the LDH isoenzyme pattern remains in the normal 1 > 2 > 3 > 4 > 5 order.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'Bacterial meningitis elevates CSF lactate (>35 mg/dL) and flips the LDH isoenzyme order to 5 > 4 > 3 > 2 > 1 because of neutrophil influx.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. CSF lactate rises above 35 mg/dL in bacterial meningitis (>25 mg/dL in TB/fungal) and LDH shifts from normal 1 > 2 > 3 > 4 > 5 to 5 > 4 > 3 > 2 > 1.',
+        },
+      ],
+    },
+    {
+      id: 'up-tf-07',
+      lessonId: 'up-seminal-fluid',
+      vignette: '',
+      question:
+        'True or False: Seminal fluid should be collected after 2–3 days of abstinence (not exceeding 5 days), delivered within 1 hour, and analyzed only after 30–60 minutes of liquefaction at 37°C.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Proper semen analysis requires 2–3 days abstinence (≤5 days), delivery within 1 hour at room temperature, incubation at 37°C, and testing after 30–60 minutes of liquefaction.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'Analyzing semen before complete liquefaction (30–60 minutes) traps spermatozoa in gelled coagulum and invalidates motility and cell counts.',
+        },
+      ],
+    },
+    {
+      id: 'up-tf-08',
+      lessonId: 'up-seminal-fluid',
+      vignette: '',
+      question:
+        'True or False: Post-vasectomy semen clearance begins 2 weeks after surgery and requires only a single sperm-free specimen to confirm sterility.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'Post-vasectomy testing starts 2 months after surgery (not 2 weeks) and requires 2 consecutive monthly specimens with zero sperm.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Post-vasectomy screening begins 2 months after surgery and continues until 2 consecutive monthly samples show zero spermatozoa.',
+        },
+      ],
+    },
+  ],
+  multipleChoice: [
+    {
+      id: 'up-mc-01',
+      lessonId: 'up-sputum-bal-sweat',
+      vignette: '',
+      question:
+        'Which sputum finding consists of harmless lipid/phospholipid globules that closely mimic Blastomyces dermatitidis budding yeast on microscopy?',
+      options: [
+        {
+          id: 'A',
+          text: 'Myelin globules',
+          isCorrect: true,
+          rationale:
+            'Myelin globules are benign airway structures that closely resemble the broad-based budding yeast of Blastomyces dermatitidis.',
+        },
+        {
+          id: 'B',
+          text: 'Dittrich’s plugs',
+          isCorrect: false,
+          rationale:
+            'Dittrich’s plugs are foul-smelling, grayish-yellow cheesy masses seen in bronchiectasis and lung abscess.',
+        },
+        {
+          id: 'C',
+          text: 'Charcot-Leyden crystals',
+          isCorrect: false,
+          rationale:
+            'Charcot-Leyden crystals are colorless hexagonal needle-like crystals derived from eosinophils in bronchial asthma.',
+        },
+        {
+          id: 'D',
+          text: 'Creola bodies',
+          isCorrect: false,
+          rationale:
+            'Creola bodies are clusters of exfoliated ciliated bronchial epithelial cells seen in asthma.',
+        },
+      ],
+    },
+    {
+      id: 'up-mc-02',
+      lessonId: 'up-sputum-bal-sweat',
+      vignette: '',
+      question:
+        'When a 24-hour sputum specimen from a patient with bronchiectasis or lung abscess settles, what are the three layers from top to bottom?',
+      options: [
+        {
+          id: 'A',
+          text: 'Purulent sediment on top, frothy mucus in the middle, and clear serous fluid at the bottom',
+          isCorrect: false,
+          rationale:
+            'Dense purulent sediment and Dittrich’s plugs settle to the bottom layer rather than floating on top.',
+        },
+        {
+          id: 'B',
+          text: 'Frothy mucus on top, opalescent serous fluid in the middle, and purulent sediment with Dittrich’s plugs at the bottom',
+          isCorrect: true,
+          rationale:
+            'Standing 24-hour sputum in bronchiectasis, lung abscess, or gangrene separates into top frothy mucus, middle opalescent serous fluid, and bottom purulent sediment containing Dittrich’s plugs.',
+        },
+        {
+          id: 'C',
+          text: 'Bloody fibrin clot on top, watery saliva in the middle, and calcified pneumoliths at the bottom',
+          isCorrect: false,
+          rationale:
+            'Pneumoliths are calcified fragments from TB or histoplasmosis, not one of the standard 24-hour sputum layers.',
+        },
+        {
+          id: 'D',
+          text: 'Serous fluid on top, Curschmann’s spirals in the middle, and alveolar macrophages at the bottom',
+          isCorrect: false,
+          rationale:
+            'Curschmann’s spirals are microscopic coiled mucus threads characteristic of bronchial asthma, not a macroscopic 24-hour layer.',
+        },
+      ],
+    },
+    {
+      id: 'up-mc-03',
+      lessonId: 'up-amniotic-hcg',
+      vignette: '',
+      question:
+        'Which amniotic fluid creatinine concentration correlates with a fetal gestational age of at least 36 weeks (9 months)?',
+      options: [
+        {
+          id: 'A',
+          text: '>0.5 mg/dL',
+          isCorrect: false,
+          rationale:
+            'Values below 2.0 mg/dL reflect less mature fetal renal mass prior to 36 weeks.',
+        },
+        {
+          id: 'B',
+          text: '>1.0 mg/dL',
+          isCorrect: false,
+          rationale:
+            '1.0 mg/dL falls below the 2.0 mg/dL maturity threshold for ≥36 weeks.',
+        },
+        {
+          id: 'C',
+          text: '>2.0 mg/dL',
+          isCorrect: true,
+          rationale:
+            'Because fetal urine is the major source of amniotic fluid after the 1st trimester, amniotic fluid creatinine >2.0 mg/dL indicates fetal age ≥36 weeks (9 months).',
+        },
+        {
+          id: 'D',
+          text: '>10.0 mg/dL',
+          isCorrect: false,
+          rationale:
+            'Creatinine >10 mg/dL is characteristic of maternal urine rather than normal amniotic fluid (<3.5 mg/dL).',
+        },
+      ],
+    },
+    {
+      id: 'up-mc-04',
+      lessonId: 'up-amniotic-hcg',
+      vignette: '',
+      question:
+        'Which classic hCG pregnancy bioassay detects human chorionic gonadotropin by inducing sperm release in a male frog or toad?',
+      options: [
+        {
+          id: 'A',
+          text: 'Ascheim-Zondek test',
+          isCorrect: false,
+          rationale:
+            'The Ascheim-Zondek bioassay uses immature female mice.',
+        },
+        {
+          id: 'B',
+          text: 'Friedman test',
+          isCorrect: false,
+          rationale:
+            'The Friedman bioassay uses a mature virgin female rabbit.',
+        },
+        {
+          id: 'C',
+          text: 'Hogben test',
+          isCorrect: false,
+          rationale:
+            'The Hogben bioassay uses the female Xenopus toad (egg extrusion).',
+        },
+        {
+          id: 'D',
+          text: 'Galli-Mainini test',
+          isCorrect: true,
+          rationale:
+            'The Galli-Mainini test injects urine/serum into a male frog or toad and observes sperm release into the cloaca.',
+        },
+      ],
+    },
+    {
+      id: 'up-mc-05',
+      lessonId: 'up-csf-meningitis',
+      vignette: '',
+      question:
+        'Which carbohydrate-deficient protein isoform ("tau" protein) is unique to cerebrospinal fluid and confirms a CSF leak such as rhinorrhea or otorrhea?',
+      options: [
+        {
+          id: 'A',
+          text: 'Beta-2 transferrin',
+          isCorrect: true,
+          rationale:
+            'Beta-2 transferrin ("tau") is found exclusively in CSF (not normal serum or nasal secretions), making it the specific marker for CSF leakage.',
+        },
+        {
+          id: 'B',
+          text: 'Pre-albumin (transthyretin)',
+          isCorrect: false,
+          rationale:
+            'Pre-albumin is the second most abundant protein in normal CSF (after albumin), but it is also present in serum and is not specific for CSF leakage.',
+        },
+        {
+          id: 'C',
+          text: 'Myelin basic protein (MBP)',
+          isCorrect: false,
+          rationale:
+            'Myelin basic protein indicates active CNS demyelination (such as multiple sclerosis), not CSF leakage.',
+        },
+        {
+          id: 'D',
+          text: 'CSF glutamine',
+          isCorrect: false,
+          rationale:
+            'CSF glutamine (normal 8–18 mg/dL) is an amino acid metabolite elevated in hepatic coma and Reye’s syndrome.',
+        },
+      ],
+    },
+    {
+      id: 'up-mc-06',
+      lessonId: 'up-csf-meningitis',
+      vignette: '',
+      question:
+        'According to Henry’s traumatic tap correction rule, how much protein should be subtracted from CSF total protein for every 10,000 RBCs/µL?',
+      options: [
+        {
+          id: 'A',
+          text: '1 mg/dL per 10,000 RBCs/µL',
+          isCorrect: false,
+          rationale:
+            'Strasinger’s rule subtracts 1 mg/dL per 1,200 RBCs/µL, not per 10,000 RBCs/µL.',
+        },
+        {
+          id: 'B',
+          text: '8 mg/dL per 10,000 RBCs/µL',
+          isCorrect: true,
+          rationale:
+            'Henry’s traumatic tap rule subtracts 8 mg/dL of protein for every 10,000 RBCs/µL (whereas Strasinger subtracts 1 mg/dL per 1,200 RBCs/µL).',
+        },
+        {
+          id: 'C',
+          text: '15 mg/dL per 10,000 RBCs/µL',
+          isCorrect: false,
+          rationale:
+            '15 mg/dL is the lower reference limit for normal CSF total protein (15–45 mg/dL), not Henry’s RBC correction factor.',
+        },
+        {
+          id: 'D',
+          text: '45 mg/dL per 10,000 RBCs/µL',
+          isCorrect: false,
+          rationale:
+            '45 mg/dL is the upper reference limit for normal CSF total protein, not the RBC correction factor.',
+        },
+      ],
+    },
+    {
+      id: 'up-mc-07',
+      lessonId: 'up-seminal-fluid',
+      vignette: '',
+      question:
+        'Which stain is the method of choice for evaluating sperm head, neck, and tail morphology under routine (>30%) and Kruger strict (>14%) criteria?',
+      options: [
+        {
+          id: 'A',
+          text: 'Modified Bloom’s Eosin-Nigrosin stain',
+          isCorrect: false,
+          rationale:
+            'Modified Bloom’s Eosin-Nigrosin assesses sperm viability (live unstained vs. dead red), not detailed morphology.',
+        },
+        {
+          id: 'B',
+          text: 'Prussian blue stain',
+          isCorrect: false,
+          rationale:
+            'Prussian blue stains iron/hemosiderin in sputum heart failure cells, not spermatozoa morphology.',
+        },
+        {
+          id: 'C',
+          text: 'Papanicolaou stain',
+          isCorrect: true,
+          rationale:
+            'Papanicolaou is the stain of choice for sperm morphology, grading normal forms at >30% (routine) or >14% (Kruger strict criteria).',
+        },
+        {
+          id: 'D',
+          text: 'India ink wet mount',
+          isCorrect: false,
+          rationale:
+            'India ink demonstrates the clear capsule halo of Cryptococcus neoformans in CSF.',
+        },
+      ],
+    },
+    {
+      id: 'up-mc-08',
+      lessonId: 'up-seminal-fluid',
+      vignette: '',
+      question:
+        'Which biochemical marker is specific for the epididymis and falls below 20 mU/ejaculate in epididymal disorders?',
+      options: [
+        {
+          id: 'A',
+          text: 'Seminal fructose',
+          isCorrect: false,
+          rationale:
+            'Fructose (≥1.3 µmol/ejaculate) is produced by the seminal vesicles, not the epididymis.',
+        },
+        {
+          id: 'B',
+          text: 'Citric acid',
+          isCorrect: false,
+          rationale:
+            'Citric acid (≥52 µmol/ejaculate) is a prostatic fluid marker.',
+        },
+        {
+          id: 'C',
+          text: 'Zinc',
+          isCorrect: false,
+          rationale:
+            'Zinc (≥2.4 µmol/ejaculate) and acid phosphatase (≥200 U/ejaculate) reflect prostatic secretion.',
+        },
+        {
+          id: 'D',
+          text: 'Neutral alpha-glucosidase',
+          isCorrect: true,
+          rationale:
+            'Neutral alpha-glucosidase (normal ≥20 mU/ejaculate) is the specific biochemical marker for epididymal function.',
         },
       ],
     },

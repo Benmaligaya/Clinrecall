@@ -58,26 +58,40 @@ export const uploadedPdfSynovialSubject: SubjectModule = {
       id: 'up-q-13',
       lessonId: 'up-synovial-fluid',
       vignette:
-        'A technologist prepares a synovial fluid sample (liquid EDTA tube) for a manual Neubauer WBC count. When 3% acetic acid is added as the diluent, the sample forms a solid mucin clot.',
+        'A technologist prepares a viscous synovial fluid specimen (string test = 6 cm) from a liquid EDTA tube for a manual Neubauer WBC count. When 3% acetic acid is added as the diluent, the sample immediately forms a solid mucin clot that traps leukocytes.',
       labValues: [
         { label: 'Viscosity (String Test)', value: '6 cm string', refRange: '4–6 cm (Normal)', flag: 'N' },
         { label: 'With 3% Acetic Acid', value: 'Mucin clot formed', refRange: 'Clot invalidates cell count', flag: 'H' },
       ],
-      question: 'True or False: 3% acetic acid should NOT be used for synovial WBC counts; instead, use NSS with methylene blue (or 0.3% saline) and pretreat viscous samples with hyaluronidase.',
+      question: 'Which WBC diluting fluid and pretreatment protocol should be used instead of 3% acetic acid?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Normal saline with methylene blue (or 0.3% hypotonic saline / saline with saponin) after pretreating viscous fluid with hyaluronidase at 37°C for 5 min',
           isCorrect: true,
           rationale:
-            'True. Acetic acid precipitates hyaluronic acid into a mucin clot, trapping cells. Use isotonic/hypotonic saline (with methylene blue or saponin) for the WBC count and pretreat viscous fluid with hyaluronidase at 37°C for 5 min.',
+            'Acetic acid precipitates synovial hyaluronic acid into a mucin clot that invalidates the count. Use NSS with methylene blue, 0.3% hypotonic saline, or saline with saponin, and pretreat viscous fluid with hyaluronidase (incubated at 37°C for 5 minutes).',
         },
         {
           id: 'B',
-          text: 'False',
+          text: '5% acetic acid with crystal violet after chilling the sample on ice for 15 min',
           isCorrect: false,
           rationale:
-            'Acetic acid only works cleanly as a WBC diluent for non-viscous fluids like CSF; in synovial fluid it polymerizes hyaluronate into a clot and must be avoided.',
+            '2–5% acetic acid is the reagent for the Ropes/mucin clot test and causes even stronger hyaluronate clotting if used as a WBC diluent.',
+        },
+        {
+          id: 'C',
+          text: 'Pure distilled water followed by centrifugation to discard the viscous supernatant',
+          isCorrect: false,
+          rationale:
+            'Distilled water is not the standard diluent and discarding/centrifuging before counting alters cellular recovery.',
+        },
+        {
+          id: 'D',
+          text: 'Transfer the fluid to powdered lithium heparin to dissolve hyaluronic acid',
+          isCorrect: false,
+          rationale:
+            'Powdered anticoagulants and lithium heparin do not dissolve hyaluronate and create artifacts that interfere with crystal identification.',
         },
       ],
     },
@@ -211,22 +225,36 @@ export const uploadedPdfSynovialSubject: SubjectModule = {
       id: 'up-q-21',
       lessonId: 'up-synovial-fluid',
       vignette:
-        'A student distributes arthrocentesis fluid into collection tubes and wants to put the Hematology & crystal-identification sample into lithium heparin or powdered EDTA.',
-      question: 'True or False: Powdered anticoagulants and lithium heparin are safe and recommended for synovial fluid crystal identification.',
+        'A physician performs arthrocentesis on a patient with suspected crystal-induced arthritis and asks the laboratory which tubes to use for Hematology/crystal exam, Microbiology, Chemistry, and Glucose.',
+      question: 'Which tube and anticoagulant allocation is correct while avoiding crystal-interfering additives?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: false,
+          text: 'Microbiology: sodium heparin; Hematology/crystals: sodium heparin or liquid EDTA; Chemistry: nonanticoagulant; Glucose: sodium fluoride (never powdered anticoagulants or lithium heparin)',
+          isCorrect: true,
           rationale:
-            'Powdered anticoagulants and lithium heparin form artifacts that mimic or interfere with synovial crystal identification and must NEVER be used.',
+            'Powdered anticoagulants and lithium heparin produce artifacts that interfere with synovial crystal examination. Use sodium heparin for Microbiology, sodium heparin or liquid EDTA for Hematology/crystals, plain nonanticoagulant for Chemistry, and sodium fluoride for Glucose.',
         },
         {
           id: 'B',
-          text: 'False',
-          isCorrect: true,
+          text: 'Hematology/crystals: lithium heparin; Microbiology: sodium fluoride; Chemistry: powdered EDTA; Glucose: plain tube',
+          isCorrect: false,
           rationale:
-            'False. Hematology and crystal studies must use sodium heparin or liquid EDTA (Microbiology = sodium heparin; Chemistry = plain nonanticoagulant; Glucose = sodium fluoride).',
+            'Lithium heparin and powdered EDTA both interfere with crystal identification, and sodium fluoride inhibits bacterial growth for Microbiology.',
+        },
+        {
+          id: 'C',
+          text: 'Hematology/crystals: powdered sodium oxalate; Microbiology: plain nonanticoagulant; Glucose: sodium heparin',
+          isCorrect: false,
+          rationale:
+            'Powdered anticoagulants must be avoided because undissolved powder mimics birefringent crystals, and glucose requires sodium fluoride to prevent glycolysis.',
+        },
+        {
+          id: 'D',
+          text: 'All four sections should be drawn into a single lithium heparin tube and split after refrigeration',
+          isCorrect: false,
+          rationale:
+            'Lithium heparin interferes with crystal identification and delays/contaminates separate testing streams.',
         },
       ],
     },
@@ -234,26 +262,41 @@ export const uploadedPdfSynovialSubject: SubjectModule = {
       id: 'up-q-22',
       lessonId: 'up-synovial-fluid',
       vignette:
-        'Compensated polarized light microscopy is performed on synovial fluid from an older patient with knee pain (suspected pseudogout).',
+        'A 68-year-old man presents with acute knee pain and chondrocalcinosis on radiograph. Synovial fluid examined under compensated polarized light microscopy (with a red compensator) shows intracellular rhombic squares and short rods.',
       labValues: [
         { label: 'Crystal Shape', value: 'Rhombic squares and rods', refRange: 'None', flag: 'H' },
         { label: 'Parallel to Slow Ray', value: 'Blue', refRange: 'Positive birefringence', flag: 'H' },
+        { label: 'Perpendicular to Slow Ray', value: 'Yellow', refRange: 'Confirms positive birefringence', flag: 'H' },
       ],
-      question: 'True or False: Rhombic squares/rods showing positive birefringence (blue when parallel to the slow ray) identify calcium pyrophosphate (CPPD) crystals in pseudogout.',
+      question: 'Which crystal and clinical condition match these compensated polarized light findings?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: true,
+          text: 'Monosodium urate (MSU) — Gout (negative birefringence)',
+          isCorrect: false,
           rationale:
-            'True. CPPD crystals in pseudogout are rhombic squares/rods with positive birefringence—appearing blue when aligned parallel to the slow ray and yellow when perpendicular.',
+            'MSU crystals in gout are needle-shaped with strong negative birefringence (yellow when aligned parallel to the slow ray).',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Calcium pyrophosphate dihydrate (CPPD) — Pseudogout (positive birefringence)',
+          isCorrect: true,
+          rationale:
+            'CPPD crystals in pseudogout appear as rhombic squares or rods with positive birefringence—blue when parallel to the slow ray and yellow when perpendicular.',
+        },
+        {
+          id: 'C',
+          text: 'Cholesterol crystals — Chronic rheumatoid effusion (notched rhombic plates, negative birefringence)',
           isCorrect: false,
           rationale:
-            'Blue when parallel to the slow ray (positive birefringence) with rhombic square/rod morphology is classic for CPPD in pseudogout.',
+            'Cholesterol forms flat notched rhombic plates with negative birefringence rather than blue-parallel rods/squares.',
+        },
+        {
+          id: 'D',
+          text: 'Calcium oxalate — Renal dialysis artifact (envelope-shaped, negative birefringence)',
+          isCorrect: false,
+          rationale:
+            'Calcium oxalate appears as bipyramidal/envelope-shaped crystals with negative birefringence rather than positive-birefringent rhombic rods.',
         },
       ],
     },
@@ -333,6 +376,130 @@ export const uploadedPdfSynovialSubject: SubjectModule = {
           isCorrect: true,
           rationale:
             'Hemosiderin inclusions within clusters of synovial cells in a bloody (Group IV hemorrhagic) effusion are classic for pigmented villonodular synovitis (PVNS).',
+        },
+      ],
+    },
+  ],
+  trueFalse: [
+    {
+      id: 'upsyn-tf-01',
+      lessonId: 'up-synovial-fluid',
+      vignette: '',
+      question:
+        'True or False: Normal synovial fluid does not clot and stretches into a 4–6 cm string due to hyaluronic acid, whereas inflammatory joint effusions lose viscosity and produce shorter strings.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Healthy synovial fluid is rich in polymerized hyaluronic acid, never clots, and forms a 4–6 cm string; inflammation breaks down hyaluronate and reduces viscosity.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'Normal synovial fluid indeed resists clotting and maintains a 4–6 cm string length on the viscosity string test.',
+        },
+      ],
+    },
+    {
+      id: 'upsyn-tf-02',
+      lessonId: 'up-synovial-fluid',
+      vignette: '',
+      question:
+        'True or False: Calcium apatite (calcium phosphate) crystals seen in osteoarthritis exhibit strong birefringence under compensated polarized light and are readily identified by routine light microscopy.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'Calcium apatite particles lack birefringence and are too tiny for routine light microscopy, requiring electron microscopy (EM) for identification.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Calcium apatite crystals are non-birefringent small particles associated with osteoarthritis that require electron microscopy rather than routine polarized light microscopy.',
+        },
+      ],
+    },
+  ],
+  multipleChoice: [
+    {
+      id: 'upsyn-mc-01',
+      lessonId: 'up-synovial-fluid',
+      vignette: '',
+      question:
+        'Which synovial fluid cellular finding is a vacuolated macrophage containing ingested neutrophils, classically associated with Reiter syndrome or nonspecific joint inflammation?',
+      options: [
+        {
+          id: 'A',
+          text: 'LE cell',
+          isCorrect: false,
+          rationale:
+            'An LE cell is a neutrophil containing an ingested round nuclear body, characteristic of systemic lupus erythematosus (SLE).',
+        },
+        {
+          id: 'B',
+          text: 'Reiter cell',
+          isCorrect: true,
+          rationale:
+            'A Reiter cell is a vacuolated macrophage containing ingested neutrophils, seen in Reiter syndrome and nonspecific joint inflammation.',
+        },
+        {
+          id: 'C',
+          text: 'RA cell (ragocyte)',
+          isCorrect: false,
+          rationale:
+            'An RA cell (ragocyte) is a neutrophil containing dark cytoplasmic immune-complex granules, characteristic of rheumatoid arthritis.',
+        },
+        {
+          id: 'D',
+          text: 'Cartilage cell',
+          isCorrect: false,
+          rationale:
+            'Cartilage cells are large multinucleated cells associated with osteoarthritis.',
+        },
+      ],
+    },
+    {
+      id: 'upsyn-mc-02',
+      lessonId: 'up-synovial-fluid',
+      vignette: '',
+      question:
+        'Which reference profile accurately represents normal synovial fluid across WBC count, differential, blood-minus-SF glucose difference, and total protein?',
+      options: [
+        {
+          id: 'A',
+          text: 'WBC <2,000/µL, >50% neutrophils, blood−SF glucose <50 mg/dL, protein <6 g/dL',
+          isCorrect: false,
+          rationale:
+            'WBCs 2,000–75,000/µL with >50% neutrophils and widened glucose differences characterize Group IIa inflammatory arthritis.',
+        },
+        {
+          id: 'B',
+          text: 'WBC <1,000/µL, <30% neutrophils, blood−SF glucose <25 mg/dL, protein <5 g/dL',
+          isCorrect: false,
+          rationale:
+            'WBC <1,000/µL and <30% neutrophils correspond to Group I non-inflammatory effusions (such as osteoarthritis) rather than normal fluid.',
+        },
+        {
+          id: 'C',
+          text: 'WBC <500/µL, <15% neutrophils, blood−SF glucose <10 mg/dL, protein <1 g/dL',
+          isCorrect: false,
+          rationale:
+            'Normal synovial fluid thresholds are <200 WBCs/µL, <25% neutrophils, and total protein <3 g/dL.',
+        },
+        {
+          id: 'D',
+          text: 'WBC <200/µL, <65% monocytes/macrophages (<25% neutrophils), blood−SF glucose <10 mg/dL, protein <3 g/dL',
+          isCorrect: true,
+          rationale:
+            'Normal synovial fluid has <200 WBCs/µL (differential <65% monocytes/macrophages, <25% neutrophils, <15% lymphocytes), an 8-hour fasting blood-minus-SF glucose difference <10 mg/dL, and total protein <3 g/dL.',
         },
       ],
     },

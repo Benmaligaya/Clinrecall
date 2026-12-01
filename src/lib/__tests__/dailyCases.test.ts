@@ -1,7 +1,7 @@
 import { SUBJECTS, clinicalChemistrySubject } from '../../data/subjects';
 import { RESERVE_CASES } from '../../data/subjects/reserve-cases';
 import { validateSubjectModule } from '../../data/validate';
-import { getAvailableCases, getLocalStudyDay } from '../dailyCases';
+import { getAllQuestionsByMode, getAvailableCases, getLocalStudyDay } from '../dailyCases';
 import { createDefaultState } from '../storage';
 import { getWeakSpotItems, recordMcqAttempt } from '../weakSpots';
 
@@ -46,5 +46,21 @@ describe('daily practice cases', () => {
     }
     expect(getAvailableCases(SUBJECTS, state.mcqs).items).toEqual([]);
     expect(getWeakSpotItems(SUBJECTS, state)).toHaveLength(14);
+  });
+
+  it('tracks True/False and Multiple Choice pools independently from Case MCQs', () => {
+    const state = createDefaultState();
+    const tfAll = getAllQuestionsByMode(SUBJECTS, 'true-false');
+    const mcAll = getAllQuestionsByMode(SUBJECTS, 'multiple-choice');
+
+    expect(tfAll).toHaveLength(40);
+    expect(mcAll).toHaveLength(40);
+
+    state.mcqs[tfAll[0]!.mcq.id] = recordMcqAttempt(undefined, false);
+
+    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'true-false').items).toHaveLength(39);
+    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'multiple-choice').items).toHaveLength(40);
+    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'cases').items).toHaveLength(104);
+    expect(getWeakSpotItems(SUBJECTS, state).map((w) => w.mcq.id)).toContain(tfAll[0]!.mcq.id);
   });
 });

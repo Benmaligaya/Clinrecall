@@ -53,7 +53,9 @@ export function App() {
                   path="/subject/:subjectId"
                   element={<SubjectWorkspacePage />}
                 />
-                <Route path="/quiz" element={<GlobalQuizPage />} />
+                <Route path="/quiz" element={<GlobalQuizPage mode="cases" />} />
+                <Route path="/true-false" element={<GlobalQuizPage mode="true-false" />} />
+                <Route path="/multiple-choice" element={<GlobalQuizPage mode="multiple-choice" />} />
                 <Route path="/lab-shift" element={<LabShiftPage />} />
                 <Route path="/flashcards" element={<GlobalFlashcardsPage />} />
                 <Route path="/weak-spots" element={<GlobalWeakSpotsPage />} />

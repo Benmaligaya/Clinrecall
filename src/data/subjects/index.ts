@@ -33,6 +33,18 @@ export function getAllMcqs(): Array<{ mcq: CaseMCQ; subject: SubjectMeta }> {
   );
 }
 
+export function getAllTrueFalse(): Array<{ mcq: CaseMCQ; subject: SubjectMeta }> {
+  return SUBJECTS.flatMap((subject) =>
+    (subject.trueFalse ?? []).map((mcq) => ({ mcq, subject: subject.meta })),
+  );
+}
+
+export function getAllMultipleChoice(): Array<{ mcq: CaseMCQ; subject: SubjectMeta }> {
+  return SUBJECTS.flatMap((subject) =>
+    (subject.multipleChoice ?? []).map((mcq) => ({ mcq, subject: subject.meta })),
+  );
+}
+
 export {
   clinicalChemistrySubject,
   hematologySubject,

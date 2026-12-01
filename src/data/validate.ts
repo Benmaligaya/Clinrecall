@@ -7,7 +7,17 @@ function isBlank(value: string | undefined): boolean {
   return !value || value.trim().length === 0;
 }
 
-function validateMcq(mcq: CaseMCQ, lessonIds: ReadonlySet<string>): string[] {
+interface ValidateMcqOptions {
+  requireVignette?: boolean;
+  requiredOptionCount?: 2 | 4;
+}
+
+function validateMcq(
+  mcq: CaseMCQ,
+  lessonIds: ReadonlySet<string>,
+  opts: ValidateMcqOptions = {},
+): string[] {
+  const { requireVignette = true, requiredOptionCount } = opts;
   const errors: string[] = [];
   const prefix = `MCQ "${mcq.id || '<missing-id>'}"`;
 
@@ -17,7 +27,7 @@ function validateMcq(mcq: CaseMCQ, lessonIds: ReadonlySet<string>): string[] {
   if (isBlank(mcq.lessonId) || !lessonIds.has(mcq.lessonId)) {
     errors.push(`${prefix} references invalid lessonId "${mcq.lessonId}".`);
   }
-  if (isBlank(mcq.vignette)) {
+  if (requireVignette && isBlank(mcq.vignette)) {
     errors.push(`${prefix} has an empty vignette.`);
   }
   if (isBlank(mcq.question)) {
@@ -26,7 +36,9 @@ function validateMcq(mcq: CaseMCQ, lessonIds: ReadonlySet<string>): string[] {
 
   const isTrueFalse = mcq.options.length === 2;
   const isFourChoice = mcq.options.length === 4;
-  if (!isTrueFalse && !isFourChoice) {
+  if (requiredOptionCount !== undefined && mcq.options.length !== requiredOptionCount) {
+    errors.push(`${prefix} must have exactly ${requiredOptionCount} options (found ${mcq.options.length}).`);
+  } else if (!isTrueFalse && !isFourChoice) {
     errors.push(`${prefix} must have either 2 (True/False) or 4 (A-D) options (found ${mcq.options.length}).`);
   }
 
@@ -139,6 +151,16 @@ export function validateSubjectModule(mod: SubjectModule): string[] {
   for (const mcq of mod.mcqs) {
     registerId(mcq.id, 'mcq');
     errors.push(...validateMcq(mcq, lessonIds));
+  }
+
+  for (const tf of mod.trueFalse ?? []) {
+    registerId(tf.id, 'true-false');
+    errors.push(...validateMcq(tf, lessonIds, { requireVignette: false, requiredOptionCount: 2 }));
+  }
+
+  for (const mc of mod.multipleChoice ?? []) {
+    registerId(mc.id, 'multiple-choice');
+    errors.push(...validateMcq(mc, lessonIds, { requireVignette: false, requiredOptionCount: 4 }));
   }
 
   return errors;

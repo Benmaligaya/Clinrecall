@@ -247,21 +247,35 @@ export const hematologySubject: SubjectModule = {
         { label: 'LD (Lactate Dehydrogenase)', value: '1,120 U/L', refRange: '120–246 U/L', flag: 'H' },
         { label: 'Methylmalonic Acid (MMA)', value: '1,450 nmol/L', refRange: '70–270 nmol/L', flag: 'H' },
       ],
-      question: 'True or False: Because folate deficiency and vitamin B12 deficiency produce identical megaloblastic smears, this patient’s elevated methylmalonic acid (MMA) and foot numbness point equally to folate deficiency.',
+      question: 'Which deficiency explains both the megaloblastic anemia and the neurologic findings?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Folate (Vitamin B9) deficiency',
           isCorrect: false,
           rationale:
-            'True is incorrect because although both deficiencies cause oval macrocytes and hypersegmented neutrophils, MMA remains normal in folate deficiency and folate deficiency does not cause neurologic symptoms.',
+            'Folate deficiency causes the same megaloblastic smear, but MMA remains normal and it does not cause neurologic symptoms.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Vitamin B12 (Cobalamin) deficiency',
           isCorrect: true,
           rationale:
-            'False. Elevated MMA and neurologic findings (foot numbness and tingling) specifically distinguish vitamin B12 (cobalamin) deficiency from folate deficiency, where MMA stays normal.',
+            'Macrocytic anemia with hypersegmented neutrophils, neurologic symptoms (numbness/tingling), and elevated MMA are classic for Vitamin B12 deficiency.',
+        },
+        {
+          id: 'C',
+          text: 'Sideroblastic anemia',
+          isCorrect: false,
+          rationale:
+            'Sideroblastic anemia is typically microcytic or dimorphic with ringed sideroblasts and iron overload, not macrocytic with high MMA.',
+        },
+        {
+          id: 'D',
+          text: 'Anemia of chronic inflammation',
+          isCorrect: false,
+          rationale:
+            'Anemia of chronic disease is normocytic to microcytic with normal MMA and no hypersegmented neutrophils.',
         },
       ],
     },
@@ -448,21 +462,35 @@ export const hematologySubject: SubjectModule = {
         { label: 'Platelet Count', value: '520 × 10⁹/L', refRange: '150–400 × 10⁹/L', flag: 'H' },
         { label: 'Reticulocytes', value: '1.4%', refRange: '0.5–2.0%', flag: 'N' },
       ],
-      question: 'True or False: The solitary round eccentric dark-purple inclusions on this post-splenectomy smear are Howell-Jolly bodies, which persist because splenic macrophages are absent to pit out nuclear DNA remnants.',
+      question: 'What are these erythrocyte inclusions, and why are they present?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: true,
+          text: 'Basophilic stippling; precipitated RNA granules seen in lead poisoning.',
+          isCorrect: false,
           rationale:
-            'True. Howell-Jolly bodies are solitary round nuclear DNA fragments normally pitted from circulating red cells by a functioning spleen, making them a classic post-splenectomy finding.',
+            'Basophilic stippling appears as many scattered blue dots across the RBC rather than a single round eccentric nuclear dot.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Pappenheimer bodies; iron-containing clusters seen in sideroblastic anemia.',
           isCorrect: false,
           rationale:
-            'False is incorrect because solitary dense dark-purple DNA inclusions after splenectomy are Howell-Jolly bodies, whereas basophilic stippling (RNA) and Pappenheimer bodies (iron) appear as multiple or clustered granules.',
+            'Pappenheimer bodies are small irregular clusters of iron granules (Prussian blue positive), not solitary dense DNA nuclear dots.',
+        },
+        {
+          id: 'C',
+          text: 'Heinz bodies; denatured hemoglobin visible on routine Wright-Giemsa stain.',
+          isCorrect: false,
+          rationale:
+            'Heinz bodies cannot be seen on Wright-Giemsa stain and require a supravital stain like crystal violet.',
+        },
+        {
+          id: 'D',
+          text: 'Howell-Jolly bodies; nuclear DNA remnants no longer removed by a functioning spleen.',
+          isCorrect: true,
+          rationale:
+            'Howell-Jolly bodies are solitary round basophilic DNA fragments normally pitted out by splenic macrophages, making them a classic post-splenectomy finding.',
         },
       ],
     },
@@ -564,21 +592,35 @@ export const hematologySubject: SubjectModule = {
         { label: 'Fibrinogen (Clauss)', value: '280 mg/dL', refRange: '200–400 mg/dL', flag: 'N' },
         { label: 'Citrate Tube Fill Volume', value: '52% of nominal', refRange: '90–100% (9:1 ratio)', flag: 'L' },
       ],
-      question: 'True or False: Because this underfilled citrate tube has less blood than usual, the excess unbound citrate simply needs a clinical comment attached before releasing the prolonged PT and aPTT results.',
+      question: 'Why are PT and aPTT prolonged, and what is the proper laboratory action?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: false,
+          text: 'Excess unbound citrate bound reagent calcium; reject the tube and recollect to the 9:1 fill mark.',
+          isCorrect: true,
           rationale:
-            'True is incorrect because a short-draw (<90% filled) citrate tube leaves excess unbound anticoagulant that chelates reagent calcium and falsely prolongs PT and aPTT—the specimen is preanalytically invalid and must be rejected.',
+            'Underfilling leaves excess sodium citrate relative to blood volume, chelating reagent calcium during testing and falsely prolonging PT and aPTT. The specimen must be rejected and redrawn.',
         },
         {
           id: 'B',
-          text: 'False',
-          isCorrect: true,
+          text: 'Excess blood volume caused microclots; run a 1:1 mixing study on the same plasma.',
+          isCorrect: false,
           rationale:
-            'False. Less blood mixed with the fixed volume of sodium citrate leaves excess unbound citrate that binds reagent calcium during testing, falsely prolonging PT and aPTT. The tube must be rejected and redrawn to the 9:1 fill mark.',
+            'An underfilled tube has too little blood (excess anticoagulant), and a mixing study cannot fix an invalid collection.',
+        },
+        {
+          id: 'C',
+          text: 'Mild Vitamin K deficiency; release the results with a clinical note.',
+          isCorrect: false,
+          rationale:
+            'Results from a short-draw (<90% filled) citrate tube are preanalytically invalid and should never be released.',
+        },
+        {
+          id: 'D',
+          text: 'Common pathway Factor X deficiency; add a Thrombin Time on the same specimen.',
+          isCorrect: false,
+          rationale:
+            'Thrombin Time does not test Factor X, and further testing should not be run on an underfilled citrate specimen.',
         },
       ],
     },
@@ -623,6 +665,370 @@ export const hematologySubject: SubjectModule = {
           isCorrect: false,
           rationale:
             'Factor VIII autoantibodies typically cause severe bleeding (not DVT), worsen after 2-hour incubation, and are not neutralized by excess phospholipid on DRVVT.',
+        },
+      ],
+    },
+  ],
+  trueFalse: [
+    {
+      id: 'hema1-tf-01',
+      lessonId: 'hema1-erythropoiesis-indices',
+      vignette: '',
+      question:
+        'True or False: During normoblastic maturation, the polychromatic normoblast is the first erythroid precursor stage to show visible hemoglobin synthesis.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Hemoglobin synthesis begins visibly in the polychromatic normoblast (polychromatophilic rubricyte), giving its cytoplasm a mixed blue-pink appearance.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because visible pink hemoglobin first appears alongside residual RNA at the polychromatic normoblast stage.',
+        },
+      ],
+    },
+    {
+      id: 'hema1-tf-02',
+      lessonId: 'hema1-erythropoiesis-indices',
+      vignette: '',
+      question:
+        'True or False: A Reticulocyte Production Index (RPI) below 2.0 indicates an appropriate, brisk bone marrow erythropoietic response to anemia.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because an RPI < 2.0 signifies a hypoproliferative (inadequate) marrow response, whereas an RPI ≥ 3.0 reflects appropriate compensation.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. An RPI < 2.0 indicates an inadequate (hypoproliferative) bone marrow response to anemia, while an RPI ≥ 3.0 indicates appropriate marrow regeneration.',
+        },
+      ],
+    },
+    {
+      id: 'hema1-tf-03',
+      lessonId: 'hema1-anemias-hemoglobinopathies',
+      vignette: '',
+      question:
+        'True or False: Serum ferritin is the single best screening test for total body iron stores, though inflammation can falsely elevate it because it is an acute-phase reactant.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Low serum ferritin reliably reflects depleted iron stores, while acute or chronic inflammation raises ferritin as an acute-phase reactant.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because serum ferritin is indeed the best screening indicator of storage iron and also behaves as a positive acute-phase reactant.',
+        },
+      ],
+    },
+    {
+      id: 'hema1-tf-04',
+      lessonId: 'hema1-anemias-hemoglobinopathies',
+      vignette: '',
+      question:
+        'True or False: On alkaline cellulose acetate hemoglobin electrophoresis at pH 8.6, HbC migrates fastest toward the anode (+) while HbA remains closest to the cathode (-).',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because alkaline migration from anode (+) to cathode (-) follows A-F-S-C, making HbA fastest and HbC slowest.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. At pH 8.6, HbA migrates fastest toward the anode (+), followed by HbF, HbS, and finally HbC nearest the cathode (-).',
+        },
+      ],
+    },
+    {
+      id: 'hema1-tf-05',
+      lessonId: 'hema1-hemostasis-coagulation',
+      vignette: '',
+      question:
+        'True or False: Factor XII deficiency markedly prolongs the aPTT in vitro without causing clinical bleeding in vivo.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Contact factors (Factor XII, prekallikrein, and HMWK) prolong the aPTT in the laboratory but are not required for physiologic hemostasis.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because Factor XII deficiency is a classic cause of an isolated prolonged aPTT with no clinical bleeding tendency.',
+        },
+      ],
+    },
+    {
+      id: 'hema1-tf-06',
+      lessonId: 'hema1-hemostasis-coagulation',
+      vignette: '',
+      question:
+        'True or False: Because Factor VII belongs to the intrinsic pathway, warfarin therapy prolongs the aPTT before the PT/INR.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because Factor VII acts in the extrinsic pathway (measured by PT/INR) and has the shortest half-life (~4–6 hours), so PT prolongs first.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Factor VII is in the extrinsic pathway and has the shortest plasma half-life (~4–6 hours), causing PT/INR to prolong first during warfarin initiation.',
+        },
+      ],
+    },
+  ],
+  multipleChoice: [
+    {
+      id: 'hema1-mc-01',
+      lessonId: 'hema1-erythropoiesis-indices',
+      vignette: '',
+      question:
+        'Which Wintrobe formula correctly calculates Mean Corpuscular Hemoglobin Concentration (MCHC), and what is its normal adult reference range?',
+      options: [
+        {
+          id: 'A',
+          text: '(Hct % × 10) / RBC; 80–100 fL',
+          isCorrect: false,
+          rationale:
+            'That formula and reference range calculate Mean Corpuscular Volume (MCV), not MCHC.',
+        },
+        {
+          id: 'B',
+          text: '(Hb g/dL / Hct %) × 100; 32–36 g/dL',
+          isCorrect: true,
+          rationale:
+            'MCHC expresses hemoglobin concentration within packed red cells as (Hb / Hct) × 100, with a normal reference range of 32–36 g/dL.',
+        },
+        {
+          id: 'C',
+          text: '(Hb g/dL × 10) / RBC; 27–31 pg',
+          isCorrect: false,
+          rationale:
+            'That formula and reference range calculate Mean Corpuscular Hemoglobin (MCH), which measures hemoglobin mass per cell.',
+        },
+        {
+          id: 'D',
+          text: '(Hct % / Hb g/dL) × 100; 11.5–14.5%',
+          isCorrect: false,
+          rationale:
+            'Inverting Hb and Hct does not yield MCHC, and 11.5–14.5% is the normal reference range for RDW.',
+        },
+      ],
+    },
+    {
+      id: 'hema1-mc-02',
+      lessonId: 'hema1-erythropoiesis-indices',
+      vignette: '',
+      question:
+        'Which supravital stain is used to precipitate residual ribosomal RNA and enumerate reticulocytes on a peripheral blood smear?',
+      options: [
+        {
+          id: 'A',
+          text: 'Wright-Giemsa stain',
+          isCorrect: false,
+          rationale:
+            'Wright-Giemsa shows polychromasia on dried smears, but a supravital stain on living cells is required to precipitate reticular RNA threads.',
+        },
+        {
+          id: 'B',
+          text: 'Prussian blue (Perls) stain',
+          isCorrect: false,
+          rationale:
+            'Prussian blue stains ferric iron granules (such as Pappenheimer bodies or ringed sideroblasts), not ribosomal RNA.',
+        },
+        {
+          id: 'C',
+          text: 'Sudan Black B stain',
+          isCorrect: false,
+          rationale:
+            'Sudan Black B stains lipids in granulocytic precursors for acute leukemia differentiation rather than reticulocyte RNA.',
+        },
+        {
+          id: 'D',
+          text: 'New Methylene Blue',
+          isCorrect: true,
+          rationale:
+            'New Methylene Blue (or brilliant cresyl blue) is a supravital stain that precipitates residual RNA into blue-staining filaments in reticulocytes.',
+        },
+      ],
+    },
+    {
+      id: 'hema1-mc-03',
+      lessonId: 'hema1-anemias-hemoglobinopathies',
+      vignette: '',
+      question:
+        'Which Mentzer index (MCV / RBC) value and iron study pattern classically point to β-thalassemia minor rather than iron deficiency anemia?',
+      options: [
+        {
+          id: 'A',
+          text: 'Mentzer index < 13 with normal/high ferritin and normal RDW',
+          isCorrect: true,
+          rationale:
+            'β-Thalassemia minor features microcytosis with an elevated RBC count (MCV/RBC < 13), uniform cell size (normal RDW), and replete iron stores.',
+        },
+        {
+          id: 'B',
+          text: 'Mentzer index > 13 with low ferritin and elevated TIBC',
+          isCorrect: false,
+          rationale:
+            'A Mentzer index > 13 combined with low ferritin and high TIBC is the classic profile of iron deficiency anemia.',
+        },
+        {
+          id: 'C',
+          text: 'Mentzer index > 13 with elevated MMA and hypersegmented neutrophils',
+          isCorrect: false,
+          rationale:
+            'Elevated MMA and hypersegmented neutrophils indicate Vitamin B12 deficiency, which produces macrocytic rather than microcytic anemia.',
+        },
+        {
+          id: 'D',
+          text: 'Mentzer index < 13 with low serum ferritin and elevated RDW',
+          isCorrect: false,
+          rationale:
+            'Low ferritin and elevated RDW point toward iron deficiency rather than uncomplicated β-thalassemia minor.',
+        },
+      ],
+    },
+    {
+      id: 'hema1-mc-04',
+      lessonId: 'hema1-anemias-hemoglobinopathies',
+      vignette: '',
+      question:
+        'Which hemoglobin variant comigrates with HbS on alkaline cellulose acetate electrophoresis (pH 8.6) and is resolved using acid citrate agar (pH 6.2)?',
+      options: [
+        {
+          id: 'A',
+          text: 'HbE',
+          isCorrect: false,
+          rationale:
+            'HbE comigrates with HbC, HbA2, and HbO-Arab at alkaline pH 8.6 rather than with HbS.',
+        },
+        {
+          id: 'B',
+          text: 'HbF',
+          isCorrect: false,
+          rationale:
+            'HbF migrates between HbA and HbS on alkaline cellulose acetate electrophoresis.',
+        },
+        {
+          id: 'C',
+          text: 'HbD (or HbG)',
+          isCorrect: true,
+          rationale:
+            'HbS, HbD, and HbG share the same band at pH 8.6; citrate agar (pH 6.2) separates HbS from HbD/G, which migrate with HbA.',
+        },
+        {
+          id: 'D',
+          text: 'HbA2',
+          isCorrect: false,
+          rationale:
+            'HbA2 migrates in the slowest C position alongside HbC, HbE, and HbO-Arab at alkaline pH 8.6.',
+        },
+      ],
+    },
+    {
+      id: 'hema1-mc-05',
+      lessonId: 'hema1-hemostasis-coagulation',
+      vignette: '',
+      question:
+        'A patient has a normal PT, normal Thrombin Time, and an isolated prolonged aPTT that corrects in a 1:1 mix with normal plasma. Which coagulation factors could be deficient?',
+      options: [
+        {
+          id: 'A',
+          text: 'Factor VII only',
+          isCorrect: false,
+          rationale:
+            'Factor VII belongs to the extrinsic pathway, so its deficiency prolongs PT while leaving aPTT normal.',
+        },
+        {
+          id: 'B',
+          text: 'Factors II, V, or X',
+          isCorrect: false,
+          rationale:
+            'Common pathway factors (X, V, II, I) prolong both PT and aPTT when deficient.',
+        },
+        {
+          id: 'C',
+          text: 'Factor I (fibrinogen) only',
+          isCorrect: false,
+          rationale:
+            'Severe fibrinogen deficiency prolongs PT, aPTT, and Thrombin Time simultaneously.',
+        },
+        {
+          id: 'D',
+          text: 'Factors VIII, IX, XI, or XII',
+          isCorrect: true,
+          rationale:
+            'An isolated prolonged aPTT with normal PT and TT localizes to the intrinsic pathway (Factors XII, XI, IX, and VIII), and 1:1 mixing correction confirms a factor deficiency.',
+        },
+      ],
+    },
+    {
+      id: 'hema1-mc-06',
+      lessonId: 'hema1-hemostasis-coagulation',
+      vignette: '',
+      question:
+        'Which coagulation assay specifically evaluates the conversion of fibrinogen to fibrin and is prolonged by heparin, hypofibrinogenemia, or elevated fibrin degradation products?',
+      options: [
+        {
+          id: 'A',
+          text: 'Prothrombin Time (PT)',
+          isCorrect: false,
+          rationale:
+            'PT evaluates the extrinsic and common pathways (Factors VII, X, V, II, I) and is relatively insensitive to low-dose heparin due to neutralizers in many reagents.',
+        },
+        {
+          id: 'B',
+          text: 'Bleeding Time (PFA-100)',
+          isCorrect: false,
+          rationale:
+            'Bleeding time and PFA-100 assess primary hemostasis (platelet adhesion/aggregation) rather than fibrinogen-to-fibrin cleavage.',
+        },
+        {
+          id: 'C',
+          text: 'Thrombin Time (TT)',
+          isCorrect: true,
+          rationale:
+            'Thrombin Time adds exogenous thrombin directly to plasma, isolating the final fibrinogen-to-fibrin step and prolonging with heparin, low fibrinogen, or FDPs.',
+        },
+        {
+          id: 'D',
+          text: 'Dilute Russell Viper Venom Time (DRVVT)',
+          isCorrect: false,
+          rationale:
+            'DRVVT directly activates Factor X in a phospholipid-dependent manner to detect lupus anticoagulant.',
         },
       ],
     },

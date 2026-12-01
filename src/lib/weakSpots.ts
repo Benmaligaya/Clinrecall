@@ -16,7 +16,13 @@ function getSubjectCasePool(subject: SubjectModule): readonly CaseMCQ[] {
   if (cached) return cached;
 
   const extraCases = subject.meta.id === 'clinical-microscopy' ? labShiftMcqs : [];
-  const pool = [...subject.mcqs, ...RESERVE_CASES[subject.meta.id], ...extraCases];
+  const pool = [
+    ...subject.mcqs,
+    ...(subject.trueFalse ?? []),
+    ...(subject.multipleChoice ?? []),
+    ...RESERVE_CASES[subject.meta.id],
+    ...extraCases,
+  ];
   subjectMcqPoolCache.set(subject, pool);
   return pool;
 }

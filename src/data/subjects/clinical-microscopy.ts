@@ -155,21 +155,35 @@ export const clinicalMicroscopySubject: SubjectModule = {
         { label: 'Dipstick Specific Gravity', value: '1.015', refRange: '1.005–1.030', flag: 'N' },
         { label: 'Serum Total Protein', value: '10.8 g/dL', refRange: '6.0–8.0 g/dL', flag: 'H' },
       ],
-      question: 'True or False: The negative dipstick protein with a 3+ sulfosalicylic acid (SSA) precipitate is consistent with Bence Jones monoclonal light chains, because SSA precipitates all proteins while the dipstick pad primarily detects albumin.',
+      question: 'Which substance best explains the negative dipstick protein with a 3+ SSA result?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: true,
+          text: 'Radiopaque contrast dye',
+          isCorrect: false,
           rationale:
-            'True. The dipstick protein pad is mainly sensitive to albumin and misses immunoglobulin light chains, whereas 3% SSA precipitates all urinary proteins including Bence Jones protein in multiple myeloma.',
+            'The patient had no contrast imaging, and contrast dye would not explain bone pain, anemia, and elevated serum total protein.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Bence Jones protein (monoclonal immunoglobulin light chains)',
+          isCorrect: true,
+          rationale:
+            'The dipstick protein pad mainly detects albumin and misses light chains, whereas SSA precipitates all proteins—including Bence Jones light chains seen in multiple myeloma.',
+        },
+        {
+          id: 'C',
+          text: 'Highly alkaline urine pH',
           isCorrect: false,
           rationale:
-            'False is incorrect because unlike the albumin-selective dipstick pad, acid precipitation with 3% SSA detects globulins and monoclonal light chains (Bence Jones protein), explaining the discrepancy.',
+            'Highly alkaline urine overwhelms the dipstick buffer and causes a false-POSITIVE dipstick protein, not a false negative.',
+        },
+        {
+          id: 'D',
+          text: 'Normal Tamm-Horsfall mucoprotein',
+          isCorrect: false,
+          rationale:
+            'Tamm-Horsfall protein is secreted in small amounts in the renal tubules and does not cause heavy 3+ SSA precipitation or a serum protein of 10.8 g/dL.',
         },
       ],
     },
@@ -311,21 +325,35 @@ export const clinicalMicroscopySubject: SubjectModule = {
         { label: 'Dipstick Nitrite', value: 'Positive', refRange: 'Negative', flag: 'H' },
         { label: 'Dipstick Leukocyte Esterase', value: '3+', refRange: 'Negative', flag: 'H' },
       ],
-      question: 'True or False: A urease-producing organism such as Proteus mirabilis breaks down urea into ammonia, raising urine pH above 8.0 and promoting triple phosphate (struvite) "coffin-lid" crystal formation.',
+      question: 'Identify the crystals and the organism driving the high urine pH.',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: true,
+          text: 'Uric acid crystals driven by Escherichia coli',
+          isCorrect: false,
           rationale:
-            'True. Urease splits urea into ammonia, alkalinizing the urine (pH 8.5) and precipitating colorless "coffin-lid" triple phosphate (magnesium ammonium phosphate) crystals that form staghorn stones.',
+            'Uric acid crystals form in acidic urine (pH < 5.5), and E. coli does not split urea to alkalinize urine.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Triple phosphate (struvite) crystals driven by urease-producing Proteus mirabilis',
+          isCorrect: true,
+          rationale:
+            'Urease-producing bacteria like Proteus mirabilis split urea into ammonia, raising urine pH above 8.0 and precipitating colorless "coffin-lid" triple phosphate crystals and staghorn stones.',
+        },
+        {
+          id: 'C',
+          text: 'Calcium carbonate crystals driven by Enterococcus faecalis',
           isCorrect: false,
           rationale:
-            'False is incorrect because bacterial urease raises urine pH via ammonia production, which directly drives precipitation of alkaline "coffin-lid" triple phosphate crystals.',
+            'Calcium carbonate forms small spheres/dumbbells (not coffin-lid prisms), and Enterococcus is nitrite-negative.',
+        },
+        {
+          id: 'D',
+          text: 'Leucine crystals driven by Pseudomonas aeruginosa',
+          isCorrect: false,
+          rationale:
+            'Leucine forms yellow-brown concentric spheres in acidic urine during severe liver failure.',
         },
       ],
     },
@@ -426,21 +454,35 @@ export const clinicalMicroscopySubject: SubjectModule = {
         { label: 'Sediment WBCs', value: '45–60 /HPF (clumps)', refRange: '0–5 /HPF', flag: 'H' },
         { label: 'Sediment Casts', value: '4–6 WBC casts /LPF', refRange: 'None', flag: 'H' },
       ],
-      question: 'True or False: Because WBC casts can form inside the bladder during uncomplicated cystitis, finding 4–6 WBC casts/LPF does not localize this infection to the kidney.',
+      question: 'Which diagnosis is specifically localized to the kidney by the presence of WBC casts?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Uncomplicated lower-tract cystitis (bladder infection)',
           isCorrect: false,
           rationale:
-            'True is incorrect because casts cannot form in the bladder—their Tamm-Horsfall protein matrix is secreted exclusively by renal tubular cells in the kidney.',
+            'Cystitis causes pyuria and bacteriuria, but casts cannot form in the bladder—only inside renal tubules.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Nephrotic syndrome',
+          isCorrect: false,
+          rationale:
+            'Nephrotic syndrome features heavy proteinuria, oval fat bodies, and fatty casts rather than WBC casts and bacteriuria.',
+        },
+        {
+          id: 'C',
+          text: 'Acute bacterial pyelonephritis',
           isCorrect: true,
           rationale:
-            'False. Casts form only inside the renal tubules and collecting ducts using kidney-derived Tamm-Horsfall mucoprotein, so WBC casts specifically localize infection to the upper tract (acute pyelonephritis).',
+            'WBC casts form only when neutrophils become trapped in Tamm-Horsfall protein inside the distal tubules and collecting ducts, proving upper urinary tract (renal) infection.',
+        },
+        {
+          id: 'D',
+          text: 'Vaginal contamination of the urine specimen',
+          isCorrect: false,
+          rationale:
+            'Vaginal contamination adds squamous epithelial cells and free WBCs, never true renal WBC casts.',
         },
       ],
     },
@@ -705,21 +747,35 @@ export const clinicalMicroscopySubject: SubjectModule = {
         { label: 'Ciliated Columnar Epithelial', value: '10%', refRange: '4–17% (Normal BAL)', flag: 'N' },
       ],
       question:
-        'True or False: Macrophages (56–80%) are the most predominant normal BAL cells, normal neutrophils are <3%, and BAL is an important diagnostic test for Pneumocystis carinii (Pneumocystis jirovecii) in immunocompromised patients.',
+        'Which BAL cell type normally predominates (56–80%), and which opportunistic pathogen is BAL particularly useful for diagnosing in immunocompromised patients?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: true,
+          text: 'Neutrophils (56–80%); Mycobacterium leprae',
+          isCorrect: false,
           rationale:
-            'True: normal BAL contains 56–80% macrophages (most predominant), 1–15% lymphocytes, <3% neutrophils, <1–2% eosinophils, and 4–17% ciliated columnar epithelial cells, and BAL is an important diagnostic test for Pneumocystis jirovecii in immunocompromised patients.',
+            'Normal BAL neutrophils make up <3% of cells (not 56–80%), and BAL is not the standard test for M. leprae.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Macrophages (56–80%); Pneumocystis carinii (Pneumocystis jirovecii)',
+          isCorrect: true,
+          rationale:
+            'Normal BAL contains 56–80% macrophages (most predominant), 1–15% lymphocytes, <3% neutrophils, <1–2% eosinophils, and 4–17% ciliated columnar epithelial cells, and BAL is an important diagnostic test for Pneumocystis jirovecii in immunocompromised patients.',
+        },
+        {
+          id: 'C',
+          text: 'Lymphocytes (56–80%); Histoplasma capsulatum',
           isCorrect: false,
           rationale:
-            'This statement is true based on the exact normal BAL cellular percentages and its clinical diagnostic utility for Pneumocystis carinii (P. jirovecii).',
+            'Lymphocytes normally account for 1–15% of BAL cells rather than 56–80%.',
+        },
+        {
+          id: 'D',
+          text: 'Ciliated columnar epithelial cells (56–80%); Streptococcus pyogenes',
+          isCorrect: false,
+          rationale:
+            'Ciliated columnar epithelial cells make up 4–17% of normal BAL cells, whereas macrophages predominate at 56–80%.',
         },
       ],
     },
@@ -729,21 +785,35 @@ export const clinicalMicroscopySubject: SubjectModule = {
       vignette:
         'Reviewing sputum macroscopic and parasite notes: sputum volume is decreased in bronchial asthma and acute bronchitis, while increased in bronchiectasis, lung abscess, edema, gangrene, tuberculosis, and pulmonary hemorrhage.',
       question:
-        'True or False: Fecal sputum odor is considered normal, whereas odorless sputum indicates lung gangrene or a liver abscess.',
+        'Which sputum odor profile accurately distinguishes normal sputum from liver abscess and lung gangrene?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Normal = fecal odor; liver abscess = odorless; lung gangrene = sweet fruity odor',
           isCorrect: false,
           rationale:
-            'Incorrect—this reverses normal and pathologic sputum odors. Normal sputum is odorless.',
+            'Normal sputum is odorless, whereas fecal odor points to liver abscess or enteric Gram-negative bacteria.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Normal = foul/putrid odor; liver abscess = sweet odor; lung gangrene = odorless',
+          isCorrect: false,
+          rationale:
+            'Foul/putrid odor occurs in lung gangrene and necrotizing tumors, not normal sputum.',
+        },
+        {
+          id: 'C',
+          text: 'Normal = odorless; liver abscess/enteric Gram-negatives = fecal odor; lung gangrene/necrotizing tumors = foul/putrid odor',
           isCorrect: true,
           rationale:
-            'False: normal sputum is odorless. Fecal odor points to liver abscess or enteric Gram-negative bacterial infection, while foul/putrid odor occurs in lung gangrene and advanced necrotizing tumors.',
+            'Normal sputum is odorless. Fecal odor points to liver abscess or enteric Gram-negative bacterial infection, while foul/putrid odor occurs in lung gangrene and advanced necrotizing tumors.',
+        },
+        {
+          id: 'D',
+          text: 'Normal = ammoniacal odor; liver abscess = foul/putrid odor; lung gangrene = fecal odor',
+          isCorrect: false,
+          rationale:
+            'Normal sputum has no odor; fecal odor is linked to liver abscess/enteric bacteria and foul/putrid odor to lung gangrene.',
         },
       ],
     },
@@ -794,21 +864,35 @@ export const clinicalMicroscopySubject: SubjectModule = {
       vignette:
         'A repeat sweat chloride and sodium result returns at 40 mEq/L on manual titration and ion-exchange electrode analysis.',
       question:
-        'True or False: A sweat Na+ and Cl- value of 40 mEq/L is considered borderline for Cystic Fibrosis, whereas values >70 mEq/L are diagnostic of Cystic Fibrosis.',
+        'How should a sweat Na+ and Cl- result of 40 mEq/L be classified, and what threshold is diagnostic for Cystic Fibrosis?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: true,
+          text: '40 mEq/L is normal; >45 mEq/L is diagnostic of Cystic Fibrosis',
+          isCorrect: false,
           rationale:
-            'True: in both Sweat Na+ (flame photometry/ISE) and Sweat Cl- (manual/automated titration), 40 mEq/L is borderline for CF and >70 mEq/L is diagnostic of CF.',
+            'A sweat Na+ or Cl- level of 40 mEq/L is borderline (not normal), and >70 mEq/L is required to be diagnostic.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: '40 mEq/L is borderline; >70 mEq/L is diagnostic of Cystic Fibrosis',
+          isCorrect: true,
+          rationale:
+            'In both Sweat Na+ (flame photometry/ISE) and Sweat Cl- (manual/automated titration), 40 mEq/L is borderline for CF and >70 mEq/L is diagnostic of CF.',
+        },
+        {
+          id: 'C',
+          text: '40 mEq/L is diagnostic of Cystic Fibrosis; >70 mEq/L indicates sample evaporation',
           isCorrect: false,
           rationale:
-            'Both cutoffs match the lecture notes exactly: 40 mEq/L is borderline and >70 mEq/L is diagnostic.',
+            '40 mEq/L is only borderline; diagnostic sweat electrolyte levels exceed 70 mEq/L.',
+        },
+        {
+          id: 'D',
+          text: '40 mEq/L excludes Cystic Fibrosis completely; >120 mEq/L is borderline',
+          isCorrect: false,
+          rationale:
+            'Values of 40 mEq/L warrant repeat testing as borderline, and >70 mEq/L is already diagnostic.',
         },
       ],
     },
@@ -901,21 +985,35 @@ export const clinicalMicroscopySubject: SubjectModule = {
       vignette:
         'A second-trimester Quadruple Screening Test (AFP, hCG, uE3, Inhibin A) returns with elevated AFP (>2.0 MoM), raising concern for a neural tube defect (spina bifida or anencephaly).',
       question:
-        'True or False: Acetylcholinesterase is the confirmatory test for Neural Tube Defects and should be performed especially on bloody amniotic fluid specimens.',
+        'Which confirmatory test follows an elevated AFP (>2.0 MoM) for Neural Tube Defects, and what specimen condition prohibits running it?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Amniostat-FLM; do NOT perform on meconium-stained specimens',
           isCorrect: false,
           rationale:
-            'Incorrect: acetylcholinesterase confirms NTDs, but the notes explicitly state NOT to perform it on bloody specimens.',
+            'Amniostat-FLM measures phosphatidylglycerol for fetal lung maturity, not neural tube defects.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Estriol (uE3); do NOT perform on icteric specimens',
+          isCorrect: false,
+          rationale:
+            'Unconjugated estriol is part of the maternal Quadruple Screening panel, not the amniotic fluid confirmatory test for NTDs.',
+        },
+        {
+          id: 'C',
+          text: 'Acetylcholinesterase; perform specifically on bloody amniotic fluid specimens',
+          isCorrect: false,
+          rationale:
+            'Acetylcholinesterase is indeed the confirmatory test for NTDs, but blood contamination invalidates it and must be avoided.',
+        },
+        {
+          id: 'D',
+          text: 'Acetylcholinesterase; do NOT perform on bloody amniotic fluid specimens',
           isCorrect: true,
           rationale:
-            'False: although Acetylcholinesterase is the confirmatory test for NTDs (with AFP as screening, increased in NTD >2.0 MoM and decreased in Down syndrome), you must NOT perform Acetylcholinesterase on bloody specimens.',
+            'Although Acetylcholinesterase is the confirmatory test for NTDs (with AFP as screening, increased in NTD >2.0 MoM and decreased in Down syndrome), you must NOT perform Acetylcholinesterase on bloody specimens.',
         },
       ],
     },
@@ -1006,21 +1104,35 @@ export const clinicalMicroscopySubject: SubjectModule = {
       vignette:
         'In Rh incompatibility (HDN), amniotic fluid bilirubin absorbance is measured at O.D. 450 nm (whereas normal peaks at 365 nm and is low at 550 nm) and plotted on a Liley graph.',
       question:
-        'True or False: On the Liley graph, Zone I represents a non-affected/mildly affected fetus, Zone II indicates moderate disease needing close monitoring, and Zone III indicates a severely affected fetus requiring intervention.',
+        'How are Liley graph Zones I, II, and III interpreted for Rh-related hemolytic disease of the newborn?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Zone I = non-affected/mildly affected; Zone II = moderately affected (close monitoring); Zone III = severely affected (requires intervention)',
           isCorrect: true,
           rationale:
-            'True: Liley graph Zone I = non-affected/mildly affected, Zone II = moderately affected (close monitoring), and Zone III = severely affected (requires intervention).',
+            'On the Liley graph, Zone I represents a non-affected or mildly affected fetus, Zone II indicates moderate disease needing close monitoring, and Zone III indicates a severely affected fetus requiring intervention.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Zone I = severely affected (requires intervention); Zone II = moderately affected; Zone III = non-affected/mildly affected',
           isCorrect: false,
           rationale:
-            'All three Liley graph zone descriptions match the notes accurately.',
+            'This reverses the severity order: Zone I is lowest risk (non-affected/mildly affected) and Zone III is highest risk (severely affected).',
+        },
+        {
+          id: 'C',
+          text: 'Zone I = fetal lung immaturity; Zone II = borderline maturity; Zone III = mature fetal lungs',
+          isCorrect: false,
+          rationale:
+            'The Liley graph evaluates amniotic bilirubin ΔA450 for hemolytic disease of the newborn, not fetal lung maturity.',
+        },
+        {
+          id: 'D',
+          text: 'Zone I = traumatic amniocentesis; Zone II = meconium staining; Zone III = neural tube defect',
+          isCorrect: false,
+          rationale:
+            'Liley zones grade the severity of fetal hemolysis based on ΔA450 bilirubin absorbance, not meconium or NTDs.',
         },
       ],
     },
@@ -1067,21 +1179,35 @@ export const clinicalMicroscopySubject: SubjectModule = {
       vignette:
         'A bloody CSF specimen is centrifuged promptly to evaluate a traumatic lumbar puncture versus true intracranial hemorrhage.',
       question:
-        'True or False: Even blood distribution across tubes (Tube 1 = 2 = 3) with positive clot formation and a clear supernatant indicates intracranial hemorrhage.',
+        'Which CSF profile distinguishes true intracranial hemorrhage from a traumatic lumbar puncture?',
       options: [
         {
           id: 'A',
-          text: 'True',
+          text: 'Even blood across Tubes 1–3, positive clot formation, clear supernatant, and negative erythrophages',
           isCorrect: false,
           rationale:
-            'Incorrect: intracranial hemorrhage does NOT clot and shows a xanthochromic supernatant (with (+) erythrophages).',
+            'Intracranial hemorrhage does NOT form clots and shows a xanthochromic supernatant with positive erythrophages.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Decreasing blood from Tube 1 > 2 > 3, positive clot formation, clear supernatant, and negative erythrophages',
+          isCorrect: false,
+          rationale:
+            'Uneven clearing (1 > 2 > 3) with clotting and a clear supernatant characterizes a traumatic tap, not intracranial hemorrhage.',
+        },
+        {
+          id: 'C',
+          text: 'Even blood across Tubes 1–3, negative clot formation, xanthochromic supernatant, and positive erythrophages',
           isCorrect: true,
           rationale:
-            'False: Intracranial hemorrhage has even distribution (Tube 1 = 2 = 3), (-) clot formation, xanthochromic supernatant (RBCs lyse after 2 hrs), and (+) erythrophages. Traumatic tap has uneven distribution (1 > 2 > 3), (+) clot formation, clear supernatant, and (-) erythrophages.',
+            'Intracranial hemorrhage has even distribution (Tube 1 = 2 = 3), (-) clot formation, xanthochromic supernatant (RBCs lyse after 2 hrs), and (+) erythrophages. Traumatic tap has uneven distribution (1 > 2 > 3), (+) clot formation, clear supernatant, and (-) erythrophages.',
+        },
+        {
+          id: 'D',
+          text: 'Increasing blood from Tube 1 < 2 < 3, negative clot formation, clear supernatant, and negative erythrophages',
+          isCorrect: false,
+          rationale:
+            'True intracranial hemorrhage shows uniform blood across all tubes and xanthochromia after centrifugation.',
         },
       ],
     },
@@ -1260,21 +1386,35 @@ export const clinicalMicroscopySubject: SubjectModule = {
       vignette:
         'A microbiology laboratory screens CSF for bacterial meningitis using the Limulus Lysate Test alongside syphilis serology.',
       question:
-        'True or False: The Limulus Lysate Test uses horseshoe crab blood (hemocyanin/copper) amoebocyte lysate to detect Gram-negative bacterial endotoxin via clumping/clot formation, and VDRL is recommended by the CDC for neurosyphilis.',
+        'What does the Limulus Lysate Test detect, and which CSF serologic test does the CDC recommend for neurosyphilis?',
       options: [
         {
           id: 'A',
-          text: 'True',
-          isCorrect: true,
+          text: 'Gram-positive peptidoglycan via hemolysis; RPR card test for neurosyphilis',
+          isCorrect: false,
           rationale:
-            'True: horseshoe crab amoebocytes release lysate causing (+) clumping/clot formation in the presence of Gram-negative endotoxin in body fluids/surgical instruments, and CDC recommends VDRL for neurosyphilis.',
+            'Limulus amoebocyte lysate detects Gram-negative endotoxin (not Gram-positive peptidoglycan), and VDRL—not RPR—is recommended by the CDC on CSF.',
         },
         {
           id: 'B',
-          text: 'False',
+          text: 'Cryptococcal capsular polysaccharide via latex agglutination; FTA-ABS for neurosyphilis',
           isCorrect: false,
           rationale:
-            'Both statements match the serology and Limulus Lysate notes verbatim.',
+            'Limulus lysate detects Gram-negative bacterial endotoxin, and CDC recommends CSF VDRL for neurosyphilis.',
+        },
+        {
+          id: 'C',
+          text: 'Mycobacterial mycolic acids via pellicle clot; TP-PA for neurosyphilis',
+          isCorrect: false,
+          rationale:
+            'A pellicle clot on refrigeration suggests tubercular meningitis, whereas Limulus lysate detects Gram-negative endotoxin and CDC recommends VDRL.',
+        },
+        {
+          id: 'D',
+          text: 'Gram-negative bacterial endotoxin via horseshoe crab amoebocyte lysate clumping/clotting; VDRL for neurosyphilis',
+          isCorrect: true,
+          rationale:
+            'Horseshoe crab (hemocyanin/copper) amoebocytes release lysate causing (+) clumping/clot formation in the presence of Gram-negative endotoxin in body fluids/surgical instruments, and CDC recommends VDRL for neurosyphilis.',
         },
       ],
     },
@@ -1312,6 +1452,364 @@ export const clinicalMicroscopySubject: SubjectModule = {
           isCorrect: false,
           rationale:
             'Enteroviruses, Cryptococcus, and M. tuberculosis are viral, fungal, and tubercular agents rather than the age-specific bacterial meningitis table.',
+        },
+      ],
+    },
+  ],
+  trueFalse: [
+    {
+      id: 'cm-tf-01',
+      lessonId: 'cm-dipstick-chemistry',
+      vignette: '',
+      question:
+        'True or False: High-dose ascorbic acid (vitamin C) acts as a reducing agent that can cause false-negative urine dipstick results for blood, glucose, bilirubin, and nitrite.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Ascorbic acid is a strong reducing agent that consumes hydrogen peroxide and diazo intermediates on reagent pads, causing false-negative blood, glucose oxidase, bilirubin, and nitrite readings.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because vitamin C interference is a classic reducing-agent trap that suppresses peroxidase-coupled and diazo reactions on urine reagent strips.',
+        },
+      ],
+    },
+    {
+      id: 'cm-tf-02',
+      lessonId: 'cm-dipstick-chemistry',
+      vignette: '',
+      question:
+        'True or False: The reagent strip specific gravity pad detects non-ionic solutes such as glucose and radiopaque contrast dye, whereas refractometry ignores them.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because it reverses the two methods: dipstick SG only responds to ionic concentration via polyelectrolyte pKa shift and misses glucose, urea, and contrast dye.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Reagent strip SG measures only ionic concentration (missing glucose, protein, and radiopaque dye), whereas refractometry measures total dissolved solids via refractive index and requires correction for glucose and protein.',
+        },
+      ],
+    },
+    {
+      id: 'cm-tf-03',
+      lessonId: 'cm-urine-casts',
+      vignette: '',
+      question:
+        'True or False: Glitter cells are lipid-laden renal tubular epithelial cells that display a symmetrical "Maltese cross" pattern under polarized light.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because lipid-laden renal tubular epithelial cells producing a Maltese cross pattern are oval fat bodies, not glitter cells.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. Glitter cells are swollen neutrophils exhibiting Brownian granule movement in hypotonic urine (SG < 1.010), whereas oval fat bodies and fatty casts produce the Maltese cross under polarized light.',
+        },
+      ],
+    },
+    {
+      id: 'cm-tf-04',
+      lessonId: 'cm-urine-casts',
+      vignette: '',
+      question:
+        'True or False: Lowered condenser illumination or phase-contrast microscopy should be used when scanning urine sediment for hyaline casts because their refractive index is very close to urine.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Hyaline casts are composed of clear Tamm-Horsfall mucoprotein with a very low refractive index, so bright light washes them out unless condenser illumination is reduced or phase contrast is used.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because excessive bright-field illumination makes translucent hyaline casts invisible.',
+        },
+      ],
+    },
+    {
+      id: 'cm-tf-05',
+      lessonId: 'cm-urine-crystals',
+      vignette: '',
+      question:
+        'True or False: Amorphous urates form a pink "brick-dust" sediment in acidic urine that dissolves upon warming or adding alkali.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Amorphous urates precipitate in acidic urine (often after refrigeration) with adsorbed uroerythrin pigment creating a pink "brick-dust" button that dissolves with heat or alkali.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect because white amorphous phosphates precipitate in alkaline urine and dissolve in acetic acid, whereas pink amorphous urates form in acidic urine and dissolve with warmth or alkali.',
+        },
+      ],
+    },
+    {
+      id: 'cm-tf-06',
+      lessonId: 'cm-urine-crystals',
+      vignette: '',
+      question:
+        'True or False: Calcium pyrophosphate dihydrate (CPPD) crystals in pseudogout appear as sharp needles that are strongly yellow when parallel to the compensator slow axis.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'True is incorrect because sharp needles that appear yellow when parallel to the slow axis (strongly negatively birefringent) describe monosodium urate (gout), not CPPD.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. CPPD crystals in pseudogout are rhomboid or rod-shaped and weakly positively birefringent—appearing blue when parallel to the compensator slow axis.',
+        },
+      ],
+    },
+  ],
+  multipleChoice: [
+    {
+      id: 'cm-mc-01',
+      lessonId: 'cm-dipstick-chemistry',
+      vignette: '',
+      question: 'Which chemical principle underlies the urine reagent strip protein pad, making it highly sensitive to albumin?',
+      options: [
+        {
+          id: 'A',
+          text: 'Protein error of indicators using tetrabromophenol blue buffered at pH 3.0',
+          isCorrect: true,
+          rationale:
+            'The dipstick protein pad relies on the protein error of indicators (tetrabromophenol blue at pH 3.0), which donates hydrogen ions to amino groups on albumin to shift color from yellow to green-blue.',
+        },
+        {
+          id: 'B',
+          text: 'Sodium nitroprusside reaction in an alkaline buffer',
+          isCorrect: false,
+          rationale:
+            'Sodium nitroprusside reacts with acetoacetate (and weakly acetone with glycine) on the ketone pad, not urinary protein.',
+        },
+        {
+          id: 'C',
+          text: 'Griess diazotization with p-arsanilic acid',
+          isCorrect: false,
+          rationale:
+            'The Griess diazonium reaction detects bacterial nitrite on the nitrite pad, not protein.',
+        },
+        {
+          id: 'D',
+          text: 'Polyelectrolyte pKa shift releasing hydrogen ions',
+          isCorrect: false,
+          rationale:
+            'A polyelectrolyte pKa shift measures ionic concentration on the specific gravity pad rather than protein.',
+        },
+      ],
+    },
+    {
+      id: 'cm-mc-02',
+      lessonId: 'cm-dipstick-chemistry',
+      vignette: '',
+      question: 'What fixed urine specific gravity defines isosthenuria, indicating loss of renal tubular concentrating and diluting ability?',
+      options: [
+        {
+          id: 'A',
+          text: '1.002',
+          isCorrect: false,
+          rationale:
+            'A specific gravity of 1.002 reflects maximally dilute urine (hyposthenuria), showing intact tubular diluting capacity.',
+        },
+        {
+          id: 'B',
+          text: '1.010',
+          isCorrect: true,
+          rationale:
+            'Isosthenuria is a fixed specific gravity near 1.010—matching the protein-free glomerular ultrafiltrate—because damaged renal tubules can neither concentrate nor dilute urine.',
+        },
+        {
+          id: 'C',
+          text: '1.022',
+          isCorrect: false,
+          rationale:
+            'A specific gravity of 1.022 reflects concentrated urine above glomerular filtrate osmolality.',
+        },
+        {
+          id: 'D',
+          text: '1.035',
+          isCorrect: false,
+          rationale:
+            'A specific gravity of 1.035 is markedly hypersthenuric and typically indicates dehydration or high-molecular-weight solutes such as glucose or contrast dye.',
+        },
+      ],
+    },
+    {
+      id: 'cm-mc-03',
+      lessonId: 'cm-urine-casts',
+      vignette: '',
+      question: 'Which nephron segments secrete Tamm-Horsfall mucoprotein (uromodulin), the matrix of all urinary casts?',
+      options: [
+        {
+          id: 'A',
+          text: 'Bowman capsule and proximal convoluted tubule',
+          isCorrect: false,
+          rationale:
+            'Uromodulin is not secreted by Bowman capsule or the proximal convoluted tubule.',
+        },
+        {
+          id: 'B',
+          text: 'Descending thin limb of Henle and renal pelvis',
+          isCorrect: false,
+          rationale:
+            'The descending thin limb and renal pelvis do not secrete Tamm-Horsfall protein; casts form in the distal nephron.',
+        },
+        {
+          id: 'C',
+          text: 'Thick ascending limb of the loop of Henle and distal convoluted tubule',
+          isCorrect: true,
+          rationale:
+            'Epithelial cells of the thick ascending limb of the loop of Henle and the distal convoluted tubule secrete Tamm-Horsfall mucoprotein (uromodulin), which gels into the matrix of all casts.',
+        },
+        {
+          id: 'D',
+          text: 'Glomerular basement membrane and urinary bladder urothelium',
+          isCorrect: false,
+          rationale:
+            'Casts never originate in the bladder urothelium or glomerular basement membrane.',
+        },
+      ],
+    },
+    {
+      id: 'cm-mc-04',
+      lessonId: 'cm-urine-casts',
+      vignette: '',
+      question: 'Which progression represents the classic degeneration of urinary casts during prolonged tubular stasis?',
+      options: [
+        {
+          id: 'A',
+          text: 'Hyaline → Waxy → Fine Granular → Cellular',
+          isCorrect: false,
+          rationale:
+            'Waxy casts represent the final end-stage of cast degeneration during prolonged stasis, not an intermediate stage before cellular casts.',
+        },
+        {
+          id: 'B',
+          text: 'Waxy → Coarse Granular → Fine Granular → Cellular',
+          isCorrect: false,
+          rationale:
+            'This reverses the direction of cellular breakdown inside stagnant tubules.',
+        },
+        {
+          id: 'C',
+          text: 'Fatty → Hyaline → Cellular → Waxy',
+          isCorrect: false,
+          rationale:
+            'Fatty casts arise from lipiduria in nephrotic syndrome rather than the standard cellular-to-waxy degeneration sequence.',
+        },
+        {
+          id: 'D',
+          text: 'Cellular → Coarse Granular → Fine Granular → Waxy',
+          isCorrect: true,
+          rationale:
+            'During prolonged urinary stasis, embedded cells degenerate sequentially into coarse granules, then fine granules, and finally homogeneous high-refractile waxy casts.',
+        },
+      ],
+    },
+    {
+      id: 'cm-mc-05',
+      lessonId: 'cm-urine-crystals',
+      vignette: '',
+      question: 'Which abnormal urinary crystals appear as fine silky needles arranged in sheaves and signify severe hepatic failure?',
+      options: [
+        {
+          id: 'A',
+          text: 'Tyrosine crystals',
+          isCorrect: true,
+          rationale:
+            'Tyrosine precipitates in acidic urine as fine, silky yellow-brown needles arranged in sheaves or clumps, typically alongside leucine spheres in severe liver failure.',
+        },
+        {
+          id: 'B',
+          text: 'Cystine crystals',
+          isCorrect: false,
+          rationale:
+            'Cystine forms colorless flat hexagonal plates in inherited cystinuria rather than silky needle sheaves.',
+        },
+        {
+          id: 'C',
+          text: 'Ammonium biurate crystals',
+          isCorrect: false,
+          rationale:
+            'Ammonium biurate forms yellow-brown "thorny apple" spheres in alkaline urine, not needle sheaves in hepatic failure.',
+        },
+        {
+          id: 'D',
+          text: 'Cholesterol crystals',
+          isCorrect: false,
+          rationale:
+            'Cholesterol forms flat rectangular plates with notched corners in nephrotic syndrome and chyluria.',
+        },
+      ],
+    },
+    {
+      id: 'cm-mc-06',
+      lessonId: 'cm-urine-crystals',
+      vignette: '',
+      question: 'Which finding in a promptly centrifuged CSF specimen confirms true subarachnoid hemorrhage over a traumatic lumbar puncture?',
+      options: [
+        {
+          id: 'A',
+          text: 'Clear, colorless supernatant',
+          isCorrect: false,
+          rationale:
+            'A clear supernatant after prompt centrifugation indicates a traumatic tap where intact RBCs had not yet lysed in vivo.',
+        },
+        {
+          id: 'B',
+          text: 'Clot formation in the collection tube on standing',
+          isCorrect: false,
+          rationale:
+            'Clot formation indicates peripheral blood contamination from a traumatic tap (intracranial hemorrhage CSF lacks sufficient fibrinogen to clot).',
+        },
+        {
+          id: 'C',
+          text: 'Xanthochromic (pink or yellow) supernatant',
+          isCorrect: true,
+          rationale:
+            'Xanthochromia reflects oxyhemoglobin or bilirubin released by in vivo RBC breakdown in the subarachnoid space, distinguishing true subarachnoid hemorrhage from a traumatic tap.',
+        },
+        {
+          id: 'D',
+          text: 'Progressive clearing of RBCs from Tube 1 to Tube 3',
+          isCorrect: false,
+          rationale:
+            'Decreasing RBC counts across consecutive tubes (Tube 1 > 2 > 3) indicates a traumatic tap rather than subarachnoid hemorrhage.',
         },
       ],
     },

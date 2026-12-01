@@ -371,6 +371,36 @@ describe('CaseMcqRunner', () => {
     expect(screen.getByText('False is wrong because acetic acid clots hyaluronate.')).toBeInTheDocument();
     expect(screen.getByText(/review both rationales above before advancing/i)).toBeInTheDocument();
   });
+
+  it('supports Multiple Choice mode with clean 4-option concept check badge and no blank vignette', async () => {
+    const user = userEvent.setup();
+    const mcQuiz: Array<{ mcq: CaseMCQ; subject: SubjectMeta }> = [
+      {
+        mcq: {
+          id: 'test-mc-1',
+          lessonId: 'cc1-spectrophotometry',
+          vignette: '',
+          question: 'Which absorbance equals 100% transmittance?',
+          options: [
+            { id: 'A', text: '0.00', isCorrect: true, rationale: 'A = 2 - log(100) = 0.00.' },
+            { id: 'B', text: '0.50', isCorrect: false, rationale: '0.50 corresponds to ~31.6% T.' },
+            { id: 'C', text: '1.00', isCorrect: false, rationale: '1.00 corresponds to 10% T.' },
+            { id: 'D', text: '2.00', isCorrect: false, rationale: '2.00 corresponds to 1% T.' },
+          ],
+        },
+        subject: TEST_SUBJECT,
+      },
+    ];
+
+    renderWithProviders(
+      <CaseMcqRunner items={mcQuiz} title="Multiple Choice Drill" questionMode="multiple-choice" />,
+    );
+    expect(screen.getByText(/multiple choice · concept check/i)).toBeInTheDocument();
+    expect(screen.getByText('Question 1 of 1')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /0\.00/i }));
+    expect(screen.getByText('A = 2 - log(100) = 0.00.')).toBeInTheDocument();
+  });
 });
 
 describe('WeakSpotsDrill', () => {
