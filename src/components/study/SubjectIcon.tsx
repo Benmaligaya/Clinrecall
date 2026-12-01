@@ -92,6 +92,7 @@ export function SubjectIcon({ subjectId, className = 'h-6 w-6' }: SubjectIconPro
       );
 
     case 'uploaded-pdf':
+    case 'uploaded-pdf-synovial':
       // Document sheet + body fluid drop emblem
       return (
         <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">

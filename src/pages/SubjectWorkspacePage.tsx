@@ -28,7 +28,10 @@ type SubjectDeckMode = 'due' | 'all';
 export function SubjectWorkspacePage() {
   const { subjectId } = useParams<{ subjectId: string }>();
   const { state, stateVersion } = useStudy();
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('mcqs');
+  const isUploadedPdfTopic = Boolean(subjectId?.startsWith('uploaded-pdf'));
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(() =>
+    isUploadedPdfTopic ? 'lessons' : 'mcqs'
+  );
   const [deckMode, setDeckMode] = useState<SubjectDeckMode>('due');
   const [queueSeedVersion, setQueueSeedVersion] = useState<number>(0);
 
@@ -36,7 +39,7 @@ export function SubjectWorkspacePage() {
   const subjectList = useMemo(() => (subject ? [subject] : []), [subject]);
 
   useEffect(() => {
-    setActiveTab('mcqs');
+    setActiveTab(subjectId?.startsWith('uploaded-pdf') ? 'lessons' : 'mcqs');
     setDeckMode('due');
     setQueueSeedVersion((v) => v + 1);
   }, [subjectId]);

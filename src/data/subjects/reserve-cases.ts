@@ -10,19 +10,24 @@ function reserveCase(
   vignette: string,
   question: string,
   correctId: MCQOption['id'],
-  options: readonly [ReserveOption, ReserveOption, ReserveOption, ReserveOption],
+  options:
+    | readonly [ReserveOption, ReserveOption]
+    | readonly [ReserveOption, ReserveOption, ReserveOption, ReserveOption],
 ): CaseMCQ {
   return {
     id,
     lessonId,
     vignette,
     question,
-    options: OPTION_IDS.map((optionId, index) => ({
-      id: optionId,
-      text: options[index]![0],
-      isCorrect: optionId === correctId,
-      rationale: options[index]![1],
-    })),
+    options: options.map(([text, rationale], index) => {
+      const optionId = OPTION_IDS[index]!;
+      return {
+        id: optionId,
+        text,
+        isCorrect: optionId === correctId,
+        rationale,
+      };
+    }),
   };
 }
 
@@ -192,6 +197,32 @@ export const RESERVE_CASES: Record<SubjectId, readonly CaseMCQ[]> = {
         ["0.320", "Adding the baseline increases the result instead of removing background absorbance."],
         ["0.600", "Dividing the baseline by the measured absorbance gives a ratio, not an absorbance difference."],
         ["1.67", "This is the ratio of measured absorbance to baseline, not the requested difference."],
+      ],
+    ),
+  ],
+  'uploaded-pdf-synovial': [
+    reserveCase(
+      'up-synovial-reserve-01',
+      'up-synovial-fluid',
+      "A synovial fluid sample is paired with an 8-hour fasting blood glucose (Blood = 95 mg/dL, Synovial Fluid = 90 mg/dL). Normal blood − synovial glucose difference is <10 mg/dL.",
+      "True or False: A blood − synovial fluid glucose difference of 5 mg/dL is within the normal range.",
+      'A',
+      [
+        ["True", "True. Normally Blood glucose − SF glucose is <10 mg/dL; 95 − 90 = 5 mg/dL is normal (the difference widens in joint infections)."],
+        ["False", "An infectious process widens the glucose gap (>10 mg/dL) as bacteria and PMNs consume synovial glucose."],
+      ],
+    ),
+    reserveCase(
+      'up-synovial-reserve-02',
+      'up-synovial-fluid',
+      "A patient with acute hot knee swelling has cloudy yellow-green synovial fluid with 75,000 WBCs/µL, 84% neutrophils, low glucose, and elevated lactate.",
+      "Which joint disorder group matches this cloudy yellow-green fluid with >75% neutrophils?",
+      'C',
+      [
+        ["Group I (Non-inflammatory)", "Group I shows clear yellow fluid, <1,000 WBC/µL, <30% neutrophils, and normal glucose."],
+        ["Group IIa (Inflammatory Immunologic)", "Group IIa typically shows cloudy yellow fluid, >50% neutrophils, and positive autoantibodies without bacterial sepsis."],
+        ["Group III (Septic Arthritis)", "Group III septic arthritis presents with cloudy yellow-green fluid, 50–100,000 WBCs/µL, >75% neutrophils, decreased glucose, and positive Gram/culture."],
+        ["Group IV (Hemorrhagic)", "Group IV presents with cloudy red fluid, blood-equivalent cell counts, and normal glucose."],
       ],
     ),
   ],

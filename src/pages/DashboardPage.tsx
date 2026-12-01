@@ -113,15 +113,15 @@ export function DashboardPage() {
         aria-label="Daily study goal and quick review actions"
         className="studio-card px-4 py-3.5 sm:px-5"
       >
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
           {/* Mascot + Daily XP Goal Bar + Streak Counter */}
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
             <LabMascot
               mood={metrics.todayXp >= DAILY_XP_GOAL ? 'excited' : 'happy'}
               size="sm"
             />
 
-            <div className="min-w-[190px] flex-1 space-y-1.5 sm:flex-none">
+            <div className="min-w-[165px] flex-1 space-y-1.5 sm:flex-none">
               <div className="flex items-center justify-between gap-3 text-xs font-extrabold">
                 <span className="text-[#1A152E] dark:text-[#F8FAFC]">
                   Daily Goal
@@ -134,7 +134,7 @@ export function DashboardPage() {
                 </span>
               </div>
               <div
-                className="h-3 w-full overflow-hidden rounded-full border border-[#E5E0F5] bg-[#F7F6FB] sm:w-48 dark:border-[#2E254B] dark:bg-[#110E1B]"
+                className="h-3 w-full overflow-hidden rounded-full border border-[#E5E0F5] bg-[#F7F6FB] sm:w-40 dark:border-[#2E254B] dark:bg-[#110E1B]"
                 role="progressbar"
                 aria-valuenow={Math.min(metrics.todayXp, DAILY_XP_GOAL)}
                 aria-valuemin={0}
@@ -150,7 +150,7 @@ export function DashboardPage() {
 
             <div
               data-testid="dashboard-streak"
-              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#E5E0F5] bg-[#F7F6FB] px-3 py-1.5 text-xs font-extrabold tabular-nums text-[#1A152E] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#F8FAFC]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-[#E5E0F5] bg-[#F7F6FB] px-3 py-1.5 text-xs font-extrabold tabular-nums text-[#1A152E] dark:border-[#2E254B] dark:bg-[#110E1B] dark:text-[#F8FAFC]"
             >
               <Flame
                 className={`h-4 w-4 ${

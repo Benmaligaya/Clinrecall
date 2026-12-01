@@ -47,13 +47,14 @@ describe('MedTech Finals Studio Integration', () => {
     expect(screen.getByText('Immunology & Serology')).toBeInTheDocument();
     expect(screen.getByText('Microbiology / Bacteriology')).toBeInTheDocument();
     expect(screen.getByText('Uploaded PDF: Body Fluids (AUBF)')).toBeInTheDocument();
-    expect(screen.getByText('Uploaded PDF')).toBeInTheDocument();
+    expect(screen.getByText('Synovial Fluid & Joint Disorders')).toBeInTheDocument();
+    expect(screen.getAllByText('Uploaded PDF')).toHaveLength(2);
 
     expect(screen.queryByText(/ready for clinical lab mastery/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/3rd-year medtech finals workbench/i)).not.toBeInTheDocument();
     expect(screen.getByText(/daily goal/i)).toBeInTheDocument();
     expect(screen.getByTestId('dashboard-streak')).toHaveTextContent('3 streak');
-    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (99)');
+    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (103)');
     expect(screen.getByTestId('dashboard-quiz-action')).toHaveClass('btn-tactile-primary');
     expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Optional Flashcards (65 due)');
     expect(screen.getByTestId('dashboard-weak-action')).toHaveTextContent('Weak Spots (1)');
@@ -113,7 +114,7 @@ describe('MedTech Finals Studio Integration', () => {
     await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
     await user.click(screen.getByTestId('dashboard-due-action'));
     expect(await screen.findByText(/global due flashcards/i)).toBeInTheDocument();
-    expect(screen.getByText(/across all 6 subjects/i)).toBeInTheDocument();
+    expect(screen.getByText(/across all 7 subjects/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
     await user.click(screen.getByTestId('dashboard-weak-action'));
@@ -127,6 +128,11 @@ describe('MedTech Finals Studio Integration', () => {
     expect(screen.getByRole('tab', { name: /lessons/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /flashcards/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /weak spots/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
+    await user.click(screen.getByRole('link', { name: /synovial fluid & joint disorders/i }));
+    const lessonsTab = await screen.findByRole('tab', { name: /lessons/i });
+    expect(lessonsTab).toHaveAttribute('aria-selected', 'true');
   });
 
   it('BackupModal opens from StudioHeader, rejects malformed JSON with inline error, and applies valid backup only after confirmation', async () => {

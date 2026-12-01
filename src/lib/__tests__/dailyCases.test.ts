@@ -18,9 +18,12 @@ describe('daily practice cases', () => {
     const seen = firstSet.map(({ mcq }) => mcq.id);
     const next = getAvailableCases(SUBJECTS, state.mcqs, after * 12);
     expect(after - before).toBe(1);
-    expect(next.items).toHaveLength(88);
+    expect(next.items).toHaveLength(92);
     expect(next.items.every(({ mcq }) => !seen.includes(mcq.id))).toBe(true);
-    expect(getAvailableCases([clinicalChemistrySubject], state.mcqs).items).toHaveLength(10);
+    const ccSeenCount = firstSet.filter(({ subject }) => subject.id === 'clinical-chemistry').length;
+    expect(getAvailableCases([clinicalChemistrySubject], state.mcqs).items).toHaveLength(
+      clinicalChemistrySubject.mcqs.length - ccSeenCount,
+    );
   });
 
   it('unlocks valid reserve cases after the main bank and ends when they are attempted', () => {
@@ -34,14 +37,14 @@ describe('daily practice cases', () => {
         state.mcqs[mcq.id] = recordMcqAttempt(undefined, true);
       }
     }
-    expect(ids.size).toBe(112);
+    expect(ids.size).toBe(118);
     const reserve = getAvailableCases(SUBJECTS, state.mcqs);
     expect(reserve.reserve).toBe(true);
-    expect(reserve.items).toHaveLength(12);
+    expect(reserve.items).toHaveLength(14);
     for (const { mcq } of reserve.items) {
       state.mcqs[mcq.id] = recordMcqAttempt(undefined, false);
     }
     expect(getAvailableCases(SUBJECTS, state.mcqs).items).toEqual([]);
-    expect(getWeakSpotItems(SUBJECTS, state)).toHaveLength(12);
+    expect(getWeakSpotItems(SUBJECTS, state)).toHaveLength(14);
   });
 });

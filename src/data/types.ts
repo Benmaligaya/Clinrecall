@@ -4,7 +4,8 @@ export type SubjectId =
   | 'clinical-microscopy'
   | 'immunology-serology'
   | 'microbiology'
-  | 'uploaded-pdf';
+  | 'uploaded-pdf'
+  | 'uploaded-pdf-synovial';
 
 export type VisualSimId =
   | 'spectrophotometry'
