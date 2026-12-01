@@ -53,7 +53,7 @@ describe('MedTech Finals Studio Integration', () => {
     expect(screen.queryByText(/3rd-year medtech finals workbench/i)).not.toBeInTheDocument();
     expect(screen.getByText(/daily goal/i)).toBeInTheDocument();
     expect(screen.getByTestId('dashboard-streak')).toHaveTextContent('3 streak');
-    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (79)');
+    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (99)');
     expect(screen.getByTestId('dashboard-quiz-action')).toHaveClass('btn-tactile-primary');
     expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Optional Flashcards (65 due)');
     expect(screen.getByTestId('dashboard-weak-action')).toHaveTextContent('Weak Spots (1)');
