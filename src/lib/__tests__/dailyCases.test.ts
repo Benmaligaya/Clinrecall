@@ -18,7 +18,7 @@ describe('daily practice cases', () => {
     const seen = firstSet.map(({ mcq }) => mcq.id);
     const next = getAvailableCases(SUBJECTS, state.mcqs, after * 12);
     expect(after - before).toBe(1);
-    expect(next.items).toHaveLength(108);
+    expect(next.items).toHaveLength(112);
     expect(next.items.every(({ mcq }) => !seen.includes(mcq.id))).toBe(true);
     const ccSeenCount = firstSet.filter(({ subject }) => subject.id === 'clinical-chemistry').length;
     expect(getAvailableCases([clinicalChemistrySubject], state.mcqs).items).toHaveLength(
@@ -37,7 +37,7 @@ describe('daily practice cases', () => {
         state.mcqs[mcq.id] = recordMcqAttempt(undefined, true);
       }
     }
-    expect(ids.size).toBe(136);
+    expect(ids.size).toBe(140);
     const reserve = getAvailableCases(SUBJECTS, state.mcqs);
     expect(reserve.reserve).toBe(true);
     expect(reserve.items).toHaveLength(16);
@@ -53,14 +53,14 @@ describe('daily practice cases', () => {
     const tfAll = getAllQuestionsByMode(SUBJECTS, 'true-false');
     const mcAll = getAllQuestionsByMode(SUBJECTS, 'multiple-choice');
 
-    expect(tfAll).toHaveLength(48);
-    expect(mcAll).toHaveLength(48);
+    expect(tfAll).toHaveLength(50);
+    expect(mcAll).toHaveLength(50);
 
     state.mcqs[tfAll[0]!.mcq.id] = recordMcqAttempt(undefined, false);
 
-    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'true-false').items).toHaveLength(47);
-    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'multiple-choice').items).toHaveLength(48);
-    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'cases').items).toHaveLength(120);
+    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'true-false').items).toHaveLength(49);
+    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'multiple-choice').items).toHaveLength(50);
+    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'cases').items).toHaveLength(124);
     expect(getWeakSpotItems(SUBJECTS, state).map((w) => w.mcq.id)).toContain(tfAll[0]!.mcq.id);
   });
 });

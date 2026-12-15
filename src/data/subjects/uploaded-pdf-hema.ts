@@ -3,13 +3,13 @@ import type { SubjectModule } from '../types';
 export const uploadedPdfHemaSubject: SubjectModule = {
   meta: {
     id: 'uploaded-pdf-hema',
-    name: 'Hematology: Hematopoiesis, Spleen, Bone Marrow & Review',
+    name: 'Hematology: Hematopoiesis, Spleen, Marrow, RBC Kinetics & Review',
     shortCode: 'Uploaded PDF',
     tagline:
-      'Stem Cells, Developmental Phases, Splenic Filtering, Marrow Biopsy, RBC/WBC Anomalies & Leukemias (Lovendino & Rojas Notes)',
+      'Stem Cells, Splenic Filtering, Marrow Biopsy, RBC Production/Destruction & Board Review (Lovendino & Rojas Notes)',
     accent: 'sky',
     examFocus:
-      'TSC/PSC/MSC & Mesoblastic–Hepatic–Medullary stages, Spleen culling/pitting vs. asplenia, M:E ratio & trephine biopsy, RBC inclusions, Iron panels, FAB/WHO leukemias & special stains',
+      'TSC/PSC/MSC, Mesoblastic–Hepatic–Medullary stages, Spleen culling/pitting, M:E ratio & trephine biopsy, EPO JAK2/STAT5 & suckling-pig islands, RBC pathways, intravascular hemolysis & leukemias',
   },
   lessons: [
     {
@@ -67,6 +67,25 @@ export const uploadedPdfHemaSubject: SubjectModule = {
         'M:E ratio normal = 2:1 to 4:1 (MONOCYTES & LYMPHOCYTES EXCLUDED). Increases in infection (6:1), leukemia (25:1), myeloid hyperplasia, erythroid hypoplasia; decreases in erythroid hyperplasia (1:20).',
         'BM cell pitfalls: Osteoblasts ("waterbug/comet", bone-forming) mimic PLASMA CELLS; Osteoclasts (bone-destroying) mimic MEGAKARYOCYTES.',
         'Largest BM cell = Megakaryocyte; Most predominant BM cell = Neutrophils; Retrogression = adipocyte replacement of active marrow; Mitotic index (1–2%) Exception = prolonged mitosis in megaloblastic anemia.',
+      ],
+    },
+    {
+      id: 'uphema-rbc-production-destruction',
+      title: 'Erythrocyte Production, Membrane, Metabolism & Destruction',
+      estimatedMinutes: 19,
+      feynmanSummary:
+        'Follow a single pronormoblast for 3–5 days (around 18–21 days from BFU-E) as kidney-secreted EPO signals through JAK2/STAT5 and marrow macrophages hand off iron like nursing piglets—turning a nucleus-packed rubriblast into a flexible 90 fL biconcave discoid battery powered by anaerobic glycolysis before aged RBCs die via extravascular macrophage culling (90%) or intravascular fragmentation (≤10%).',
+      labPrinciple:
+        'Erythropoiesis Kinetics: Primary regulator = Erythropoietin (EPO; 34 kDa thermostable, nondialyzable glycoprotein; mostly renal peritubular interstitial cells/fibroblasts; 10–15% liver in unborn; healthy adult chemiluminescence level 10–30 U/L; inversely proportional to tissue O₂; suppressed in hypertransfusion). BFU-E (grape-cluster colonies, mostly G₀/G₁, FEW EPO receptors) -> 1 wk -> CFU-E (MANY EPO receptors) -> 1 wk -> Pronormoblast (first identifiable precursor; takes in MOST iron) -> 3–5 days -> Reticulocyte (1–2 d BM + 1 d PB; total BFU-E to mature RBC 18–21 days, ~6 d as identifiable marrow precursors). Major stimulus = Hypoxia; Other stimuli = Testosterone (direct), Pituitary/Thyroid hormones (indirect). EPO receptor homodimer activates JAK2 -> STAT5 (Turgeon 6th ed.: ↑ mRNA/Hb, ↓ metarubricyte maturation time, premature retic release, ↑ enucleation; Rodak’s 6th ed.: early retic release, prevents apoptosis, ~20% transit-time reduction). Erythron = entirety of erythroid cells in body vs. RBC mass = circulating cells only. Macrophages form erythroid islands ("Suckling pig phenomenon" = direct iron transfer to normoblasts). Maturation sequence (8–32 RBCs per rubriblast; emphasize chromatin pattern = raspberry-like clumping): Rubriblast (12–19 µm, 8:1, 1–2 nucleoli) -> Prorubricyte (12–17 µm, 6:1) -> Rubricyte (11–15 µm, 4:1; LAST mitotic & FIRST Hb synthesis) -> Metarubricyte (8–12 µm, 1:2, small pyknotic extruded pyrenocyte with phosphatidylserine "eat me" signal; LAST nucleated & FIRST non-mitotic) -> Reticulocyte/Diffusely basophilic erythrocyte (7–10 µm; NMB supravital RNA; LAST Hb synthesis; Stress/shift retics take 2–3 d to lose RNA vs 1 d normal; transition loses ~20% surface area/lipid) -> Discocyte (6–8 µm, 120±20 d; aged RBCs show ↓ PMCA & altered HbA1c).',
+      clinicalCorrelation:
+        'Asynchronous erythropoiesis: Iron deficiency -> cytoplasm lags (microcytic hypochromic IDA); Megaloblastic (B12/folate def.) -> nucleus lags (oval macrocytes). RBC Membrane Physiology: Avg 90 fL, 140 µm², biconcave disc; impermeable to Na⁺/K⁺/Ca²⁺ cations; freely permeable to H₂O, HCO₃⁻, Cl⁻. Composition: 50% protein / 40% lipid / 10% carb (52/40/8 in other texts). Transmembrane proteins (Glycophorin A [MN], B [Ss], C/D [Gerbich], Band 3, Aquaporin 1, RhAg) anchor vertical interaction & blood group Ags; Peripheral cytoskeleton (Spectrin, Ankyrin, Actin, Myosin, Band 4.1, 4.2, Adducin, Dematin, Tropomodulin) maintains deformability. External lipids (PC, SM, glycolipid) vs. Internal (PE, PI, PS); cholesterol depends on plasma cholesterol, bile acids & LCAT. RBC Metabolism: EMP (GLUT-1 glucose uptake, anaerobic -> 2 net ATP; most common EMP defect = Pyruvate Kinase); HMP/Pentose Phosphate (G6PD -> NADPH -> GSH detoxifies H₂O₂; most common inherited enzyme defect, Heinz bodies); MetHb Reductase (cytochrome b5 reductase restores Fe²⁺); Rapoport-Luebering (2,3-DPG; ↑ 2,3-DPG = RIGHT shift). O₂ Dissociation Curve: Sigmoid (P₅₀ = 26.6–27 mmHg; arterial 95%/95 mmHg; venous 70%/40 mmHg); Bohr effect = pH shift (↑ pH, ↓ PCO₂, ↓ 2,3-DPG, ↓ Temp, Hb F/myoglobin = LEFT shift). RBC Destruction (~1% daily): Extravascular/Macrophage-mediated (90%): heme oxygenase -> biliverdin reductase -> B1 (unconjugated) -> liver UDPGT -> B2 (diglucuronide) -> stool stercobilinogen (50–250 mg/d) & urine urobilinogen (1–4 mg/d); urine Hb/MetHb/Prussian blue NEGATIVE. Intravascular/Fragmentation (≤10% Turgeon, 10–20% Rodak’s): schistocytes present, ↓ Haptoglobin, ↓ Hemopexin, ↑↑ LD, POSITIVE urine free Hb, methemoglobin, & hemosiderinuria (Perl’s Prussian blue urine sediment).',
+      visualSimId: 'rbc-coagulation',
+      visualPreset: 'rbc-morphometry',
+      highYieldPearls: [
+        'EPO (34 kDa, peritubular kidney cells/fibroblasts; 10–30 U/L) binds a homodimer receptor activating JAK2 -> STAT5; CFU-E carries many EPO receptors while BFU-E has few.',
+        'Macrophage Erythroid Islands ("Suckling pig phenomenon"): macrophages anchor RBC precursors, feed iron directly to normoblasts, and engulf the phosphatidylserine-tagged pyrenocyte extruded by the metarubricyte.',
+        'Stress/shift reticulocytes are larger, bluer on Wright stain, and take 2–3 days (vs. 1 day) to lose RNA; transition from reticulocyte to discocyte sheds ~20% surface area.',
+        'Extravascular (90%) vs. Intravascular (≤10–20%) hemolysis: BOTH elevate indirect bilirubin, LD & urine urobilinogen, ONLY Intravascular shows schistocytes, marked ↓ haptoglobin/hemopexin & POSITIVE urine free Hb + Perl’s Prussian blue hemosiderinuria.',
       ],
     },
     {
@@ -173,6 +192,27 @@ export const uploadedPdfHemaSubject: SubjectModule = {
       front: 'Differentiate AML M3, CML vs. Leukemoid Reaction, Special Stains & Automated Analyzer Interferences.',
       back: 'AML M3: t(15;17), hypergranular promyelocytes + Faggot cells + DIC (ATRA-responsive). CML: Philadelphia chr t(9;22), eosinophilia/basophilia, LOW LAP vs. Leukemoid Reaction: HIGH LAP, toxic granulation + Dohle bodies. TRAP = hairy cell leukemia; CAE = specific/neutrophils; ANAE/ANBE = non-specific/monocytes; SBB = stored smears (parallels MPO). Cold agglutinins = warm 37°C; PLT clumps = Na citrate ×1.1.',
       tags: ['leukemia', 'special-stains', 'analyzers'],
+    },
+    {
+      id: 'uphema-fc-13',
+      lessonId: 'uphema-rbc-production-destruction',
+      front: 'Differentiate BFU-E vs. CFU-E, EPO JAK2/STAT5 signaling, and the "Suckling pig phenomenon" + Pyrenocyte.',
+      back: 'BFU-E (grape-cluster colony, G0/G1, few EPO receptors) -> 1 wk -> CFU-E (many EPO receptors) -> 1 wk -> Pronormoblast. EPO (34 kDa glycoprotein, renal peritubular cells; 10–30 U/L) binds a homodimer receptor activating JAK2/STAT5. Erythroid island macrophages transfer iron directly to normoblasts ("suckling pig phenomenon") and engulf the extruded metarubricyte pyrenocyte via its phosphatidylserine "eat me" signal.',
+      tags: ['erythropoiesis', 'epo', 'erythroid-island'],
+    },
+    {
+      id: 'uphema-fc-14',
+      lessonId: 'uphema-rbc-production-destruction',
+      front: 'Summarize RBC membrane lipids/proteins, reticulocyte-to-discocyte remodeling, and the 4 RBC metabolic pathways.',
+      back: 'RBC membrane (50% protein / 40% lipid / 10% carb; impermeable to Na/K/Ca; permeable to H2O/HCO3-/Cl-): external PC & sphingomyelin vs. internal PE, PI & PS; cholesterol depends on LCAT. Reticulocyte loses ~20% surface area becoming a 90 fL, 140 um² discocyte. Pathways: EMP (GLUT-1, 2 ATP, PK defect), HMP (G6PD/NADPH/GSH), MetHb reductase (cyt b5 reductase), Rapoport-Luebering (2,3-DPG).',
+      tags: ['rbc-membrane', 'rbc-metabolism', 'o2-curve'],
+    },
+    {
+      id: 'uphema-fc-15',
+      lessonId: 'uphema-rbc-production-destruction',
+      front: 'Table 23-2: Distinguish Extravascular (Macrophage-mediated) vs. Intravascular (Fragmentation) Hemolysis.',
+      back: 'Extravascular (90%): spleen culling; indirect bili ↑, urobilinogen ↑, spherocytes often present, haptoglobin sl ↓; urine free Hb, methemoglobin & Prussian blue NEGATIVE. Intravascular (≤10–20%): schistocytes often present, marked ↓ haptoglobin & hemopexin, marked ↑ RBC LD, POSITIVE urine free Hb, methemoglobin & hemosiderinuria (Perl\'s Prussian blue+).',
+      tags: ['hemolysis', 'extravascular', 'intravascular'],
     },
   ],
   mcqs: [
@@ -843,6 +883,173 @@ export const uploadedPdfHemaSubject: SubjectModule = {
         },
       ],
     },
+
+    // Lesson 5: Erythrocyte Production & Destruction (4 Case MCQs)
+    {
+      id: 'uphema-q-17',
+      lessonId: 'uphema-rbc-production-destruction',
+      vignette:
+        'A patient’s chronic severe hypoxia stimulates renal peritubular fibroblasts to release a 34-kDa thermostable glycoprotein hormone above steady-state plasma levels (normally 10–30 U/L by chemiluminescence). The hormone binds a transmembrane homodimer receptor on erythroid progenitors.',
+      labValues: [
+        { label: 'Plasma EPO (Chemiluminescence)', value: '145 U/L', refRange: '10–30 U/L (steady-state)', flag: 'H' },
+        { label: 'Target Progenitor', value: 'CFU-E (rich in EPO receptors)', refRange: 'BFU-E has few receptors', flag: 'N' },
+      ],
+      question:
+        'Which intracellular tyrosine kinase pathway is directly activated when EPO binds the cytoplasmic domain of its homodimer receptor?',
+      options: [
+        {
+          id: 'A',
+          text: 'JAK2 / STAT5 signal transduction pathway',
+          isCorrect: true,
+          rationale:
+            'Binding of EPO alters the homodimer receptor conformation, activating associated Janus activated tyrosine kinase 2 (JAK2) and downstream STAT5 transcription factors.',
+        },
+        {
+          id: 'B',
+          text: 'LCAT phospholipid esterification pathway',
+          isCorrect: false,
+          rationale:
+            'LCAT regulates outer/inner membrane cholesterol exchange rather than cytoplasmic EPO receptor signaling.',
+        },
+        {
+          id: 'C',
+          text: 'Biliverdin reductase heme breakdown pathway',
+          isCorrect: false,
+          rationale:
+            'Biliverdin reductase converts biliverdin into unconjugated bilirubin during macrophage heme degradation.',
+        },
+        {
+          id: 'D',
+          text: 'GLUT-1 anaerobic glycolysis phosphorylation pathway',
+          isCorrect: false,
+          rationale:
+            'GLUT-1 mediates passive glucose transport into mature erythrocytes for the Embden-Meyerhof pathway.',
+        },
+      ],
+    },
+    {
+      id: 'uphema-q-18',
+      lessonId: 'uphema-rbc-production-destruction',
+      vignette:
+        'A bone marrow aspirate reveals intact "erythroid islands"—clusters of developing normoblasts anchored around central macrophages ("suckling pig phenomenon"). At the metarubricyte (orthochromic normoblast) stage, a small pyknotic nucleus is extruded inside a plasma membrane envelope.',
+      question:
+        'What is the extruded enveloped nucleus called, and which surface phospholipid flags it for macrophage engulfment?',
+      options: [
+        {
+          id: 'A',
+          text: 'Siderosome; sphingomyelin on the inner leaflet',
+          isCorrect: false,
+          rationale:
+            'Sphingomyelin resides on the external leaflet of intact red cells and a siderosome is an iron-laden phagolysosome.',
+        },
+        {
+          id: 'B',
+          text: 'Pyrenocyte; externalized phosphatidylserine ("eat me" signal)',
+          isCorrect: true,
+          rationale:
+            'The metarubricyte extrudes its enveloped pyknotic nucleus as a pyrenocyte; marrow macrophages recognize surface phosphatidylserine as an "eat me" flag and engulf it.',
+        },
+        {
+          id: 'C',
+          text: 'Shift reticulocyte; glycated HbA1c markers',
+          isCorrect: false,
+          rationale:
+            'Shift reticulocytes are enlarged basophilic anucleate cells released prematurely during brisk erythropoiesis.',
+        },
+        {
+          id: 'D',
+          text: 'Cabot ring; Glycophorin A transmembrane receptors',
+          isCorrect: false,
+          rationale:
+            'Cabot rings are figure-eight spindle remnants and Glycophorin A carries MN blood group antigens.',
+        },
+      ],
+    },
+    {
+      id: 'uphema-q-19',
+      lessonId: 'uphema-rbc-production-destruction',
+      vignette:
+        'A patient with severe diabetic ketoacidosis and hypercapnia shows arterial blood pH 7.18 and PCO₂ 58 mmHg. Blood gas plots demonstrate that 50% hemoglobin oxygen saturation now requires a PO₂ higher than 27 mmHg.',
+      labValues: [
+        { label: 'Blood pH', value: '7.18', refRange: '7.35–7.45', flag: 'L' },
+        { label: 'Measured P₅₀', value: '33 mmHg', refRange: '26.6–27 mmHg', flag: 'H' },
+      ],
+      question:
+        'Which directional shift of the Oxygen Dissociation Curve does this Bohr effect cause, and how does it alter hemoglobin oxygen affinity?',
+      options: [
+        {
+          id: 'A',
+          text: 'Shift to the Left with increased hemoglobin oxygen affinity',
+          isCorrect: false,
+          rationale:
+            'Increased pH (alkalosis), decreased PCO₂, decreased 2,3-DPG, and hypothermia shift the curve to the LEFT (P₅₀ < 27 mmHg, ↑ affinity).',
+        },
+        {
+          id: 'B',
+          text: 'No change in P₅₀ because CO₂ only binds plasma albumin',
+          isCorrect: false,
+          rationale:
+            'Both hydrogen ions (pH) and CO₂ directly modulate hemoglobin quaternary structure via the Bohr effect.',
+        },
+        {
+          id: 'C',
+          text: 'Shift to the Right with decreased hemoglobin oxygen affinity (releasing more O₂ to tissues)',
+          isCorrect: true,
+          rationale:
+            'Decreased pH, increased PCO₂, increased 2,3-DPG, and increased temperature shift the curve to the RIGHT (P₅₀ > 27 mmHg), lowering Hb affinity so oxygen unloads more readily in acidic tissues.',
+        },
+        {
+          id: 'D',
+          text: 'Shift to the Left driven exclusively by myoglobin accumulation',
+          isCorrect: false,
+          rationale:
+            'Myoglobin and Hb F produce a leftward shift (higher oxygen affinity), opposite to acidosis and hypercapnia.',
+        },
+      ],
+    },
+    {
+      id: 'uphema-q-20',
+      lessonId: 'uphema-rbc-production-destruction',
+      vignette:
+        'A 62-year-old man with a malfunctioning mechanical aortic valve develops sudden dark-red urine, severe fatigue, and peripheral smear schistocytes. Table 23-2 workup compares fragmentation versus macrophage-mediated hemolysis.',
+      labValues: [
+        { label: 'Serum Haptoglobin & Hemopexin', value: 'Markedly Decreased', refRange: 'Normal', flag: 'L' },
+        { label: 'Serum LD (RBC Fraction)', value: 'Markedly Increased', refRange: 'Normal', flag: 'H' },
+        { label: 'Urine Free Hb / MetHb / Prussian Blue', value: 'Positive / Positive / Positive', refRange: 'Negative', flag: 'H' },
+      ],
+      question:
+        'Which type of erythrocyte destruction explains positive urine free hemoglobin, positive methemoglobin, and Perl’s Prussian blue hemosiderinuria?',
+      options: [
+        {
+          id: 'A',
+          text: 'Extravascular (macrophage-mediated) hemolysis in splenic cords',
+          isCorrect: false,
+          rationale:
+            'Extravascular hemolysis (~90% of physiologic destruction) typically shows spherocytes rather than schistocytes and yields NEGATIVE urine free hemoglobin, methemoglobin, and Prussian blue staining.',
+        },
+        {
+          id: 'B',
+          text: 'Normal steady-state retrogression of red marrow',
+          isCorrect: false,
+          rationale:
+            'Retrogression refers to fatty replacement of active red marrow during normal development.',
+        },
+        {
+          id: 'C',
+          text: 'Hepatic UDP-glucuronyl transferase excess',
+          isCorrect: false,
+          rationale:
+            'Conjugation of bilirubin inside hepatocytes does not release free hemoglobin or tubular hemosiderin into urine.',
+        },
+        {
+          id: 'D',
+          text: 'Intravascular (fragmentation) hemolysis',
+          isCorrect: true,
+          rationale:
+            'Intravascular/fragmentation hemolysis (≤10% Turgeon / 10–20% Rodak’s) depletes haptoglobin and hemopexin, elevates RBC LD and schistocytes, and produces positive urine free hemoglobin, methemoglobin, and hemosiderinuria (Perl’s Prussian blue+).',
+        },
+      ],
+    },
   ],
   trueFalse: [
     {
@@ -1026,6 +1233,52 @@ export const uploadedPdfHemaSubject: SubjectModule = {
           isCorrect: true,
           rationale:
             'False. FAB defines acute leukemia as >30% bone marrow blasts, whereas the WHO classification defines acute leukemia at ≥20% bone marrow blasts.',
+        },
+      ],
+    },
+    {
+      id: 'uphema-tf-09',
+      lessonId: 'uphema-rbc-production-destruction',
+      vignette: '',
+      question:
+        'True or False: Stress or shift reticulocytes are larger and bluer than normal reticulocytes and require 2 to 3 days (instead of 1 day) in circulation to lose their reticulum.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: true,
+          rationale:
+            'True. Prematurely released stress/shift reticulocytes compensating for anemia (such as hemolytic anemia) are larger, appear bluer on Wright stain, and take 2–3 days rather than 1 day to lose their RNA.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: false,
+          rationale:
+            'False is incorrect—only normal marrow-matured reticulocytes lose their residual RNA within about 1 day in peripheral blood.',
+        },
+      ],
+    },
+    {
+      id: 'uphema-tf-10',
+      lessonId: 'uphema-rbc-production-destruction',
+      vignette: '',
+      question:
+        'True or False: During transition into a mature discocyte, the reticulocyte gains ~20% extra membrane surface area and freely exchanges Na⁺ and Ca²⁺ passively across its lipid bilayer.',
+      options: [
+        {
+          id: 'A',
+          text: 'True',
+          isCorrect: false,
+          rationale:
+            'Both statements are opposite to erythrocyte membrane remodeling and cation permeability.',
+        },
+        {
+          id: 'B',
+          text: 'False',
+          isCorrect: true,
+          rationale:
+            'False. The reticulocyte LOSES ~20% of its surface area (by losing membrane lipid) to acquire a biconcave disc shape, and the RBC membrane is impermeable to Na⁺, K⁺, and Ca²⁺ cations (while permeable to H₂O, HCO₃⁻, and Cl⁻).',
         },
       ],
     },
@@ -1324,6 +1577,80 @@ export const uploadedPdfHemaSubject: SubjectModule = {
           isCorrect: true,
           rationale:
             'The Embden-Meyerhof Pathway carries out anaerobic glycolysis (~90% of RBC glucose utilization) to generate ATP for membrane pump integrity.',
+        },
+      ],
+    },
+    {
+      id: 'uphema-mc-09',
+      lessonId: 'uphema-rbc-production-destruction',
+      vignette: '',
+      question:
+        'Which transmembrane/integral RBC membrane protein carries the MN blood group antigens, and which enzyme helps regulate membrane cholesterol alongside plasma lipids and bile acids?',
+      options: [
+        {
+          id: 'A',
+          text: 'Glycophorin B and Hexokinase',
+          isCorrect: false,
+          rationale:
+            'Glycophorin B expresses Ss antigens and Hexokinase initiates glycolysis.',
+        },
+        {
+          id: 'B',
+          text: 'Glycophorin C and Biliverdin reductase',
+          isCorrect: false,
+          rationale:
+            'Glycophorin C carries Gerbich antigens and biliverdin reductase forms unconjugated bilirubin.',
+        },
+        {
+          id: 'C',
+          text: 'Glycophorin A and LCAT (Lecithin:Cholesterol Acyltransferase)',
+          isCorrect: true,
+          rationale:
+            'Glycophorin A carries MN blood group antigens (Glycophorin B = Ss; C/D = Gerbich), and membrane cholesterol depends on plasma cholesterol, bile acids, and LCAT activity.',
+        },
+        {
+          id: 'D',
+          text: 'Spectrin and Glucose-6-Phosphate Dehydrogenase',
+          isCorrect: false,
+          rationale:
+            'Spectrin is a peripheral cytoskeletal protein and G6PD powers the hexose monophosphate shunt.',
+        },
+      ],
+    },
+    {
+      id: 'uphema-mc-10',
+      lessonId: 'uphema-rbc-production-destruction',
+      vignette: '',
+      question:
+        'Which developmental pair accurately matches (1) the erythroid precursor stage that is BOTH the last stage capable of mitosis and the first stage of hemoglobin synthesis, and (2) the first stage INCAPABLE of mitosis?',
+      options: [
+        {
+          id: 'A',
+          text: 'Rubriblast and Prorubricyte',
+          isCorrect: false,
+          rationale:
+            'Both rubriblasts and prorubricytes remain mitotically active and synthesize ribosomal RNA rather than visible hemoglobin.',
+        },
+        {
+          id: 'B',
+          text: 'Rubricyte (Polychromatophilic normoblast) and Metarubricyte (Orthochromic normoblast)',
+          isCorrect: true,
+          rationale:
+            'The Rubricyte (3rd stage, N:C 4:1) is the last stage capable of mitosis and first stage of hemoglobin synthesis; the Metarubricyte (4th stage, N:C 1:2, pyknotic nucleus) is the last nucleated stage and first stage incapable of mitosis.',
+        },
+        {
+          id: 'C',
+          text: 'CFU-E and Reticulocyte',
+          isCorrect: false,
+          rationale:
+            'CFU-E is an unidentifiable progenitor and the reticulocyte is the last stage capable of hemoglobin production, not the first non-mitotic stage.',
+        },
+        {
+          id: 'D',
+          text: 'Metarubricyte and Mature Discocyte',
+          isCorrect: false,
+          rationale:
+            'The metarubricyte is already incapable of mitosis and hemoglobin synthesis begins earlier at the rubricyte stage.',
         },
       ],
     },

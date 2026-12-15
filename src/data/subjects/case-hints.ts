@@ -237,4 +237,12 @@ export const CASE_HINTS: Record<string, string> = {
   'uphema-mc-08': 'Identify the main anaerobic glycolysis pathway accounting for ~90% of RBC glucose consumption.',
   'uphema-reserve-01': 'Recall the flow cytometry confirmatory test that replaces/confirms osmotic fragility for HS.',
   'uphema-reserve-02': 'Identify the correction required when more than 5 nucleated RBCs per 100 WBCs falsify the automated count.',
+  'uphema-q-17': 'Match the homodimer EPO receptor cytoplasmic domain to its associated tyrosine kinase and STAT pathway.',
+  'uphema-q-18': 'Recall the name of the extruded metarubricyte nucleus and the phospholipid macrophage "eat me" signal.',
+  'uphema-q-19': 'Evaluate how low pH and elevated PCO₂ affect P₅₀ (>27 mmHg) and hemoglobin oxygen unloading.',
+  'uphema-q-20': 'Contrast Table 23-2 urine sediment Perl’s Prussian blue positivity between fragmentation and macrophage hemolysis.',
+  'uphema-tf-09': 'Compare the circulation maturation time (1 day vs. 2–3 days) of normal versus stress reticulocytes.',
+  'uphema-tf-10': 'Check both surface-area change (~20% loss) and which ions can freely cross the RBC membrane.',
+  'uphema-mc-09': 'Separate Glycophorin A (MN), B (Ss), and C (Gerbich) and recall the plasma cholesterol esterifying enzyme.',
+  'uphema-mc-10': 'Pinpoint the N:C 4:1 stage where hemoglobin begins and mitosis stops afterward at N:C 1:2.',
 };
