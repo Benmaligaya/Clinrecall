@@ -5,7 +5,8 @@ export type SubjectId =
   | 'immunology-serology'
   | 'microbiology'
   | 'uploaded-pdf'
-  | 'uploaded-pdf-synovial';
+  | 'uploaded-pdf-synovial'
+  | 'uploaded-pdf-hema';
 
 export type VisualSimId =
   | 'spectrophotometry'

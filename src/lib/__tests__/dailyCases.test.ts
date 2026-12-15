@@ -18,7 +18,7 @@ describe('daily practice cases', () => {
     const seen = firstSet.map(({ mcq }) => mcq.id);
     const next = getAvailableCases(SUBJECTS, state.mcqs, after * 12);
     expect(after - before).toBe(1);
-    expect(next.items).toHaveLength(92);
+    expect(next.items).toHaveLength(108);
     expect(next.items.every(({ mcq }) => !seen.includes(mcq.id))).toBe(true);
     const ccSeenCount = firstSet.filter(({ subject }) => subject.id === 'clinical-chemistry').length;
     expect(getAvailableCases([clinicalChemistrySubject], state.mcqs).items).toHaveLength(
@@ -37,15 +37,15 @@ describe('daily practice cases', () => {
         state.mcqs[mcq.id] = recordMcqAttempt(undefined, true);
       }
     }
-    expect(ids.size).toBe(118);
+    expect(ids.size).toBe(136);
     const reserve = getAvailableCases(SUBJECTS, state.mcqs);
     expect(reserve.reserve).toBe(true);
-    expect(reserve.items).toHaveLength(14);
+    expect(reserve.items).toHaveLength(16);
     for (const { mcq } of reserve.items) {
       state.mcqs[mcq.id] = recordMcqAttempt(undefined, false);
     }
     expect(getAvailableCases(SUBJECTS, state.mcqs).items).toEqual([]);
-    expect(getWeakSpotItems(SUBJECTS, state)).toHaveLength(14);
+    expect(getWeakSpotItems(SUBJECTS, state)).toHaveLength(16);
   });
 
   it('tracks True/False and Multiple Choice pools independently from Case MCQs', () => {
@@ -53,14 +53,14 @@ describe('daily practice cases', () => {
     const tfAll = getAllQuestionsByMode(SUBJECTS, 'true-false');
     const mcAll = getAllQuestionsByMode(SUBJECTS, 'multiple-choice');
 
-    expect(tfAll).toHaveLength(40);
-    expect(mcAll).toHaveLength(40);
+    expect(tfAll).toHaveLength(48);
+    expect(mcAll).toHaveLength(48);
 
     state.mcqs[tfAll[0]!.mcq.id] = recordMcqAttempt(undefined, false);
 
-    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'true-false').items).toHaveLength(39);
-    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'multiple-choice').items).toHaveLength(40);
-    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'cases').items).toHaveLength(104);
+    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'true-false').items).toHaveLength(47);
+    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'multiple-choice').items).toHaveLength(48);
+    expect(getAvailableCases(SUBJECTS, state.mcqs, 0, 'cases').items).toHaveLength(120);
     expect(getWeakSpotItems(SUBJECTS, state).map((w) => w.mcq.id)).toContain(tfAll[0]!.mcq.id);
   });
 });

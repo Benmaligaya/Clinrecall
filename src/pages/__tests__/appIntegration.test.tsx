@@ -48,17 +48,20 @@ describe('MedTech Finals Studio Integration', () => {
     expect(screen.getByText('Microbiology / Bacteriology')).toBeInTheDocument();
     expect(screen.getByText('Uploaded PDF: Body Fluids (AUBF)')).toBeInTheDocument();
     expect(screen.getByText('Synovial Fluid & Joint Disorders')).toBeInTheDocument();
-    expect(screen.getAllByText('Uploaded PDF')).toHaveLength(2);
+    expect(
+      screen.getByText('Hematology: Hematopoiesis, Spleen, Bone Marrow & Review'),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText('Uploaded PDF')).toHaveLength(3);
 
     expect(screen.queryByText(/ready for clinical lab mastery/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/3rd-year medtech finals workbench/i)).not.toBeInTheDocument();
     expect(screen.getByText(/daily goal/i)).toBeInTheDocument();
     expect(screen.getByTestId('dashboard-streak')).toHaveTextContent('3 streak');
-    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (103)');
+    expect(screen.getByTestId('dashboard-quiz-action')).toHaveTextContent('Practice Case Quiz (119)');
     expect(screen.getByTestId('dashboard-quiz-action')).toHaveClass('btn-tactile-primary');
-    expect(screen.getByTestId('dashboard-tf-action')).toHaveTextContent('True or False (40)');
-    expect(screen.getByTestId('dashboard-mc-action')).toHaveTextContent('Multiple Choice (40)');
-    expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Optional Flashcards (65 due)');
+    expect(screen.getByTestId('dashboard-tf-action')).toHaveTextContent('True or False (48)');
+    expect(screen.getByTestId('dashboard-mc-action')).toHaveTextContent('Multiple Choice (48)');
+    expect(screen.getByTestId('dashboard-due-action')).toHaveTextContent('Optional Flashcards (77 due)');
     expect(screen.getByTestId('dashboard-weak-action')).toHaveTextContent('Weak Spots (1)');
     expect(screen.getByRole('link', { name: /clinical chemistry 1/i })).toHaveClass('studio-deck-card', 'border-b-amber-500');
     expect(screen.getByTitle('Total Studio XP: 120 XP')).toHaveTextContent('45 / 100 XP');
@@ -124,7 +127,7 @@ describe('MedTech Finals Studio Integration', () => {
     await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
     await user.click(screen.getByTestId('dashboard-due-action'));
     expect(await screen.findByText(/global due flashcards/i)).toBeInTheDocument();
-    expect(screen.getByText(/across all 7 subjects/i)).toBeInTheDocument();
+    expect(screen.getByText(/across all 8 subjects/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
     await user.click(screen.getByTestId('dashboard-weak-action'));
@@ -155,6 +158,15 @@ describe('MedTech Finals Studio Integration', () => {
     await user.click(screen.getByRole('link', { name: /synovial fluid & joint disorders/i }));
     const lessonsTab = await screen.findByRole('tab', { name: /lessons/i });
     expect(lessonsTab).toHaveAttribute('aria-selected', 'true');
+
+    await user.click(screen.getByRole('link', { name: /back to dashboard/i }));
+    await user.click(
+      screen.getByRole('link', {
+        name: /hematology: hematopoiesis, spleen, bone marrow & review/i,
+      }),
+    );
+    const hemaPdfLessonsTab = await screen.findByRole('tab', { name: /lessons/i });
+    expect(hemaPdfLessonsTab).toHaveAttribute('aria-selected', 'true');
   });
 
   it('BackupModal opens from StudioHeader, rejects malformed JSON with inline error, and applies valid backup only after confirmation', async () => {

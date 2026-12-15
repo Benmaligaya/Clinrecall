@@ -226,4 +226,32 @@ export const RESERVE_CASES: Record<SubjectId, readonly CaseMCQ[]> = {
       ],
     ),
   ],
+  'uploaded-pdf-hema': [
+    reserveCase(
+      'uphema-reserve-01',
+      'uphema-rojas-review',
+      "A patient with suspected Hereditary Spherocytosis (spectrin/ankyrin deficiency) has a peripheral smear packed with microspherocytes and an increased Osmotic Fragility Test (0–0.85% NSS). The attending physician requests the gold-standard flow cytometry confirmatory test.",
+      "Which test is the flow cytometry-based confirmatory test for Hereditary Spherocytosis?",
+      'A',
+      [
+        ["EMA-binding test (Eosin-5'-maleimide)", "Flow cytometry-based Eosin-5'-maleimide (EMA) binding is the confirmatory assay for Hereditary Spherocytosis (reduced band 3/spectrin fluorescence)."],
+        ["Sodium dithionite tube test", "The solubility test using saponin and sodium dithionite screens for Sickle Cell Hemoglobin (HbS), not Hereditary Spherocytosis."],
+        ["Prussian blue iron stain", "Perl's Prussian blue demonstrates siderotic granules and ringed sideroblasts, not spherocyte membrane protein loss."],
+        ["Tartrate-resistant acid phosphatase (TRAP)", "TRAP is the cytochemical marker for Hairy Cell Leukemia."],
+      ],
+    ),
+    reserveCase(
+      'uphema-reserve-02',
+      'uphema-rojas-review',
+      "A laboratory technologist performs a manual WBC differential on a peripheral smear from an acute hemolytic crisis and encounters 14 nucleated red blood cells (NRBCs) per 100 WBCs counted.",
+      "Because >5 NRBCs per 100 WBCs are present on the smear, which corrective step is required?",
+      'B',
+      [
+        ["Perform a 50-cell differential using unstained saline", "A 50-cell differential is reserved for leukopenic samples with WBC <1.0 × 10⁹/L rather than elevated NRBC counts."],
+        ["Calculate the Corrected WBC count to subtract nucleated RBCs counted as leukocytes", "When >5 NRBCs per 100 WBCs appear, the uncorrected WBC is falsely elevated and must be recalculated using the Corrected WBC formula."],
+        ["Report the patient as having Chronic Myelogenous Leukemia", "Nucleated RBCs in hemolytic crisis reflect marrow compensation rather than t(9;22) CML."],
+        ["Exclude lymphocytes and monocytes from the peripheral WBC differential", "Monocytes and lymphocytes are excluded from the bone marrow M:E ratio, not a peripheral WBC differential."],
+      ],
+    ),
+  ],
 };

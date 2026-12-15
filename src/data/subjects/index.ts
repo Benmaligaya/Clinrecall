@@ -6,6 +6,7 @@ import { immunologySerologySubject } from './immunology-serology';
 import { microbiologySubject } from './microbiology';
 import { uploadedPdfSubject } from './uploaded-pdf';
 import { uploadedPdfSynovialSubject } from './uploaded-pdf-synovial';
+import { uploadedPdfHemaSubject } from './uploaded-pdf-hema';
 
 export const SUBJECTS: SubjectModule[] = [
   clinicalChemistrySubject,
@@ -15,6 +16,7 @@ export const SUBJECTS: SubjectModule[] = [
   microbiologySubject,
   uploadedPdfSubject,
   uploadedPdfSynovialSubject,
+  uploadedPdfHemaSubject,
 ];
 
 export function getSubjectById(id: string): SubjectModule | undefined {
@@ -53,4 +55,5 @@ export {
   microbiologySubject,
   uploadedPdfSubject,
   uploadedPdfSynovialSubject,
+  uploadedPdfHemaSubject,
 };
