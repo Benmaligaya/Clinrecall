@@ -254,4 +254,32 @@ export const RESERVE_CASES: Record<SubjectId, readonly CaseMCQ[]> = {
       ],
     ),
   ],
+  'uploaded-pdf-hema-2': [
+    reserveCase(
+      'uphema2-reserve-01',
+      'uphema2-intro-phlebotomy',
+      "A patient with polycythemia (hematocrit = 62%) needs coagulation studies (PT/aPTT). The routine 4.5 mL blue-top 3.2% sodium citrate tube normally contains 0.50 mL anticoagulant (9:1 ratio).",
+      "Using the standard polycythemia adjustment formula, why must excess sodium citrate be removed before drawing the blood?",
+      'C',
+      [
+        ["Because excess red cells convert sodium citrate into heparin", "Sodium citrate never turns into heparin; the error is purely volumetric."],
+        ["Because citrate lyses red blood cells when hematocrit exceeds 55%", "The adjustment prevents plasma dilution/over-chelation rather than RBC lysis."],
+        ["Because reduced plasma volume increases free citrate per mL of plasma, falsely prolonging PT and aPTT", "When Hct ≥55%, smaller plasma volume leaves disproportionate free citrate that chelates added reagent Ca²⁺, falsely prolonging coagulation times."],
+        ["Because polycythemia requires upgrading from 3.2% to 3.8% sodium citrate", "3.8% citrate (4:1) is reserved for standard Westergren ESR and is not recommended for coagulation assays."],
+      ],
+    ),
+    reserveCase(
+      'uphema2-reserve-02',
+      'uphema2-lab-tests',
+      "An Improved Neubauer manual platelet count is charged using 1% ammonium oxalate (1:100 dilution), rested 15 minutes in a moist chamber, and read under 40× HPO across 1 mm² (depth 0.1 mm). An average of 125 platelets is counted across both sides (<10% difference).",
+      "What is the calculated manual platelet count?",
+      'D',
+      [
+        ["12.5 × 10⁹/L (12,500/mm³)", "This forgets to divide by the 0.1 mm chamber depth."],
+        ["25.0 × 10⁹/L (25,000/mm³)", "Check the division by area (1 mm²) × depth (0.1 mm) = 0.1 mm³."],
+        ["500 × 10⁹/L (500,000/mm³)", "A 4× multiplier applies to a 0.25 mm² or 1:400 calculation rather than 1 mm² at 1:100."],
+        ["125 × 10⁹/L (125,000/mm³)", "Cell count = (125 × 100) / (1 mm² × 0.1 mm) = 125,000/mm³ = 125 × 10⁹/L."],
+      ],
+    ),
+  ],
 };

@@ -16,10 +16,11 @@ import { RESERVE_CASES } from '../reserve-cases';
 import { uploadedPdfSubject } from '../uploaded-pdf';
 import { uploadedPdfSynovialSubject } from '../uploaded-pdf-synovial';
 import { uploadedPdfHemaSubject } from '../uploaded-pdf-hema';
+import { uploadedPdfHema2Subject } from '../uploaded-pdf-hema-2';
 
-describe('Full 8-subject MedTech curriculum registry', () => {
-  it('contains all 8 subjects in canonical order', () => {
-    expect(SUBJECTS).toHaveLength(8);
+describe('Full 9-subject MedTech curriculum registry', () => {
+  it('contains all 9 subjects in canonical order', () => {
+    expect(SUBJECTS).toHaveLength(9);
     expect(SUBJECTS.map((s) => s.meta.id)).toEqual([
       'clinical-chemistry',
       'hematology',
@@ -29,6 +30,7 @@ describe('Full 8-subject MedTech curriculum registry', () => {
       'uploaded-pdf',
       'uploaded-pdf-synovial',
       'uploaded-pdf-hema',
+      'uploaded-pdf-hema-2',
     ]);
   });
 
@@ -47,6 +49,10 @@ describe('Full 8-subject MedTech curriculum registry', () => {
         expect(subject.lessons).toHaveLength(5);
         expect(subject.flashcards).toHaveLength(15);
         expect(subject.mcqs).toHaveLength(20);
+      } else if (subject.meta.id === 'uploaded-pdf-hema-2') {
+        expect(subject.lessons).toHaveLength(7);
+        expect(subject.flashcards).toHaveLength(28);
+        expect(subject.mcqs).toHaveLength(28);
       } else if (subject.meta.id === 'clinical-microscopy') {
         expect(subject.lessons).toHaveLength(3);
         expect(subject.flashcards).toHaveLength(10);
@@ -59,7 +65,7 @@ describe('Full 8-subject MedTech curriculum registry', () => {
     }
   });
 
-  it('enforces globally unique IDs across all 25 lessons, 81 flashcards, and 246 questions', () => {
+  it('enforces globally unique IDs across all 32 lessons, 109 flashcards, and 304 questions', () => {
     const lessonIds = SUBJECTS.flatMap((s) => s.lessons.map((l) => l.id));
     const flashcardIds = SUBJECTS.flatMap((s) => s.flashcards.map((c) => c.id));
     const mainMcqIds = SUBJECTS.flatMap((s) => s.mcqs.map((q) => q.id));
@@ -68,12 +74,12 @@ describe('Full 8-subject MedTech curriculum registry', () => {
     const reserveMcqIds = Object.values(RESERVE_CASES).flat().map((q) => q.id);
     const labShiftMcqIds = LAB_SHIFT_CASES.map(({ mcq }) => mcq.id);
 
-    expect(lessonIds).toHaveLength(25);
-    expect(flashcardIds).toHaveLength(81);
-    expect(mainMcqIds).toHaveLength(124);
-    expect(tfIds).toHaveLength(50);
-    expect(mcIds).toHaveLength(50);
-    expect(reserveMcqIds).toHaveLength(16);
+    expect(lessonIds).toHaveLength(32);
+    expect(flashcardIds).toHaveLength(109);
+    expect(mainMcqIds).toHaveLength(152);
+    expect(tfIds).toHaveLength(64);
+    expect(mcIds).toHaveLength(64);
+    expect(reserveMcqIds).toHaveLength(18);
     expect(labShiftMcqIds).toHaveLength(6);
 
     const allIds = [
@@ -108,16 +114,16 @@ describe('Full 8-subject MedTech curriculum registry', () => {
       }
     }
 
-    expect(getAllTrueFalse()).toHaveLength(50);
-    expect(getAllMultipleChoice()).toHaveLength(50);
+    expect(getAllTrueFalse()).toHaveLength(64);
+    expect(getAllMultipleChoice()).toHaveLength(64);
   });
 
   it('exposes aggregate helpers getAllFlashcards, getAllMcqs, and getSubjectById', () => {
     const allFlashcards = getAllFlashcards();
     const allMcqs = getAllMcqs();
 
-    expect(allFlashcards).toHaveLength(81);
-    expect(allMcqs).toHaveLength(124);
+    expect(allFlashcards).toHaveLength(109);
+    expect(allMcqs).toHaveLength(152);
     expect(allMcqs.length).toBeGreaterThan(allFlashcards.length);
     expect(allFlashcards[0]?.subject.id).toBe('clinical-chemistry');
     expect(allMcqs[0]?.subject.id).toBe('clinical-chemistry');
@@ -128,6 +134,7 @@ describe('Full 8-subject MedTech curriculum registry', () => {
     expect(getSubjectById('uploaded-pdf')?.meta.shortCode).toBe('Uploaded PDF');
     expect(getSubjectById('uploaded-pdf-synovial')?.meta.shortCode).toBe('Uploaded PDF');
     expect(getSubjectById('uploaded-pdf-hema')?.meta.shortCode).toBe('Uploaded PDF');
+    expect(getSubjectById('uploaded-pdf-hema-2')?.meta.shortCode).toBe('Uploaded PDF');
     expect(getSubjectById('unknown')).toBeUndefined();
   });
 
@@ -191,6 +198,18 @@ describe('Full 8-subject MedTech curriculum registry', () => {
     expect(uploadedPdfHemaSubject.meta.shortCode).toBe('Uploaded PDF');
     expect(uploadedPdfHemaSubject.meta.accent).toBe('sky');
     expect(uploadedPdfHemaSubject.lessons.map((l) => l.visualSimId)).toEqual([
+      'rbc-coagulation',
+      'rbc-coagulation',
+      'rbc-coagulation',
+      'rbc-coagulation',
+      'rbc-coagulation',
+    ]);
+
+    expect(uploadedPdfHema2Subject.meta.shortCode).toBe('Uploaded PDF');
+    expect(uploadedPdfHema2Subject.meta.accent).toBe('sky');
+    expect(uploadedPdfHema2Subject.lessons.map((l) => l.visualSimId)).toEqual([
+      'rbc-coagulation',
+      'rbc-coagulation',
       'rbc-coagulation',
       'rbc-coagulation',
       'rbc-coagulation',

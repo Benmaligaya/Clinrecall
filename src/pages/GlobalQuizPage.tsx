@@ -8,6 +8,8 @@ interface GlobalQuizPageProps {
   mode?: QuestionMode;
 }
 
+const TOTAL_LESSONS = SUBJECTS.reduce((sum, s) => sum + s.lessons.length, 0);
+
 const MODE_CONFIG: Record<
   QuestionMode,
   {
@@ -30,7 +32,7 @@ const MODE_CONFIG: Record<
     heading: 'Global True or False',
     quizTitle: 'True or False Drill',
     subtitle:
-      'Fast binary concept checks covering all 20 lessons across every MedTech subject and uploaded PDF module.',
+      `Fast binary concept checks covering all ${TOTAL_LESSONS} lessons across every MedTech subject and uploaded PDF module.`,
     batchSize: 12,
     icon: CheckCircle2,
   },
@@ -38,7 +40,7 @@ const MODE_CONFIG: Record<
     heading: 'Global Multiple Choice',
     quizTitle: 'Multiple Choice Drill',
     subtitle:
-      'Direct 4-option concept questions covering all 20 lessons across every MedTech subject and uploaded PDF module.',
+      `Direct 4-option concept questions covering all ${TOTAL_LESSONS} lessons across every MedTech subject and uploaded PDF module.`,
     batchSize: 12,
     icon: ListChecks,
   },
